@@ -1,0 +1,330 @@
+% =====================================================================
+\lezione{23/11/2026}{AI Act (I): il regolamento in sintesi}
+  {Giuseppe Vaciago (avvisi e introduzione); Michele, avvocato ICT (lezione sulle slide); Gianluca
+   Gilardi (in collegamento per le presentazioni del laboratorio~5)}
+  {calendario fino a dicembre ed esame; IA, tecnologia e diritti: privacy e copyright come ``elefanti
+   nella stanza''; due anime dell'AI Act; definizione di sistema di IA e linee guida; modello e
+   sistema; provider, deployer, importatore, distributore; ambito; alfabetizzazione; piramide del
+   rischio; pratiche vietate e riconoscimento delle emozioni; alto rischio (Allegati~I e~III, deroghe);
+   trasparenza (art.~50); modelli GPAI e agenti}
+\label{lez:2026-11-23}
+% =====================================================================
+
+\begin{nota}[Fonte]
+Trascrizione automatica della registrazione (lezione~19, circa 2~h~45), revisionata. Non sono
+riportati i primi 30 minuti circa: prove del microfono e presentazioni dei gruppi sul laboratorio~5,
+con i commenti dei docenti. Slide: \emph{09.~Lesson\_1\_AI\_Act\_Overview} (42 slide, in
+\emph{material}). La lezione arriva alla slide~31 (GPAI); le slide 32--42 (altre definizioni, art.~25,
+governance, sanzioni, calendario, innovazione) sono state trattate il 27/11 (Capitolo~\ref{lez:2026-11-27}).
+Il quadro completo, con le slide, è nel Capitolo~\ref{cap:aiact}.
+\end{nota}
+
+\section{Sintesi}
+Prima lezione sull'AI Act. Dopo gli avvisi su calendario ed esame, Vaciago apre con una mezz'ora
+``filosofica'': chi c'è dietro le grandi aziende dell'IA, perché l'AI Act regola una tecnologia e non
+un diritto, e quali violazioni restano irrisolte (privacy e diritto d'autore). Dopo la pausa Michele,
+avvocato che si occupa di diritto dell'ICT, presenta il regolamento in sintesi. È insieme una norma sui
+\textbf{diritti fondamentali} e sulla \textbf{sicurezza dei prodotti}: per la prima volta i sistemi di
+IA sono \textbf{prodotti}. Michele spiega che cosa è un sistema di IA (conta la capacità di
+\emph{inferenza}), chi sono provider e deployer, a chi si applica la norma e come funziona la piramide
+del rischio: pratiche vietate, alto rischio, trasparenza. Chiude con i modelli per finalità generali,
+aggiunti in corsa. Messaggio di fondo: \textbf{la funzione conta più della tecnologia}. Lo stesso
+sistema può essere vietato, ad alto rischio o fuori dall'AI Act secondo l'uso che se ne fa.
+
+\section{Avvisi: calendario ed esame}
+\begin{itemize}
+  \item \textbf{Laboratori}: entro fine settimana o lunedì prossimo i docenti inviano il punto della
+    situazione sui voti di tutti i laboratori; errori o mancanze vanno segnalati subito, in aula o per
+    e-mail.
+  \item \textbf{Calendario} (indicativo, aggiornato settimana per settimana; sempre in presenza):
+    \begin{itemize}
+      \item ven 27/11: lezione frontale sull'AI Act, non un laboratorio;
+      \item AI Act per circa due lezioni, fino al 30/11;
+      \item laboratorio il 4/12, DORA il 7/12, altro laboratorio l'11/12;
+      \item 14 e 18/12: ripasso complessivo; ultima lezione il 21/12.
+    \end{itemize}
+  \item Per le lezioni di dicembre i docenti chiedono di sapere quanti saranno presenti: se fossero due
+    persone, la lezione si potrebbe fare da remoto. Chi non viene scrive un'e-mail.
+  \item Michele terrà la parte finale del corso (AI Act). A lezione ha anticipato il suo programma:
+    \begin{itemize}
+      \item venerdì gli obblighi di provider e deployer;
+      \item poi la segnalazione degli incidenti nell'AI Act, come per NIS2 e DORA, e gli aspetti di
+        cybersicurezza;
+      \item per ultimo un laboratorio sull'AI Act.
+    \end{itemize}
+\end{itemize}
+
+\begin{esame}
+\begin{itemize}
+  \item Primo appello a gennaio. Il consiglio di Vaciago è di sostenere il \textbf{primo o al massimo
+    il secondo appello}, finché i laboratori sono freschi.
+  \item Le \textbf{domande chiuse} ``non sono così difficili'' e sono la base per arrivare alla
+    sufficienza.
+  \item La parte che conta è la \textbf{domanda aperta}: un caso complesso (data breach, questione di
+    policy, caso di studio) da analizzare con conoscenze e capacità critica, con lo stesso approccio
+    dei laboratori.
+  \item Nel ripasso finale (da 3 a 4,5 ore) è prevista una \textbf{simulazione d'esame}, con
+    indicazioni sugli errori tipici.
+\end{itemize}
+\end{esame}
+
+\section{Contenuti}
+
+\subsection{Introduzione: tecnologia, diritti e chi c'è dietro l'IA (Vaciago)}
+Per Vaciago l'AI Act è il regolamento più complesso che abbia visto nel quadro giuridico europeo.
+Il \emph{Digital Omnibus} lo ha già migliorato, ma la sua base resta importante per tutti i cittadini,
+anche fuori dall'UE.
+\begin{itemize}
+  \item \textbf{Natura contro tecnologia.} Primo Levi, torinese, con il racconto del ``versificatore''
+    aveva immaginato una sorta di LLM ante litteram. Il \emph{Prometeo} di Eschilo mette in scena lo
+    scontro tra natura e tecnologia: nella tragedia vincono gli dèi. Oggi lo scontro è tra essere
+    umano e intelligenza artificiale.
+  \item \textbf{Chi c'è dietro.} Per capire rischi e opportunità di un'innovazione bisogna guardare
+    alle persone che la fanno. I fondatori di OpenAI erano già ricchissimi da giovani (Vaciago cita
+    Brockman, Hoffman, Altman). Google, Meta, Apple e Microsoft nascevano dentro la logica
+    capitalistica: servizi gratuiti pagati con i dati e con la pubblicità, e il modello di business
+    trovato solo dopo anni. Le nuove aziende dell'IA sono partite come fondazioni di ricerca e hanno
+    subito chiesto un pagamento. Perdono miliardi al mese e, secondo il docente, non le muove il denaro
+    ma la ricerca dell'intelligenza artificiale generale: ``vincere il paradigma di Prometeo''. Il costo
+    energetico resta irrisolto.
+  \item \textbf{Il ruolo dell'Europa.} L'Europa non ha la tecnologia, che è negli USA e in Cina, ma può
+    ispirare il modo di governarla, come è successo con il GDPR. Esempio citato: la sanzione di 800
+    milioni del Garante italiano a Meta, di pochi giorni prima. Vaciago dissente su molti aspetti, ma
+    il principio gli sembra ``meraviglioso''.
+  \item \textbf{Regolare un diritto o una tecnologia.} Il GDPR regola un diritto fondamentale, cosa
+    gestibile. L'AI Act regola una tecnologia, che cambia di continuo (lo si è visto anche con CSA e
+    CRA).
+  \item \textbf{I due ``elefanti nella stanza'': privacy e diritto d'autore.}
+    \begin{itemize}
+      \item Un collega di Vaciago ha chiesto con l'art.~15 GDPR a Common Crawl, archivio del web usato
+        per addestrare i primi LLM, quali dati avesse su di lui: la risposta è stata che non sono in
+        grado di gestire la richiesta.
+      \item Addestrare su dati presi dal web richiede comunque una base giuridica. Il legittimo
+        interesse vale solo per i dati comuni, non per le categorie particolari, e la ricerca non
+        copre più un'impresa commerciale. Per il docente all'origine di ogni LLM c'è quindi una
+        violazione della privacy; le sanzioni (Garante contro OpenAI) sono irrisorie.
+      \item Sul diritto d'autore: transazioni miliardarie con gli autori e, nella causa del
+        \emph{New York Times} contro OpenAI, perizie tecniche che recuperano con certi prompt il testo
+        esatto degli articoli.
+    \end{itemize}
+  \item \textbf{Conformità dei modelli.} L'analisi di Stanford (fine 2023, slide) misura i principali
+    modelli sui 48 requisiti della bozza di AI Act: GPT-4 ne rispetta 25, Claude~7. Oggi va meglio, ma
+    non c'è piena conformità.
+  \item \textbf{Il dilemma europeo.} Alcuni servizi non arrivano in Europa per le sue regole. Applicato
+    con il massimo rigore, l'AI Act potrebbe fermare l'innovazione: per Vaciago il \emph{Digital
+    Omnibus} è nato all'ultimo minuto proprio per rinviarne l'applicazione, perché la scadenza di
+    agosto 2026 avrebbe avuto un impatto serio sul mercato.
+  \item L'AI Act è concentrato sui \textbf{provider} di servizi di IA, e l'IA non è solo LLM.
+    Consiglio finale: prima di scegliere dove lavorare, guardare chi c'è dietro l'azienda, non solo il
+    marchio.
+\end{itemize}
+
+\subsection{Il regolamento: natura e contesto (Michele)}
+\begin{itemize}
+  \item L'AI Act è in vigore dal 2024, ma con un'applicazione scaglionata; è stato \textbf{modificato
+    ancora prima di essere pienamente applicabile}, cosa nuova nel diritto europeo. I motivi: il
+    timore di soffocare l'innovazione e una trattativa politica. La regolazione tecnologica europea era
+    sul tavolo dei negoziati sui dazi con gli Stati Uniti.
+  \item È un \textbf{regolamento}, direttamente applicabile; gli Stati aggiungono leggi nazionali di
+    adattamento. Ha \textbf{due anime}. Da un lato i diritti fondamentali: i sistemi di IA sono una
+    fonte di rischio per le persone, chiamate ``persone fisiche'' e non ``interessati''. Dall'altro la
+    sicurezza dei prodotti: \textbf{per la prima volta ogni sistema di IA è un prodotto}, e l'AI Act ne
+    regola l'ingresso nel mercato UE. Il GDPR invece è basato su principi e riguarda i dati personali.
+  \item Va letto insieme alle altre norme del corso. Il \emph{Data Act} (prodotti connessi e accesso
+    di terzi ai dati) non fa parte del programma.
+  \item In Italia la \textbf{L.~132/2025} è tra le prime leggi nazionali sull'IA e tocca molto il
+    diritto del lavoro (uso dell'IA sui dipendenti); con i decreti legislativi l'Italia ha
+    ``l'AI Act più tre leggi''.
+  \item Molte parti non sono ancora applicabili per il \emph{Digital Omnibus}, ma il mercato chiede già
+    la conformità: le aziende sanno che gli obblighi sono pesanti e arriveranno presto.
+\end{itemize}
+
+\begin{esame}
+Le leggi italiane (L.~132/2025 e decreti) \textbf{non sono materia d'esame}: va studiato solo l'AI Act.
+\end{esame}
+
+\subsection{Sistema di IA, modello e operatori}
+\begin{itemize}
+  \item La definizione dell'art.~3(1) è stata criticata perché troppo ampia: quasi ogni software
+    sembrava rientrarvi. Le \textbf{linee guida della Commissione} (circa 13 pagine, caricate sulla
+    piattaforma) indicano l'elemento decisivo nella capacità di \textbf{dedurre dall'input come
+    generare l'output}. Con capacità di inferenza limitata (ottimizzazione matematica, regole
+    predefinite, statistiche elementari) si resta fuori dalla definizione e quindi dall'AI Act; con
+    machine learning, deep learning o approcci logici si è dentro.
+  \item Modello e sistema rientrano entrambi nell'ambito, ma non sono la stessa cosa. Il modello è il
+    componente di base; il sistema aggiunge interfaccia utente, guardrail e filtri (bias, accuratezza),
+    registrazione dei log (obbligo del deployer, conservati per alcuni mesi per ragioni di sicurezza).
+    Gli obblighi di provider e deployer, anche all'esame, si riferiscono ai \textbf{sistemi}.
+  \item \textbf{Provider}: sviluppa un sistema, o lo fa sviluppare, e lo immette sul mercato europeo
+    con il proprio nome o marchio, anche gratis. \textbf{Deployer}: l'azienda che lo usa per scopi
+    professionali. Importatore e distributore si capiscono pensando ai sistemi di IA come prodotti:
+    una telecamera intelligente con riconoscimento facciale prodotta in Cina e rivenduta da un'azienda
+    europea fa di questa l'importatore; chi la distribuisce in Europa è il distributore. I ruoli da
+    avere chiarissimi sono \textbf{provider e deployer}.
+  \item \emph{Quiz delle slide} (start-up USA, rivenditore italiano, negozio di Milano che seleziona i
+    CV): risposta \textbf{``tutte le precedenti''}. Il provider extra-UE deve nominare un rappresentante
+    autorizzato nell'UE.
+\end{itemize}
+
+\begin{esame}
+Se si chiede che cosa distingue un sistema di IA da un comune sistema automatizzato, la risposta è la
+\textbf{capacità di inferenza} (il ``blocco arancione'' delle slide).
+\end{esame}
+
+\subsection{Ambito e rapporto con il GDPR}
+\begin{itemize}
+  \item Come il GDPR, l'AI Act segue il mercato: si applica ai provider ovunque siano stabiliti, se il
+    sistema arriva nel mercato UE. L'esempio è quello di un'azienda brasiliana che offre servizi anche
+    a cittadini europei. Da qui le tensioni politiche con gli Stati Uniti. Si applica poi ai deployer
+    nell'UE e protegge le persone interessate.
+  \item Esclusi difesa, militare e sicurezza nazionale (``in tempi così duri sarebbe stato meglio
+    regolare anche questo''). Escluso l'uso \textbf{puramente personale}: chiedere a un chatbot una
+    ricetta o un itinerario non fa di nessuno un deployer. Il dipendente che lo usa per rispondere a un
+    cliente, o il professore che lo usa per correggere gli esami, è uso professionale: l'AI Act si
+    applica all'azienda o all'università. È la stessa logica del GDPR.
+  \item I ponti con il GDPR sono continui. Il \emph{Digital Omnibus} aggiunge una base giuridica perché
+    i provider trattino categorie particolari di dati per individuare e correggere i bias (dettaglio
+    ``di cui non preoccuparsi troppo'').
+\end{itemize}
+
+\subsection{Alfabetizzazione in materia di IA}
+Ogni impresa (e università) ha l'obbligo di formare il personale sull'IA, già applicabile dal
+\textbf{febbraio 2025}. Il legislatore ha preso atto della scarsa conoscenza diffusa, per esempio di
+quante persone credono vero un \emph{deepfake}: formazione ed educazione sono il pilastro. È il
+``secondo nucleo'' del regolamento, insieme agli attori.
+
+\subsection{La piramide del rischio}
+A differenza del GDPR, che si applica a ogni trattamento, l'AI Act si applica \textbf{solo ai sistemi
+che rientrano nella piramide}. Per Michele i livelli che contano sono tre, perché il quarto (rischio
+minimo) significa assenza di obblighi:
+\begin{enumerate}
+  \item \textbf{rischio inaccettabile} (art.~5): pratiche vietate dal febbraio 2025, senza eccezioni
+    generali;
+  \item \textbf{alto rischio}: il cuore del regolamento, con il maggior numero di articoli. Non è
+    vietato, ma impone obblighi molto severi;
+  \item \textbf{trasparenza}: i sistemi che interagiscono con le persone (es.\ i chatbot
+    dell'assistenza clienti), che devono dichiararsi come IA.
+\end{enumerate}
+I livelli non si escludono: un chatbot usato per un servizio ad alto rischio deve rispettare sia gli
+obblighi di trasparenza sia quelli dell'alto rischio.
+
+\subsection{Pratiche vietate}
+\begin{itemize}
+  \item \textbf{Manipolazione e sfruttamento delle vulnerabilità}: difficili da trovare sul mercato,
+    perché ``suonano molto male''. Possibile esempio: app e giochi rivolti a bambini o anziani,
+    progettati per spingerli ad acquisti senza che se ne accorgano. I due divieti su \emph{deepfake}
+    intimi non consensuali e materiale pedopornografico sono stati aggiunti dal \emph{Digital Omnibus}.
+  \item \textbf{Social scoring}: riguarda anche le imprese private che assegnano punteggi su
+    comportamento o personalità con effetti sfavorevoli o sproporzionati.
+  \item \textbf{Riconoscimento delle emozioni} sul lavoro e a scuola o all'università: vietato su
+    dipendenti e studenti dal febbraio 2025; negli altri contesti è ammesso ma ad alto rischio.
+  \item Le condizioni di un divieto vanno verificate tutte, in modo \textbf{cumulativo}.
+  \item \emph{Quiz delle slide}: è vietato il software che deduce lo stress dei dipendenti dalla
+    webcam per classificarne la produttività (risposta~B). Il rilevamento della stanchezza dei piloti
+    rientra nell'eccezione per sicurezza o motivi medici. Rilevare la rabbia dei clienti in un call
+    center non è vietato, perché i clienti non sono dipendenti, ma è un sistema ad alto rischio.
+\end{itemize}
+
+\paragraph{Il divieto vale solo sui dati biometrici.} La lettera~(f) colpisce il riconoscimento delle
+emozioni basato su \textbf{dati biometrici} (categoria particolare, art.~9 GDPR). Caso recente del
+Garante: un'azienda faceva \emph{sentiment analysis} su chat, Teams ed e-mail dei dipendenti per
+valutarne stress e produttività. È stata sanzionata per violazione del GDPR. Non per l'AI Act, perché il
+Garante non ha competenza sulle sanzioni dell'art.~5 e perché leggere un testo non è trattare dati
+biometrici. Il Garante ha comunque ricordato che l'art.~5 è ormai applicabile.
+
+\subsection{Sistemi ad alto rischio}
+\begin{itemize}
+  \item La categoria \textbf{non è ancora applicabile}. Si entra per due porte.
+  \item \textbf{Allegato~I}: prodotti già regolati da norme UE di sicurezza (macchine, giocattoli,
+    apparecchiature radio, veicoli\ldots) quando l'IA è il prodotto o un suo componente di sicurezza e
+    serve una valutazione della conformità di terzi. Esempio: un ascensore il cui componente di
+    sicurezza funziona con l'IA; se si guasta, l'ascensore può cadere.
+  \item \textbf{Allegato~III}: otto ambiti d'uso.
+    \begin{itemize}
+      \item Infrastrutture critiche: se nel caso EnergiaTech del laboratorio~5 un componente di
+        sicurezza fosse stato un sistema di IA, sarebbe stato ad alto rischio, con altri obblighi.
+      \item Istruzione: per esempio le ammissioni.
+      \item Occupazione: per esempio il filtro dei CV, già molto diffuso.
+      \item Servizi essenziali: per esempio la valutazione del merito creditizio per prestiti, mutui,
+        pagamenti rateali e assicurazioni, che già oggi si fa con l'IA.
+    \end{itemize}
+  \item \textbf{Deroghe (art.~6(3))}: un sistema dell'Allegato~III può uscire dall'alto rischio se il
+    contributo umano resta centrale (compito procedurale limitato, miglioramento di un'attività umana
+    già completata, rilevamento di schemi senza sostituire la valutazione umana, compito preparatorio).
+    La \textbf{contro-eccezione} è la \textbf{profilazione}: chiedere all'IA di preparare un documento
+    sui profili creditizi di 100 clienti non è un semplice compito preparatorio, perché il sistema
+    profila. In quel caso si resta sempre ad alto rischio.
+  \item Gli ambiti 1--5 dell'Allegato~III sono i più facili da ricordare e si leggono in poche righe di
+    linguaggio semplice. I punti 6--8 (contrasto, migrazione, giustizia) richiedono procedure pubbliche
+    e autorizzazioni giudiziarie.
+  \item Il regolamento carica la maggior parte degli obblighi sul \textbf{provider}, che progetta il
+    sistema e sa come funziona. I deployer, cioè quasi tutte le imprese, hanno obblighi più leggeri. Il
+    dettaglio è rinviato alla lezione di venerdì.
+\end{itemize}
+
+\begin{esame}
+Le \textbf{deroghe dell'art.~6(3)} non sono ancora applicabili e la loro interpretazione è incerta
+(``non sono d'accordo nemmeno avvocati e giudici''): Michele \textbf{non valuterà} se un sistema rientri
+o no in un'eccezione. Vanno invece conosciuti gli ambiti dell'Allegato~III, soprattutto 1--5, e la
+regola della profilazione.
+\end{esame}
+
+\subsection{Trasparenza (art.~50)}
+\begin{itemize}
+  \item \textbf{50(1)}: il provider del chatbot deve progettarlo in modo che non inganni, cioè in modo
+    che le persone sappiano di parlare con un'IA. Conta soprattutto per chi non lo capirebbe da sé.
+  \item \textbf{50(2)}: il provider di sistemi che generano immagini, voci o testi marca l'output in
+    formato leggibile da una macchina.
+  \item \textbf{50(3)}: il deployer di un sistema di riconoscimento delle emozioni (es.\ sui clienti)
+    informa le persone esposte. Per Michele è un obbligo ``abbastanza inutile'', perché c'era già nel
+    GDPR.
+  \item \textbf{50(4)}: anche il deployer deve \textbf{etichettare} il contenuto in modo visibile.
+    Esempio: un'agenzia pubblicitaria genera un video con l'IA; il marchio tecnico del provider non si
+    vede, quindi l'agenzia deve dichiararlo. Secondo Michele l'etichetta può non servire se il
+    contenuto è palesemente artificiale (il video satirico di Trump sull'aereo, il Papa con il piumino
+    bianco). Molti oggi non etichettano.
+\end{itemize}
+
+\subsection{Modelli per finalità generali e agenti}
+\begin{itemize}
+  \item Un regolamento che regola una tecnologia, e non diritti e principi come il GDPR, rischia di
+    invecchiare ancora prima di applicarsi.
+  \item I \textbf{modelli GPAI} (GPT, Claude, Gemini, Copilot) non c'erano nella bozza del 2020--21 e
+    sono stati inseriti di corsa. Un modello GPAI integrato con interfaccia, guardrail ed etichette
+    diventa un \textbf{sistema GPAI}.
+  \item Gli \textbf{agenti di IA} non sono nominati nell'AI Act. La Commissione li interpreta come
+    sistemi di IA: un agente che fa verifiche di merito creditizio, seleziona CV o gestisce gli
+    stipendi è ad alto rischio; altrimenti può non avere obblighi.
+  \item Un sistema di IA che non è vietato, né ad alto rischio, né soggetto all'art.~50 \textbf{non ha
+    obblighi AI Act}, anche se restano le altre norme (GDPR e così via).
+\end{itemize}
+
+\begin{esame}
+Non confondere i concetti. Se la domanda riguarda un \emph{sistema} di IA, non si risponde che è un
+modello GPAI e che il suo provider ha gli obblighi dell'alto rischio: le due categorie sono separate.
+Della disciplina GPAI basta sapere che esiste, non i dettagli degli articoli.
+\end{esame}
+
+\section{Domande aperte e punti da verificare}
+\begin{verifica}
+\begin{itemize}
+  \item \textbf{Cognome di Michele}: nella trascrizione compare come ``Pedrezzi'' (e, il 21/09,
+    ``Pellerts''); non è confermato.
+  \item \textbf{Appelli}: in aula si citano a voce il 12 gennaio (ore 11?) e il 20 gennaio alle 17;
+    non è chiaro quale sia il primo appello. Verificare sul portale.
+  \item ``Minimum of 20'': nella trascrizione le domande chiuse sono ``la base per ottenere il minimo
+    di 20''; dato da confermare.
+  \item Calendario: Vaciago parla di AI Act ``fino al 30/11''; Michele annuncia invece, dopo venerdì,
+    due lezioni sulla segnalazione degli incidenti e un laboratorio sull'AI Act. Le date di dicembre
+    sono indicative.
+  \item Cifre citate a voce e non controllate: la sanzione di 800 milioni del Garante a Meta, la
+    sanzione a OpenAI (``50 milioni'' nella trascrizione), la transazione sul diritto d'autore
+    (``circa 1,2 miliardi''), le biografie dei fondatori di OpenAI.
+  \item \textbf{Art.~50(4)}: l'esenzione per i contenuti ``palesemente artificiali'' detta a lezione va
+    confrontata con il testo dell'articolo, che per le opere artistiche, satiriche o di finzione
+    prevede un obbligo attenuato, non un'esenzione generale.
+  \item L'obbligo di formazione (art.~4) è presentato come obbligo di formare i dipendenti; il testo
+    modificato nel 2026 (slide) parla di misure per sostenere l'alfabetizzazione, senza garantire un
+    livello specifico.
+\end{itemize}
+\end{verifica}

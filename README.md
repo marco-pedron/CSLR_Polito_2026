@@ -66,7 +66,7 @@ CSLR_Polito_2026/
 
 ## Copertura attuale
 
-17 lezioni, dal 21/09 al 16/11/2026, tutte nel diario, inclusi i 4 laboratori. Il Lab 5 (20/11) ha già un capitolo di preparazione.
+20 lezioni, dal 21/09 al 27/11/2026, tutte nel diario, inclusi i 5 laboratori.
 
 | Data | Argomento |
 |---|---|
@@ -85,10 +85,16 @@ CSLR_Polito_2026/
 | 09/11 | Hard e soft law; Cybersecurity Act |
 | 13/11 | NIS2 (I): calendario, cooperazione, ambito, soggetti essenziali e importanti, notifiche |
 | 16/11 | NIS2 (II): governance, misure, notifiche, vigilanza, sanzioni; caso Microsoft 365; presentazione del Lab 5 |
+| 20/11 | Lab 5: notifiche NIS2 e GDPR (EnergiaTech) |
+| 23/11 | AI Act (I): il regolamento in sintesi; avvisi su calendario ed esame |
+| 27/11 | AI Act (II): art. 25, autorità e calendario; obblighi di provider e deployer nell'alto rischio, FRIA e DPIA |
 
 Il capitolo NIS2 integra le due lezioni (13/11 e 16/11) e le slide NIS2 ufficiali, compreso il caso del disservizio Microsoft 365 e la tassonomia ACN degli incidenti (IS-1…IS-4); il capitolo CSA è rivisto
-sulle slide ufficiali e include il caso dell'ospedale. DORA e AI Act non sono ancora stati trattati a lezione: i
-loro capitoli contengono per ora un inquadramento, quasi tutto in riquadri `integrazione`.
+sulle slide ufficiali e include il caso dell'ospedale. Il capitolo AI Act segue le slide delle lezioni 1 e 2 (testo
+modificato dal Reg. 2026/1744) e le lezioni del 23/11 e del 27/11, compreso il regime dell'alto rischio (obblighi di
+provider e deployer, FRIA); incidenti gravi e cybersicurezza arrivano con la lezione del 30/11. Il Lab 5
+ha uno svolgimento dei redattori, in attesa della soluzione ufficiale. DORA non è ancora stato trattato a lezione: il
+suo capitolo contiene per ora un inquadramento, quasi tutto in riquadri `integrazione`.
 
 ## Come compilare
 

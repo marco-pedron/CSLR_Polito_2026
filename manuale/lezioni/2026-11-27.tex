@@ -1,0 +1,307 @@
+% =====================================================================
+\lezione{27/11/2026}{AI Act (II): dentro il regime dell'alto rischio}
+  {Michele, avvocato ICT (online)}
+  {fine della lezione~1: trasparenza e alto rischio come livelli affiancati, finalità prevista e
+   modifica sostanziale, trappola dell'art.~25, autorità, sanzioni, calendario; lezione~2: provider e
+   deployer, percorso del provider, gestione dei rischi, dati, documentazione tecnica, log, istruzioni,
+   supervisione umana, art.~15, QMS, valutazione della conformità, CE e registrazione, fornitori
+   (art.~25(4)), obblighi del deployer, FRIA e DPIA; esercizio Banca Aurora}
+\label{lez:2026-11-27}
+% =====================================================================
+
+\begin{nota}[Fonte]
+Trascrizione automatica della registrazione (lezione~20, circa 1~h~22, parlato da circa 5,5 minuti),
+revisionata. Slide: \emph{09.~Lesson\_1\_AI\_Act\_Overview}, slide 32--42 (rimaste dal 23/11), e
+\emph{10.~Lesson~2 -- AI Act -- Provider\&Deployer} (27 slide, caricate sulla piattaforma la sera prima;
+in \emph{material}). Tutte le slide della lezione~2 sono state trattate. Il quadro completo è nel
+Capitolo~\ref{cap:aiact}, Sezione~\ref{sec:aiact-obblighi}.
+\end{nota}
+
+\section{Sintesi}
+Lezione online: l'aula non era disponibile e Michele lo ha saputo mentre era in treno da Milano a
+Torino. Prima chiude le slide della lezione~1: chiarisce il rapporto tra trasparenza e alto rischio,
+spiega \textbf{finalità prevista} e \textbf{modifica sostanziale} e da lì la ``trappola''
+dell'\textbf{art.~25}, per cui un deployer può diventare provider. Seguono un rapido giro su autorità,
+sanzioni e calendario. Poi la lezione~2, \emph{Inside the high-risk regime}: che cosa devono fare
+\textbf{provider} e \textbf{deployer} di un sistema ad alto rischio. Il provider percorre otto tappe:
+classificazione, requisiti degli artt.~9--15, sistema di gestione della qualità, documentazione
+tecnica, valutazione della conformità, dichiarazione e marcatura CE, registrazione, monitoraggio. Il
+deployer ha meno obblighi: in gran parte seguire le istruzioni del provider, garantire una supervisione
+umana vera, informare le persone e, in alcuni casi, svolgere la \textbf{FRIA}. Messaggio di fondo:
+\textbf{il peso della conformità è sulle spalle del provider} (``40 minuti di lezione per il provider,
+10 per il deployer'') e \textbf{le prove documentali sono tutto}.
+
+\section{Avvisi}
+\begin{itemize}
+  \item Lezione spostata online all'ultimo momento per l'indisponibilità dell'aula.
+  \item Domande in qualsiasi momento, a voce o in chat; per i dubbi più strutturati, via e-mail.
+  \item Le slide della lezione~2 sono state caricate sulla piattaforma la sera prima. Michele promette
+    di caricare \textbf{oggi} le linee guida della Commissione annunciate il 23/11.
+  \item \textbf{Lunedì 30/11}: segnalazione degli incidenti gravi e aspetti di cybersicurezza
+    (art.~15 in dettaglio), con le definizioni di \emph{incidente grave} e di \emph{uso improprio
+    ragionevolmente prevedibile} lasciate per quella lezione.
+  \item \textbf{Esercizio facoltativo} (Banca Aurora, ultima slide): chi vuole può mandare le risposte
+    a Michele per e-mail \textbf{prima della lezione di lunedì}. Nessun voto: servono solo a chiarire
+    i dubbi.
+\end{itemize}
+
+\section{Contenuti}
+
+\subsection{Trasparenza e alto rischio: due livelli affiancati}
+Riprendendo una domanda di fine lezione del 23/11, Michele propone di leggere la piramide come
+\textbf{due colonne affiancate}: da una parte pratiche vietate e alto rischio, dall'altra il livello
+della trasparenza (art.~50). Un sistema che interagisce con le persone ha gli obblighi dell'art.~50;
+se il suo uso rientra nell'Allegato~III ha anche quelli dell'alto rischio. Esempio: un
+\textbf{chatbot che valuta e classifica i CV} dei candidati a un posto di lavoro deve dire all'utente
+che è un'IA (art.~50) ed è un sistema ad alto rischio (Allegato~III, occupazione). Per semplificare:
+gli obblighi dell'alto rischio comprendono già obblighi di trasparenza verso gli utenti.
+
+\subsection{Finalità prevista e modifica sostanziale}
+Delle sei definizioni della slide~33 Michele si concentra su due; immissione sul mercato e messa in
+servizio sono già note, incidente grave e uso improprio prevedibile sono per lunedì.
+\begin{itemize}
+  \item \textbf{Finalità prevista} (art.~3(12)): l'uso indicato dal provider nelle istruzioni, nel
+    materiale promozionale e nella documentazione tecnica. Chi immette un sistema sul mercato deve
+    dire a che cosa serve: selezionare CV, valutare il merito creditizio dei clienti di una banca\ldots
+  \item \textbf{Modifica sostanziale} (art.~3(23)): una modifica successiva all'immissione, non prevista
+    nella valutazione di conformità iniziale, che incide sulla conformità o sulla finalità prevista.
+    Esempi: riaddestrare il sistema sui propri dati; usarlo per uno scopo diverso da quello indicato.
+\end{itemize}
+
+\subsection{La trappola dell'art.~25}
+Un distributore, un importatore e soprattutto un \textbf{deployer} diventano provider di un sistema ad
+alto rischio se: (1) vi appongono il \textbf{proprio nome o marchio}, così che il pubblico creda che
+l'abbiano sviluppato loro; (2) vi apportano una \textbf{modifica sostanziale} e il sistema resta ad alto
+rischio; (3) \textbf{cambiano la finalità} di un sistema non ad alto rischio in modo che lo diventi
+(esempio: un sistema nato per i videogiochi usato per una finalità dell'Allegato~III).
+\begin{itemize}
+  \item \textbf{La ratio}: il provider ha valutato la conformità su una certa documentazione, certi
+    dati, certe istruzioni, non su altri usi o altri dati. Se il deployer cambia lo strumento, è giusto
+    che ne risponda lui.
+  \item \textbf{La conseguenza pratica}: il deployer deve leggere con attenzione termini e condizioni,
+    istruzioni e documentazione del provider e \textbf{attenersi} a essi. Altrimenti si trova con tutti
+    gli obblighi del provider, difficili da rispettare, e con il rischio di sanzioni.
+\end{itemize}
+
+\subsection{Autorità, sanzioni, calendario}
+\begin{itemize}
+  \item A livello UE AI Office (nella Commissione) e Comitato europeo per l'IA; l'applicazione e le
+    sanzioni restano alle \textbf{autorità nazionali}. In Italia le due più importanti sono
+    l'\textbf{ACN}, autorità di vigilanza del mercato a competenza generale e punto di contatto unico,
+    e l'\textbf{AgID}, autorità di notifica che designa e controlla gli organismi notificati. Per il
+    settore finanziario c'è anche la Banca d'Italia (con CONSOB e IVASS, dalle slide); per contrasto,
+    giustizia e frontiere il Garante privacy. ``Sarebbe stato molto più semplice avere un'unica
+    autorità, come nel GDPR.''
+  \item Sanzioni molto alte, come nel GDPR: fino a \textbf{35 milioni di euro o al 7\%} del fatturato
+    mondiale annuo per le pratiche vietate, meno per le altre violazioni.
+  \item Calendario dopo il \emph{Digital Omnibus}: già applicabili definizioni, divieti, governance,
+    organismi notificati e autorità; l'alto rischio dell'\textbf{Allegato~III} dal \textbf{2 dicembre
+    2027} (``tra un anno''), quello dell'\textbf{Allegato~I} (prodotti con un componente di sicurezza
+    basato sull'IA: dispositivi medici, giocattoli, macchine, ascensori) dal \textbf{2 agosto 2028}.
+    La data del 2030 riguarda le autorità pubbliche e ``si può dimenticare''. Il rinvio ha ragioni
+    politiche: i colloqui tra von der Leyen e Trump hanno toccato anche le regole europee sul digitale.
+  \item Sandbox e misure per PMI e microimprese sono importanti ma ``non sono il nucleo giuridico''
+    dell'AI Act: non ci si concentra su di esse.
+\end{itemize}
+Michele ripete poi le cinque cose da ricordare della lezione~1 (la funzione conta più della
+tecnologia; il ruolo decide gli obblighi; la classificazione è un atto giuridico; le date si sono
+spostate; un sistema, molte leggi). Aggiunge che per l'AI Act, a differenza del GDPR, \textbf{non c'è
+ancora giurisprudenza} né prassi delle autorità: solo alcune linee guida della Commissione, e quelle più
+importanti, sui sistemi ad alto rischio, sono ancora \textbf{bozze in consultazione pubblica}. È normale
+avere dubbi: il regolamento è stato scritto prima dei grandi modelli linguistici e modificato ``in
+corsa''.
+
+\subsection{Provider o deployer: il doppio cappello}
+\begin{itemize}
+  \item \textbf{Provider}: sviluppa un sistema ad alto rischio e lo immette sul mercato con il proprio
+    nome o marchio, \textbf{anche se lo usa solo lui}.
+  \item \textbf{Deployer}: usa un sistema ad alto rischio sotto la propria autorità in un'attività
+    professionale.
+  \item La stessa impresa può avere \textbf{due cappelli}: sviluppa un sistema, lo vende ai clienti e
+    lo usa anche per sé. Come nel GDPR, dove un'impresa è titolare per i dati dei propri dipendenti e
+    responsabile per i dati dei clienti a cui fornisce un servizio.
+\end{itemize}
+Si parla \textbf{solo di sistemi ad alto rischio}: per le pratiche vietate non ci sono obblighi da
+rispettare, perché il sistema non può stare sul mercato; per gli altri sistemi restano solo gli obblighi
+dell'art.~50.
+
+\begin{esame}
+La slide di confronto tra provider e deployer (slide~2 della lezione~2) è pensata ``anche per lo studio
+in vista dell'esame''.
+\end{esame}
+
+\subsection{Il percorso del provider}
+Otto tappe: classificare (Allegati~I o~III), progettare secondo i requisiti, sistema di gestione della
+qualità, documentazione tecnica, valutazione della conformità, dichiarazione UE e marcatura CE
+(fisica o digitale), registrazione nella banca dati UE, monitoraggio e segnalazione degli incidenti.
+
+\paragraph{Gestione dei rischi (art.~9).} Processo continuo e iterativo per tutto il ciclo di vita,
+dalla progettazione fino a dopo l'immissione sul mercato: identificare e analizzare i rischi noti e
+prevedibili, stimarli e valutarli, valutare anche i dati del monitoraggio successivo, adottare misure
+finché il rischio residuo è accettabile. Priorità: eliminare o ridurre i rischi \emph{by design}, poi
+mitigarli e controllarli, poi informare e formare i deployer. Come il GDPR, l'AI Act \textbf{fissa
+l'obiettivo, non i singoli passi}.
+
+\paragraph{Quali rischi?} Quando l'AI Act parla di rischio intende i rischi per \textbf{salute,
+sicurezza e diritti fondamentali}. Salute e sicurezza: si pensi al componente di sicurezza basato
+sull'IA di un ascensore. Diritti fondamentali: il diritto al lavoro (selezione dei CV), allo studio
+(ammissione a scuola o all'università), ad accedere a un prestito o a un mutuo.
+
+\begin{esame}
+I rischi considerati dall'AI Act sono quelli per \textbf{salute, sicurezza e diritti fondamentali}:
+Michele lo indica come ``importante anche per l'esame''.
+\end{esame}
+
+\paragraph{Dati e governance dei dati (art.~10).} Il provider deve conoscere l'origine dei dati, come
+li raccoglie, come progetta l'addestramento, come annota, etichetta, pulisce e arricchisce i dati. I set
+di addestramento, convalida e prova devono essere pertinenti, sufficientemente rappresentativi, per
+quanto possibile privi di errori e completi. ``Garbage in, garbage out'', e qui anche \emph{liability
+out}. Esempio: sistemi di selezione addestrati su dati con bias di genere, che escludevano certi profili
+perché nei dati storici non erano mai stati selezionati, riproducendo il bias nell'output a danno dei
+diritti fondamentali. Il nuovo \textbf{art.~4a} (introdotto dalla modifica del 2026) è una nuova base
+giuridica per trattare, a certe condizioni, categorie particolari di dati (salute, origine razziale,
+opinioni politiche, convinzioni religiose) allo scopo di prevenire e correggere i bias. Se il provider
+non ha verificato che il sistema produca output privi di bias, la governance dei dati non rispetta
+l'art.~10 e il sistema non può superare la valutazione della conformità.
+
+\paragraph{Documentazione tecnica (art.~11, Allegato~IV).} Come per ogni prodotto, c'è una
+documentazione che ne descrive le caratteristiche tecniche. Serve al deployer, ma anche alle autorità:
+se l'autorità ``bussa alla porta'' non tocca a lei indagare su come è fatto il sistema, è il provider a
+dover consegnare la documentazione. Va redatta prima dell'immissione e conservata per \textbf{10 anni}.
+
+\paragraph{Log (artt.~12 e~19).} Il sistema deve essere progettato per registrare automaticamente gli
+eventi per tutta la sua vita, così da individuare le situazioni di rischio, e per permettere al deployer
+di conservare i log per \textbf{almeno sei mesi}: gli obblighi dei due ruoli si intrecciano. I log
+possono essere \textbf{dati personali} (``Michele ha usato il sistema il 24 settembre per questi
+motivi''): il deployer li tratta secondo il GDPR.
+
+\paragraph{Istruzioni per l'uso (art.~13).} Sono decisive per l'art.~25, perché lì il provider dice al
+deployer per quale finalità va usato il sistema. Contengono identità e recapiti del provider,
+caratteristiche, capacità e limiti, misure di supervisione umana e anche come raccogliere, conservare e
+interpretare i log. Il deployer ha obblighi propri, ma è il provider a dovergli spiegare come
+adempierli.
+
+\paragraph{Supervisione umana (art.~14).} È lo \emph{human in the loop}, uno degli obblighi più citati.
+Ha due facce: per il provider è \textbf{by design}, per il deployer è organizzativa. Il provider progetta
+il sistema perché una persona possa capirne capacità e limiti, individuare anomalie, interpretare
+correttamente l'output, scavalcarlo (ignorarlo o ribaltarlo) e \textbf{fermare} il sistema se sta per
+fare qualcosa di sbagliato.
+
+\paragraph{Accuratezza, robustezza, cybersicurezza (art.~15).} Solo un accenno, perché se ne parla
+lunedì: accuratezza adeguata e dichiarata nelle istruzioni con le metriche; robustezza a errori, guasti e
+incoerenze, compresi i \emph{feedback loop} dei sistemi che continuano ad apprendere; resilienza agli
+attacchi, compresi quelli specifici dell'IA. Michele riferisce, per esperienza professionale, un aumento
+vertiginoso degli attacchi in Italia e in Europa. L'IA è un'arma a doppio taglio: li facilita, ma aiuta
+anche a rilevarli.
+
+\paragraph{Sistema di gestione della qualità (art.~17).} Tutto ciò che si è visto va
+\textbf{documentato} in un processo di conformità: procedure, istruzioni e policy interne. Ci lavorano
+più funzioni: l'ufficio legale, l'IT, il business. Chi lavorerà nell'IT di un'azienda parteciperà alla
+costruzione di alcuni di questi processi.
+
+\subsection{Valutazione della conformità, CE, registrazione}
+L'AI Act è una norma sui prodotti: come un giocattolo o un farmaco, un sistema ad alto rischio deve
+superare una \textbf{valutazione della conformità} prima di entrare nel mercato. La procedura dipende
+dal sistema:
+\begin{itemize}
+  \item \textbf{Allegato~I} (componente di sicurezza di un ascensore o di un'auto, giocattolo):
+    si segue la procedura della \textbf{normativa di settore} dell'Allegato~I, non quella dell'AI Act.
+    Le slide precisano che i requisiti AI Act si aggiungono a quella procedura.
+  \item \textbf{Allegato~III, punto~1 (biometria)}: per esempio il riconoscimento delle emozioni dei
+    \emph{clienti} (quello dei dipendenti è vietato). Se le norme armonizzate fossero applicate per
+    intero basterebbe il controllo interno; poiché \textbf{non esistono ancora}, di regola serve un
+    \textbf{organismo notificato}, autorizzato dall'AgID. Il provider gli consegna tutta la
+    documentazione; l'organismo la esamina, indica che cosa correggere e alla fine dà il via libera.
+  \item \textbf{Allegato~III, punti~2--8} (es.\ selezione dei CV): \textbf{controllo interno}.
+    L'impresa documenta tutto internamente e si assume la responsabilità di dichiarare il sistema
+    conforme.
+\end{itemize}
+Poi: \textbf{dichiarazione UE di conformità} (modello UE), \textbf{marcatura CE} (fisica sul prodotto o
+digitale) e \textbf{registrazione nella banca dati UE}. Anche con il controllo interno il sistema va
+registrato: ``non lo si può nascondere''. Dopo l'immissione gli obblighi continuano: monitorare,
+correggere (il ciclo di gestione dei rischi copre tutta la vita del prodotto) e segnalare gli incidenti
+gravi, che si vedranno lunedì.
+
+\subsection{La catena di fornitura (art.~25(4))}
+Come per NIS2 e GDPR, conta la governance dei fornitori. Il provider e ogni terzo che fornisce il
+sistema, il modello sottostante, strumenti, servizi, componenti o processi devono concordare
+\textbf{per iscritto} informazioni, capacità, accesso tecnico e assistenza. Lo scenario da evitare: c'è
+un incidente, la supervisione umana funziona, ma il componente difettoso è di un terzo e il provider non
+sa come verificarlo perché il fornitore non gli ha dato le istruzioni.
+
+\subsection{Il deployer}
+``Sarà molto più breve, lo prometto'': gran parte degli obblighi del deployer consiste nel
+\textbf{seguire le istruzioni del provider}.
+\begin{itemize}
+  \item Usare il sistema secondo le istruzioni e le misure tecniche e organizzative indicate.
+  \item Conservare i log sotto il proprio controllo per almeno sei mesi.
+  \item Monitorare il funzionamento e avvisare il provider se qualcosa non va.
+  \item Se il sistema decide su persone fisiche, informarle; obbligo in parte ridondante con il GDPR.
+  \item Se lo usano i dipendenti, o li riguarda (un sistema che valuta le prestazioni o decide promozioni
+    e licenziamenti: non vietato, ma ad alto rischio), informare \textbf{prima} i rappresentanti dei
+    lavoratori e i lavoratori interessati.
+\end{itemize}
+
+\paragraph{Supervisione umana vera.} Non può restare sulla carta, né essere affidata allo stagista
+appena arrivato. Serve una persona, o una funzione, \textbf{competente}, con l'\textbf{autorità} di
+scavalcare o fermare il sistema e la libertà di agire \textbf{senza chiedere il permesso} al manager.
+
+\paragraph{Informare le persone.} Si collega all'\textbf{art.~22 GDPR}: l'interessato ha diritto di non
+essere sottoposto a decisioni interamente automatizzate senza intervento umano, con alcune eccezioni.
+L'AI Act aggiunge il \textbf{diritto alla spiegazione} (art.~86): su richiesta, una spiegazione chiara e
+significativa della decisione presa con il sistema.
+
+\paragraph{FRIA (art.~27).} Michele cita il prof.~Vaciago e il prof.~Mantelero tra i maggiori esperti
+del tema. Ogni provider deve considerare i rischi per i diritti fondamentali nella gestione dei rischi
+(art.~9). Alcuni deployer devono inoltre svolgere una \textbf{valutazione d'impatto sui diritti
+fondamentali}: enti pubblici, privati che forniscono servizi pubblici, deployer di sistemi di
+\textbf{credit scoring} e di \textbf{determinazione dei prezzi delle assicurazioni vita e salute}.
+Esempio: una banca che usa un sistema per decidere se concedere un prestito ha tutti gli obblighi del
+deployer \textbf{più} la FRIA. La FRIA documenta processi in cui il sistema è usato, periodo e frequenza
+d'uso, persone interessate, rischi specifici di danno, misure di supervisione umana e misure da adottare
+se i rischi si concretizzano. Il legislatore ha scelto questi due casi dell'Allegato~III perché, se
+qualcosa va storto, colpiscono direttamente i diritti fondamentali delle persone.
+
+\begin{esame}
+La tabella di confronto tra \textbf{DPIA e FRIA} (slide~24: chi, quando, ambito, autorità, ponte tra le
+due) è indicata come ``molto utile in vista dell'esame''.
+\end{esame}
+
+\subsection{Provider e deployer a confronto}
+Il peso della conformità è sul provider: ha obblighi numerosi e complessi. Il deployer ha anch'esso
+diversi obblighi, ma molti consistono nel rispettare le istruzioni del provider. Esempio: il provider deve
+raggiungere gli obiettivi di robustezza e sicurezza fissati dagli articoli visti; il deployer deve avere
+misure tecniche e organizzative ``adeguate'', e capisce che cosa è adeguato dalle istruzioni del
+provider.
+
+Le quattro idee da tenere: (1) il provider è il \textbf{proprietario del prodotto}; (2) il deployer è
+l'\textbf{utilizzatore responsabile}; (3) \textbf{le prove sono tutto}: la documentazione serve a
+dimostrare la conformità prima del mercato, a rispondere alle ispezioni e soprattutto a ricostruire
+rischi, persone colpite e danni quando qualcosa va storto; (4) \textbf{i ruoli possono cambiare}: chi usa
+lo strumento in modo non compatibile con le istruzioni può diventare provider (art.~25).
+
+\subsection{Esercizio: Banca Aurora}
+Banca Aurora, banca italiana, acquista ScoreLine, un sistema di valutazione del merito creditizio, da
+un provider tedesco; gli operatori di filiale vedono un punteggio da 1 a 10 per ogni richiesta di
+prestito al consumo. Domande: (Q1) ScoreLine è ad alto rischio, e in base a quale disposizione? (Q2)
+Quali sono i tre obblighi più importanti della banca? (Q3) Serve una FRIA? E una DPIA? (Q4) Dopo sei
+mesi la banca riaddestra ScoreLine sui propri dati, cambiandone gli output: che cosa succede? Una
+traccia di soluzione dei redattori è nella Sezione~\ref{sec:aiact-aurora}.
+
+\section{Domande aperte e punti da verificare}
+\begin{verifica}
+\begin{itemize}
+  \item \textbf{Art.~50 e 2 dicembre 2026}: a lezione Michele dice che ``tutto l'art.~50'' sarà
+    applicabile dal 2 dicembre 2026. Secondo le slide del 23/11 l'art.~50 si applica dal \textbf{2
+    agosto 2026}; il 2 dicembre 2026 riguarda i nuovi divieti (ba) e (bb) e l'art.~50(2) per i sistemi
+    generativi già sul mercato (art.~111(4)). Si seguono le slide.
+  \item \textbf{Allegato~I}: a voce ``non si segue la procedura dell'AI Act ma quella di settore''; le
+    slide precisano che la procedura di settore va integrata con i requisiti AI Act (art.~43(3)).
+  \item \textbf{Cognome di Michele}: la trascrizione riporta ``Pellerzi'', anche nell'indirizzo e-mail
+    dettato a fine lezione; il 23/11 era ``Pedrezzi''. Verificare sul portale.
+  \item Il cognome del prof.\ ``Mantellero'' della trascrizione è reso come Mantelero (docente del
+    Politecnico che si occupa di valutazione d'impatto sui diritti); da confermare.
+  \item Linee guida della Commissione promesse sulla piattaforma (definizione, divieti, alto rischio in
+    bozza): quando arrivano, confrontarle con il Capitolo~\ref{cap:aiact}.
+\end{itemize}
+\end{verifica}

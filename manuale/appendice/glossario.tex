@@ -17,7 +17,14 @@ capitoli del manuale; qui una riga per voce.
 \midrule
 \endhead
 ACN & Agenzia per la Cybersicurezza Nazionale: autorità italiana competente per la NIS2 e autorità
-  nazionale di certificazione; ospita lo CSIRT Italia. \\
+  nazionale di certificazione; ospita lo CSIRT Italia. Per l'AI Act è autorità di vigilanza del mercato a
+  competenza generale e punto di contatto unico (D.lgs.~179/2026). \\
+AgID & Agenzia per l'Italia Digitale: autorità di notifica dell'AI Act, designa e controlla gli
+  organismi notificati (D.lgs.~179/2026). \\
+AI Board & Comitato europeo per l'IA: rappresentanti degli Stati membri, coerenza dell'applicazione
+  dell'AI Act. \\
+AI Office & Ufficio per l'IA presso la Commissione: vigilanza sui modelli GPAI e, dal 2026, competenza
+  esclusiva sui sistemi costruiti su un modello GPAI dello stesso provider (art.~75 AI Act). \\
 BCR & \emph{Binding Corporate Rules}: regole vincolanti d'impresa per i trasferimenti infragruppo
   (art.~47 GDPR). \\
 CB & \emph{Circumstances of the Breach}: fattore additivo della metodologia ENISA (perdita di
@@ -53,9 +60,12 @@ ENISA & Agenzia dell'UE per la cybersicurezza; mandato permanente con il CSA. \\
 ESAs & Autorità europee di vigilanza (EBA, ESMA, EIOPA): sorveglianza ai sensi di DORA. \\
 EU-CyCLONe & Rete europea per la gestione delle crisi informatiche su larga scala (NIS2, art.~16). \\
 EUCC & Primo schema europeo di certificazione adottato con il CSA, basato sui Common Criteria. \\
-FRIA & Valutazione d'impatto sui diritti fondamentali (AI Act), per alcuni \emph{deployer} di sistemi
-  ad alto rischio. \\
-GPAI & Modelli di IA per finalità generali (AI Act). \\
+FRIA & Valutazione d'impatto sui diritti fondamentali (art.~27 AI Act): prima del primo uso, per enti
+  pubblici, privati che forniscono servizi pubblici e deployer di sistemi per il merito creditizio e
+  per i prezzi delle assicurazioni vita e salute; risultati notificati all'autorità di vigilanza del
+  mercato. \\
+GPAI & \emph{General-Purpose AI}: modelli di IA per finalità generali (AI Act, artt.~51--56); rischio
+  sistemico presunto oltre $10^{25}$ FLOP di calcolo per l'addestramento. \\
 IS-1\ldots IS-4 & Tipologie ACN di incidente significativo NIS2; IS-3 = superamento dei livelli di
   servizio attesi definiti dal soggetto (slide del 16/11). \\
 IoC & \emph{Indicators of Compromise}: indicatori di compromissione da comunicare al CSIRT (NIS2). \\
@@ -63,15 +73,22 @@ ISMS & Sistema di gestione della sicurezza delle informazioni (ISO/IEC~27001). \
 LED & Direttiva (UE) 2016/680 sul trattamento dei dati in ambito penale e di polizia: fuori dal GDPR. \\
 MSP / MSSP & \emph{Managed (Security) Service Provider}: gestione dei servizi ICT B2B, Allegato~I
   NIS2 (es.\ assistenza remota, SOC). \\
+NB & \emph{Notified Body}, organismo notificato: valuta la conformità di terza parte. Nell'AI Act serve
+  per i sistemi biometrici (Allegato~III, punto~1) senza norme armonizzate applicate; in Italia lo designa
+  e controlla l'AgID. \\
 NIS Cooperation Group & Gruppo di cooperazione NIS (Stati, Commissione, ENISA): livello strategico,
   linee guida non vincolanti. \\
 PDCA & \emph{Plan--Do--Check--Act}: ciclo di miglioramento continuo dei sistemi di gestione ISO. \\
 PDE & \emph{Product with Digital Elements}: prodotto con elementi digitali, ambito del CRA. \\
+QMS & \emph{Quality Management System}: sistema di gestione della qualità del provider di un sistema di
+  IA ad alto rischio (art.~17 AI Act); semplificato per PMI e SMC. \\
 RTO / RPO & \emph{Recovery Time / Recovery Point Objective}: obiettivi di ripristino e di perdita
   massima di dati. \\
 SBOM & \emph{Software Bill of Materials}: distinta dei componenti software (CRA). \\
 SCCs & Clausole contrattuali tipo approvate dalla Commissione per i trasferimenti (art.~46 GDPR). \\
 SE & \emph{Severity}: risultato ENISA, $SE = DPC \times EI + CB$. \\
+SMC & \emph{Small mid-cap}: impresa a media capitalizzazione, con alleggerimenti introdotti dal Digital
+  Omnibus sull'IA (documentazione semplificata, sanzioni). \\
 SoA & \emph{Statement of Applicability}: elenco dei controlli dell'Annex~A ISO/IEC~27001 applicati
   o esclusi, con giustificazione. \\
 TIA & \emph{Transfer Impact Assessment}: valutazione richiesta con SCC e BCR dopo Schrems~II. \\
@@ -102,6 +119,14 @@ CRA, Reg.~(UE) 2024/2847 & Requisiti di cybersicurezza dei prodotti con elementi
   marcatura CE. \\
 AI Act, Reg.~(UE) 2024/1689 & Regolamento sull'IA basato sul rischio (pratiche vietate, alto
   rischio, trasparenza, GPAI). \\
+Digital Omnibus sull'IA, Reg.~(UE) 2026/1744 & Modifica l'AI Act: nuove scadenze (art.~113), due nuovi
+  divieti, alleggerimenti per PMI e SMC, AI Office rafforzato. \\
+L.~132/2025 & Legge italiana sull'IA; con i D.lgs.~160 e 179/2026 su autorità, sanzioni e regole
+  specifiche. \\
+Dir.~(UE) 2024/2853 & Nuova direttiva sulla responsabilità per danno da prodotti difettosi: il software
+  è un prodotto. \\
+DSA, Reg.~(UE) 2022/2065 & \emph{Digital Services Act}: obblighi delle piattaforme online. \\
+Data Act, Reg.~(UE) 2023/2854 & Accesso ai dati e loro condivisione. \\
 Convenzione 108 & Primo trattato internazionale vincolante sulla protezione dei dati (Consiglio
   d'Europa, 1981). \\
 Convenzione di Budapest & Convenzione sul cybercrime (2001): reati informatici armonizzati e

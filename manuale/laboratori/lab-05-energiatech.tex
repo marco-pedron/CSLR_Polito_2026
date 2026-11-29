@@ -4,13 +4,13 @@
 % =====================================================================
 
 \begin{nota}[Fonte]
-Laboratorio di venerdì 20/11/2026 (online), presentato a fine lezione il 16/11
-(Capitolo~\ref{lez:2026-11-16}). Fonti: le slide \emph{NIS2 Incident-Reporting Lab -- EnergiaTech
-S.p.A.} (14 slide), il \emph{pre-flight pack} (quadro normativo e lessico, da leggere prima) e due
-esempi svolti su un caso diverso (\emph{SalusNova}, piattaforma sanitaria): le tre notifiche NIS2 e la
-notifica al Garante. Il dossier del caso (Allegato~A) e il \emph{playbook} sono consegnati solo il
-giorno del laboratorio: questo capitolo prepara all'esercizio e non contiene fatti che non siano già
-stati comunicati. Il caso è inventato; quadro normativo e moduli sono reali.
+Laboratorio di venerdì 20/11/2026 (online, Capitolo~\ref{lez:2026-11-20}), presentato a fine lezione il
+16/11 (Capitolo~\ref{lez:2026-11-16}); le presentazioni dei gruppi si sono tenute il 23/11 e non sono
+riportate. Fonti: le slide \emph{NIS2 Incident-Reporting Lab -- EnergiaTech S.p.A.} (14 slide), il
+\emph{pre-flight pack} (quadro normativo e lessico), due esempi svolti su un caso diverso
+(\emph{SalusNova}, piattaforma sanitaria) e il \emph{playbook} distribuito il giorno del laboratorio,
+che contiene il dossier del caso (Allegato~A). Il caso è inventato; quadro normativo e moduli sono reali.
+La soluzione ufficiale non è ancora disponibile: lo svolgimento in fondo al capitolo è dei redattori.
 \end{nota}
 
 % ---------------------------------------------------------------------
@@ -50,6 +50,75 @@ operativa (OT) è separata dall'IT. Fatturazione, CRM, posta e assistenza client
 compromessi per giorni. Date, sistemi e indicatori sono nel dossier: Allegato~A.1 soggetto, contatti,
 fornitori; A.2 cronologia; A.3 indicatori di compromissione; A.4 impatti e interessati; A.5 portata;
 A.6 sistemi e loro ubicazione; A.7 misure presenti e mancanti; A.8 autoverifica.
+
+% ---------------------------------------------------------------------
+\section{Il dossier (Allegato~A)}
+\label{sec:lab05-dossier}
+
+Il playbook non dà \emph{injects} (fatti nuovi durante l'esercizio): tutto ciò che serve è nel dossier
+fin dall'inizio. Qui ci sono solo i fatti che servono a decidere; hash, IP e domini (A.3, 347
+indicatori in tutto) vanno nell'allegato IoC della notifica a 72 ore.
+
+\paragraph{Cronologia (A.2).} Day~0 = domenica 16 novembre 2025.
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{4.3cm} X}
+\toprule
+\textbf{Momento} & \textbf{Fatto}\\
+\midrule
+gio 2/10, T-45 & ricognizione\\
+dom 19/10, 14:35, T-30 & e-mail di phishing aperta (macro): \textbf{compromissione iniziale}\\
+lun 20/10, T-29 & escalation dei privilegi (server legacy non aggiornato, MS17-010)\\
+gio 6/11, T-10 & esfiltrazione di 487~GB\\
+dom 9/11, T-7 & difese disattivate (Defender, Veeam, shadow copy, agenti SIEM)\\
+\textbf{dom 16/11, 02:00} & \textbf{lancio del ransomware}\\
+\textbf{dom 16/11, 06:15} & \textbf{prima rilevazione credibile}: il turno di notte segnala perdita della
+  visualizzazione SCADA, schermate di riscatto, server di fatturazione che non risponde\\
+06:45 / 07:00 / $\sim$07:30 & cellula di crisi attivata / copie forensi / isolamento della rete completato\\
+08:00 / 11:00 & informati CEO, CdA, legale e HR / incaricata una società esterna di risposta agli incidenti\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\noindent Le scadenze non sono precalcolate: vanno ricavate dal momento di consapevolezza scelto dalla
+squadra.
+
+\paragraph{Impatti e interessati (A.4--A.5).}
+\begin{itemize}
+  \item \textbf{850 endpoint} cifrati: 45 file server, 10 database server su 12, 8 server applicativi,
+    320 postazioni, NAS di backup; tutti i domain controller. \textbf{Distribuzione elettrica: zero ore
+    di interruzione}, nessuno degli 8 sistemi SCADA compromesso. Circa \textbf{14 giorni} per il
+    ripristino completo dell'IT; posta persa per 7 giorni; fatturazione indisponibile, 47.000
+    transazioni ricostruite a mano.
+  \item Esfiltrazione: database clienti 120~GB, progetti 89~GB, dati finanziari 35~GB, posta dei
+    dirigenti 243~GB. Richiesta: 50~BTC entro 72~h, pubblicazione minacciata entro 7 giorni.
+  \item \textbf{450.000 clienti}: nome, cognome, indirizzo, codice fiscale, consumi, coordinate GPS
+    dell'impianto, corrispondenza con l'assistenza; \textbf{IBAN per 78.000} utenti con addebito
+    diretto. \textbf{Nessun dato degli artt.~9 e~10}. Esfiltrazione \textbf{confermata} (analisi
+    forense e minaccia dell'attaccante).
+  \item Costo lordo \textbf{4,7 milioni di euro} (2,1 recuperati dall'assicurazione); 47 articoli di
+    stampa nazionale; a valle 127 reclami al Garante e una class action.
+  \item Portata: il \textbf{3,2\%} dei clienti sono imprese multinazionali con sede in
+    \textbf{Germania e Francia}; gli interessati sono per lo più in Italia.
+\end{itemize}
+
+\paragraph{Soggetti e sistemi (A.1, A.6).} Firma tutte le notifiche il legale rappresentante (AD); c'è
+un DPO. Il fornitore esterno di manutenzione IT \textbf{TechSupport24} ha accesso remoto ai sistemi: il
+phishing usava un dominio che ne imitava il nome (\emph{typosquatting}). Se sia un responsabile ex
+art.~28 lo decide la squadra (sezione~E del modulo). Tutti i sistemi colpiti sono \textbf{on-premises},
+nelle sale macchine di Milano e dei tre centri di distribuzione: Active Directory (DC01 e DC02 cifrati),
+\texttt{SQL-BILLING} con i dati dei clienti, server di fatturazione, CRM ed ERP, posta aziendale (portata
+su Microsoft~365 solo come misura di ripristino, al Day~4). La rete SCADA è separata, ma raggiungibile
+dall'IT attraverso un \emph{jump server}.
+
+\paragraph{Misure di sicurezza (A.7).} \emph{Presenti}: Defender basato su firme (disattivato
+dall'attaccante); backup Veeam giornaliero online più uno settimanale offline, che è sopravvissuto e ha
+permesso il ripristino; SIEM; segmentazione IT/OT in VLAN; polizza cyber; piano di risposta agli
+incidenti solo sulla carta. \emph{Mancanti o inadeguate}: nessun EDR (i 30 giorni di permanenza passano
+inosservati); nessuna MFA sugli account privilegiati (una credenziale rubata diventa Domain Admin);
+server Windows 2012 non aggiornato (vettore di escalation); nessun filtro avanzato della posta;
+backup online non isolato; separazione IT/OT debole in pratica; formazione carente e piano di risposta
+mai provato. Il playbook avverte che dichiarare al Garante le carenze rispetto all'art.~32 prima che le
+trovi lui ``è un merito, non una perdita''.
 
 % ---------------------------------------------------------------------
 \section{Che cosa si valuta}
@@ -100,9 +169,15 @@ NIS2 decorrono dall'\textbf{evidenza} dell'incidente, non dall'ingresso dell'att
 % ---------------------------------------------------------------------
 \section{Consegna}
 
-Un file ZIP per squadra, con il nome del gruppo, caricato su una \emph{file request} SharePoint; dentro
-esattamente sei file (\texttt{.md}, \texttt{.docx} o \texttt{.pdf}, in modo coerente), senza password.
-Senza nome del gruppo e membri la consegna non è attribuibile e viene scartata.
+Un file ZIP per squadra, che ha per nome il nome del gruppo, caricato su una \emph{file request}
+SharePoint; dentro esattamente sei file (\texttt{.md}, \texttt{.docx} o \texttt{.pdf}, in modo
+coerente), senza password. Senza nome del gruppo e membri la consegna non è attribuibile e viene
+scartata. Il playbook chiude il dubbio lasciato dal pre-flight pack: \textbf{tutti i documenti,
+relazione finale compresa, si scrivono nei 90 minuti}; non c'è una parte da fare a casa. La relazione
+finale si scrive dal dossier, che contiene già i dati a un mese (A.4). La nota di accompagnamento è un
+documento a sé: circa una pagina in prosa, firmata con il nome del gruppo, che risponde alle otto
+domande di autovalutazione. In aula: lezione fino alle 13:00, caricamento entro le \textbf{13:15}
+(Capitolo~\ref{lez:2026-11-20}).
 
 \begin{center}
 \small
@@ -193,44 +268,143 @@ l'esfiltrazione non fosse confermata? La notifica ex art.~33 contraddice il docu
 rimasto come segnaposto? La compromissione di circa 30 giorni sposta qualche scadenza? La copertura
 mediatica fa scattare altro? Che cosa cambiano i \textbf{78.000 IBAN}?
 
-\begin{integrazione}[Spunti di metodo (dei redattori, da verificare sul dossier)]
-Non sono soluzioni: il dossier si vede solo il 20/11 e i fatti decisivi (orari, numeri, sistemi) sono
-lì. Sono le domande che il quadro normativo suggerisce di porsi.
+% ---------------------------------------------------------------------
+\section{Svolgimento ragionato}
+\label{sec:lab05-svolgimento}
+
+\paragraph{Le regole del playbook.} Prima delle scelte, le regole che il materiale del corso fissa
+(playbook, \S\S~12.3--12.5, dalla \emph{Guida alla lettura} ACN):
 \begin{itemize}
-  \item \textbf{Significatività}: l'art.~23(3) ha due rami (grave perturbazione o perdite per il
-    soggetto; danni considerevoli ad altri). La distribuzione elettrica non interrotta non chiude la
-    questione: fatturazione, CRM e assistenza ferme per giorni e l'esfiltrazione di dati dei clienti
-    vanno pesate a parte.
-  \item \textbf{Tipologie ACN}: dai fatti già noti sono candidate l'IS-1 (dati esfiltrati verso
-    l'esterno), l'IS-3 (se i livelli di servizio attesi definiti dal soggetto sono stati superati) e
-    l'IS-4 (accesso non autorizzato, che conta perché il soggetto è essenziale). Va verificato tutto sul
-    dossier.
-  \item \textbf{Orologio}: i 30 giorni di permanenza non anticipano i termini, che decorrono
-    dall'\emph{evidenza}; il punto è fissare quando, tra domenica notte e lunedì mattina, il soggetto ha
-    avuto elementi oggettivi. L'orologio GDPR parte quando il titolare ha ragionevole certezza di una
-    violazione di dati personali, che può coincidere o no.
-  \item \textbf{GDPR}: clienti non tutti italiani (``un indizio'', secondo il docente) fanno pensare
-    all'impatto transfrontaliero (sezione N) e al meccanismo dello sportello unico; dati bancari come gli
-    IBAN pesano sul rischio per gli interessati e quindi sulla decisione ex art.~34; vanno trattati
-    secondo la metodologia ENISA di severità (Capitolo~\ref{cap:data-breach}).
-  \item \textbf{Altre notifiche}: la denuncia all'autorità giudiziaria e le autorità di settore (per
-    l'energia, ARERA) sono fuori dal nucleo dell'esercizio, ma vanno almeno dichiarate se i fatti le
-    fanno scattare (sezione M del modulo, campo 18 della notifica NIS2).
+  \item i termini di 24 e 72 ore decorrono dall'\textbf{evidenza} dell'incidente, cioè da quando il
+    soggetto ha elementi oggettivi da cui risulta che un incidente si è verificato; l'evidenza può
+    venire dal monitoraggio, da attori esterni (es.\ il CSIRT) o da attori interni, come un utente che
+    segnala un guasto;
+  \item un incidente può rientrare in più tipologie IS insieme; l'\textbf{IS-4} vale solo per i
+    soggetti essenziali; i livelli di servizio attesi dell'IS-3 sono definiti dal soggetto (misura
+    DE.CM-01) e di regola \textbf{non coincidono con gli SLA} contrattuali;
+  \item gli Allegati~3--4 sono una \textbf{base minima}: un incidente significativo secondo la
+    definizione di legge (art.~25, c.~4, D.lgs.~138/2024) va notificato anche se non rientra in
+    IS-1\ldots IS-4; anche un evento accidentale può esserlo;
+  \item livello UE (art.~23 della direttiva) e livello nazionale (art.~25 del decreto, determinazioni
+    ACN) vanno citati in paragrafi separati, ogni atto con numero e data;
+  \item ciò che il dossier non stabilisce si scrive come segnaposto dichiarato
+    (\texttt{[not established -- to be confirmed]}), mai inventato.
+\end{itemize}
+
+\begin{integrazione}[Svolgimento dei redattori -- non è una soluzione ufficiale]
+\paragraph{Significatività.} L'incidente è significativo su \textbf{entrambi i rami} dell'art.~23(3).
+Ramo~(a): grave perturbazione operativa (fatturazione, CRM, posta e assistenza ferme per circa 14 giorni,
+47.000 transazioni da ricostruire) e perdite finanziarie (4,7 milioni lordi). Ramo~(b): danni
+considerevoli ad altri, con l'esfiltrazione confermata dei dati di 450.000 clienti, 78.000 con IBAN,
+sotto minaccia di pubblicazione. La distribuzione elettrica mai interrotta non esclude la
+significatività: pesa solo sulla gravità, che è \textbf{alta} e non critica.
+
+\paragraph{Tipologie ACN.} \textbf{IS-4} è evidente già alle 06:15: cifrare tutto il dominio, domain
+controller compresi, richiede privilegi che nessuno ha concesso. \textbf{IS-1} è dichiarabile come
+sospetta nel preallarme (lo afferma la nota di riscatto) e come evidente nella notifica, dopo la
+conferma forense. \textbf{IS-3} dipende dai livelli di servizio attesi definiti con la DE.CM-01, che il
+dossier non indica: si lascia come segnaposto, senza affermarla né escluderla. \textbf{IS-2} non si
+dichiara: la cifratura riguarda la disponibilità e non c'è prova di dati alterati verso l'esterno.
+
+\paragraph{Orologi e scadenze.} L'evidenza c'è alle \textbf{06:15 di domenica 16/11} (segnalazione del
+turno di notte). Non le 02:00, quando nessuno sapeva ancora nulla; non le 06:45 o le 08:00
+(attivazione della cellula di crisi, informazione del CdA), che sono passaggi formali e non aggiungono
+evidenza. I 30 giorni di permanenza non anticipano nulla: contano come inizio dell'incidente (campo~2,
+sezione~F.1 del modulo) e nella causa di fondo. Ne derivano: preallarme entro \textbf{lun 17/11,
+06:15}; notifica NIS2 entro \textbf{mer 19/11, 06:15}; relazione finale entro un mese dalla notifica
+\emph{effettivamente inviata}. Per il GDPR l'orologio può partire allo stesso momento: il server che
+non risponde è \texttt{SQL-BILLING}, che contiene i dati dei clienti, quindi la violazione di
+disponibilità di dati personali è già evidente. Si può anche sostenere un momento successivo, ma va
+motivato. In ogni caso la notifica al Garante va inviata entro \textbf{mer 19/11, 06:15}. Anche nel
+weekend le scadenze corrono.
+
+\paragraph{Le tre notifiche NIS2.} Il \textbf{preallarme} resta breve: identità, due orari distinti
+(inizio, consapevolezza), tipologie con il loro grado di certezza, gravità iniziale, impatto sui servizi,
+azioni fatte con orario, richiesta di assistenza. Atto malevolo: \textbf{sì} (ransomware con
+estorsione). Impatto transfrontaliero: \textbf{potenziale}, per i clienti con sede in Germania e
+Francia. La \textbf{notifica a 72 ore} aggiorna il preallarme con la \emph{kill chain} ricostruita da
+A.2, gli IoC di A.3, i sistemi di A.6, le misure tecniche e organizzative, i soggetti informati e un
+rimando alla notifica separata al Garante. La \textbf{relazione finale} copre le quattro voci
+dell'art.~23(4)(d) con i dati a un mese di A.4 e chiude con il piano correttivo, che riprende una per
+una le carenze di A.7 (EDR, MFA sui privilegiati, dismissione del server legacy, filtro della posta,
+backup isolati, \emph{jump server} IT/OT, formazione e prova del piano di risposta).
+
+\paragraph{Il modulo del Garante.}
+\begin{itemize}
+  \item \textbf{B}: notifica \textbf{preliminare} (art.~33(4)), perché l'analisi della posta dei
+    dirigenti e dei dati finanziari (altri interessati?) è ancora in corso. Deve restare coerente con I
+    e L, dove la valutazione del rischio è già conclusa.
+  \item \textbf{E}: un manutentore IT con accesso remoto ai sistemi che trattano i dati dei clienti è
+    verosimilmente un \textbf{responsabile ex art.~28}. Il punto delicato è non presentarlo come fonte
+    della violazione: il suo dominio è stato solo imitato.
+  \item \textbf{F}: intervallo di accesso illecito dal 19/10 alle 14:35 all'isolamento del 16/11;
+    natura: \textbf{riservatezza e disponibilità}, non integrità; causa: atto esterno intenzionale;
+    sistemi on-premises in Italia (F.8); misure presenti \emph{e} mancanti, con il vettore che ciascuna
+    avrebbe coperto (F.9); categorie particolari: \textbf{escluse}, e va scritto esplicitamente (F.12).
+  \item \textbf{I}: rischio \textbf{elevato}. Con la metodologia ENISA (Capitolo~\ref{cap:data-breach})
+    si possono distinguere due gruppi: tutti i clienti (consumi e posizione: DPC~2; EI~1; CB = 0,5
+    riservatezza + 0,25 disponibilità temporanea + 0,5 intento malevolo = 1,25; SE = 3,25, alta) e i
+    clienti con IBAN (DPC~3; SE = 4,25, molto alta).
+  \item \textbf{L}: comunicazione agli interessati \textbf{sì}, prima della scadenza della minaccia di
+    pubblicazione, con consigli pratici (controllare gli addebiti, rivolgersi alla banca, diffidare di
+    chi chiede dati a nome dell'azienda). Nessuna esenzione dell'art.~34(3): i dati erano in chiaro,
+    nessuna misura successiva elimina il rischio, i contatti dei clienti sono disponibili.
+  \item \textbf{M}: dichiarare la notifica al CSIRT Italia (binario separato) e l'eventuale denuncia
+    all'autorità giudiziaria. \textbf{N}: lo stabilimento è solo in Italia e i clienti tedeschi e
+    francesi sono persone giuridiche. Il GDPR tutela solo i loro referenti, quindi ``no'' è sostenibile
+    se motivato. Va però spiegato perché il preallarme NIS2 dice ``potenziale impatto
+    transfrontaliero'': sono due test diversi, uno sui servizi e uno sugli interessati.
+\end{itemize}
+
+\paragraph{Altre comunicazioni (trappola~5).} Ai \textbf{destinatari del servizio}, se opportuno, va
+dato un avviso dell'incidente che incide sui servizi (art.~23(1) NIS2): qui fatturazione e assistenza.
+L'articolo di stampa non fa scattare un'altra notifica: è il CSIRT che può informare il pubblico o
+chiedere al soggetto di farlo (art.~23(7)). La comunicazione ex art.~34, però, conviene che arrivi ai
+clienti prima che leggano la notizia sui giornali. Autorità di settore come ARERA non compaiono nel
+playbook: chi le indica deve dire su quale base, e la distribuzione non si è interrotta.
+
+\paragraph{Se l'esfiltrazione non fosse confermata (domanda~3).} Il binario NIS2 cambierebbe poco:
+resterebbero il ramo~(a) e l'IS-4, mentre l'IS-1 resterebbe sospetta. Anche il binario GDPR resterebbe:
+la cifratura di \texttt{SQL-BILLING} è una violazione di disponibilità, e un attaccante con privilegi di
+dominio per 30 giorni è già un accesso non autorizzato (art.~4(12)). Cambierebbe il livello di rischio,
+e con esso la decisione sull'art.~34.
+\end{integrazione}
+
+\begin{integrazione}[La consegna di un gruppo del corso]
+Le scelte principali di una squadra del corso, come esempio di consegna completa (sei file in
+\texttt{.md}). Non è una soluzione validata: il voto e la soluzione ufficiale non sono ancora noti.
+\begin{itemize}
+  \item \textbf{Tempi dichiarati} (nella cronologia del caso): preallarme dom 16/11 alle 12:30
+    (6~h~15 dopo la consapevolezza); notifica NIS2 mar 18/11 alle 16:00 e Garante alle 16:30; relazione
+    finale il 16/12, con scadenza calcolata al 18/12 cioè un mese dall'invio reale della notifica.
+    Ogni documento indica in testa il destinatario, la scadenza e la base giuridica, separando il
+    livello UE da quello nazionale.
+  \item \textbf{Classificazione}: significativo su entrambi i rami; IS-4 evidente, IS-1 sospetta nel
+    preallarme ed evidente nella notifica, IS-3 come segnaposto (livelli attesi non documentati),
+    IS-2 esclusa; gravità ``alta'', non ``critica'', per la distribuzione non interrotta.
+  \item \textbf{Garante}: notifica preliminare; TechSupport24 nella sezione~E come responsabile ex
+    art.~28, con il contratto come segnaposto e la precisazione che non è la fonte della violazione;
+    rischio elevato con i due calcoli ENISA (3,25 e 4,25); comunicazione a tutti i 450.000 clienti dal
+    20/11, rafforzata per i 78.000 con IBAN; N = no, motivato.
+  \item \textbf{Altre azioni dichiarate}: denuncia alla Polizia Postale il 17/11; avviso ai
+    destinatari del servizio (sito e risponditore del call center) dal 17/11; registro delle violazioni
+    aggiornato (art.~33(5)). Sono decisioni prese dalla squadra nel suo ruolo di cellula di notifica,
+    non fatti del dossier.
+  \item \textbf{Segnaposto}: solo per i fatti che un campo richiede e il dossier non dà (livelli di
+    servizio attesi, numeri di telefono completi, contratto ex art.~28, record negli altri insiemi
+    esfiltrati); nella nota di accompagnamento, per ognuno, chi lo completerebbe nella realtà (CISO,
+    DPO, società di risposta agli incidenti, ufficio legale).
+  \item \textbf{Controllo di coerenza}: tutti i documenti partono da un'unica scheda dei fatti, con
+    gli stessi orari e numeri; i due binari cambiano destinatario e oggetto, non i fatti.
 \end{itemize}
 \end{integrazione}
 
 \begin{verifica}
 \begin{itemize}
-  \item Le slide chiedono tutti e sei i file nei 90 minuti, relazione finale compresa; il pre-flight
-    pack parla della relazione finale come compito \emph{da casa}. Il termine di consegna è ``da
-    confermare durante la sessione''.
   \item Lo scenario è datato 16 novembre \textbf{2025} (Day~0): è la data fittizia del caso.
-  \item Il riferimento ``Capitolo~\ref{cap:data-breach}'' per la metodologia ENISA è un rimando dei
-    redattori: il laboratorio non la richiede esplicitamente.
+  \item Il richiamo alla metodologia ENISA (Capitolo~\ref{cap:data-breach}) è dei redattori: il
+    laboratorio non la richiede esplicitamente.
+  \item Soluzione ufficiale e voti del laboratorio sono attesi: integrare questa sezione quando
+    arrivano.
 \end{itemize}
 \end{verifica}
-
-% ---------------------------------------------------------------------
-\section{Svolgimento}
-\dacompletare{Da scrivere dopo il laboratorio del 20/11/2026, con il dossier (Allegato~A), il
-playbook e l'eventuale debriefing del docente.}

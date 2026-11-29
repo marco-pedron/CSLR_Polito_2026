@@ -2,67 +2,212 @@
 \label{cap:aiact}
 
 \begin{nota}[Stato e fonti]
-\textbf{Stato: non ancora trattato a lezione} (lezione dedicata prevista dopo NIS2 e DORA, data non
-ancora comunicata). Questo capitolo è un \textbf{inquadramento provvisorio}. Fonti usate: slide
-introduttive (\emph{01.~Introductory class}, in particolare la slide sull'AI Act), glossario del
-laboratorio~1, diario delle lezioni del 21/09, 28/09, 05/10, 02/11 e 09/11; come fonte secondaria gli
-\textbf{appunti di studenti dell'A.A.~2025/26}, sempre indicati come tali e in alcuni punti superati.
-Tutto il resto è nei riquadri viola di integrazione.
+Trattato a lezione il \textbf{23/11} (lezione~1, \emph{The AI Act at a glance},
+Capitolo~\ref{lez:2026-11-23}): introduzione di Vaciago e lezione di Michele sulle slide
+\emph{09.~Lesson\_1\_AI\_Act\_Overview} (42 slide), e il \textbf{27/11} (lezione~2, \emph{Inside the high-risk regime},
+Capitolo~\ref{lez:2026-11-27}): fine delle slide \emph{09} (32--42) e slide \emph{10.~Lesson~2 -- AI Act
+-- Provider\&Deployer} (27 slide), entrambe da Michele, online. Le slide seguono il \textbf{testo
+consolidato modificato dal Reg.~(UE) 2026/1744} (\emph{Digital Omnibus on AI}). Incidenti gravi
+(art.~73) e cybersicurezza (art.~15) saranno approfonditi il 30/11 (lezione~3). Altre fonti: slide introduttive
+(\emph{01.~Introductory class}), glossario del laboratorio~1, diario delle lezioni del 21/09, 28/09,
+05/10, 02/11 e 09/11. Ciò che non viene dal corso è nei riquadri viola di integrazione.
 \end{nota}
 
 % =====================================================================
 \section{Natura e logica del regolamento}
 \label{sec:aiact-natura}
 
-L'AI Act (Regolamento (UE) 2024/1689) è un \textbf{regolamento}. Secondo le slide ``non protegge i dati
-e non protegge le reti: regola un \textbf{sistema che decide}'' e importa tutto ciò che si è visto per
-le altre norme. Il bene protetto è \textbf{il sistema di IA e chi vi è esposto}; nella linea del tempo
-del corso è la generazione 2024 (CRA e AI Act) in cui \textbf{il prodotto e il modello} entrano nel
-perimetro.
-
-Punti emersi a lezione:
+\paragraph{Due anime in un regolamento.} L'AI Act (Reg.~(UE) 2024/1689) unisce due logiche:
 \begin{itemize}
-  \item gli obblighi crescono con il rischio: la stessa logica dell'art.~32 GDPR applicata a un
-    prodotto; nella ``grammatica comune'' l'AI Act compare con gli \textbf{artt.~9} (sistema di
-    gestione dei rischi lungo tutto il ciclo di vita) e \textbf{15} (accuratezza, robustezza,
-    cybersicurezza);
-  \item per la prima volta un regolamento UE nomina gli \textbf{attacchi di machine learning} (data e
-    model poisoning, esempi avversari, evasione del modello) come oggetto di un obbligo di compliance;
-  \item è l'esempio di una legge che insegue la tecnologia: nato nel 2020, nella prima bozza non
-    prevedeva nulla sull'IA generativa, aggiunta in corsa dopo il novembre 2022 (lezione del 21/09);
-  \item fa scuola fuori dall'UE: alcuni Stati USA, come la California, si stanno avvicinando
-    all'AI Act;
-  \item \textbf{IA ad alto rischio $\neq$ IA generativa}: i sistemi ad alto rischio non sono gli LLM,
-    ma in gran parte sistemi legati a infrastrutture critiche e macchinari; l'IA generativa diventa
-    rilevante per l'uso (selezione del personale, cybersicurezza);
-  \item riguarda in primo luogo i \textbf{provider} di sistemi di IA (lezione del 02/11).
+  \item \textbf{sicurezza dei prodotti} (logica del mercato interno): l'IA come prodotto, con requisiti
+    armonizzati, valutazione della conformità, marcatura CE e vigilanza del mercato. È lo stesso
+    \emph{New Legislative Framework} usato per macchine, giocattoli e dispositivi medici. Obiettivo: un
+    solo insieme di regole per 27 Stati, così che i sistemi conformi circolino liberamente;
+  \item \textbf{diritti fondamentali} (logica della Carta): l'IA come fonte di rischio per le persone
+    (discriminazione, opacità, manipolazione, sorveglianza, perdita di controllo umano). Obiettivo:
+    proteggere salute, sicurezza e diritti della Carta, compresi democrazia, Stato di diritto e
+    ambiente (art.~1).
+\end{itemize}
+Il risultato è un regolamento \textbf{orizzontale e basato sul rischio}: gli obblighi crescono con il
+rischio creato dall'\emph{uso} del sistema, non con la tecnologia.
+
+\paragraph{Dalla lezione del 23/11.} Per la prima volta \textbf{ogni sistema di IA è un prodotto}, e
+l'AI Act ne regola l'ingresso nel mercato UE; le persone esposte sono ``persone fisiche'', non
+``interessati''. Il GDPR invece è basato su principi e diritti. Proprio perché regola una tecnologia e
+non un diritto, l'AI Act rischia di invecchiare prima di applicarsi: i modelli GPAI sono stati
+aggiunti in corsa e gli agenti di IA non sono nominati (Michele). Per Vaciago è il regolamento più
+complesso del quadro europeo. Restano irrisolti due ``elefanti nella stanza'', privacy e diritto
+d'autore nell'addestramento dei modelli: lo mostra la richiesta ex art.~15 GDPR a Common Crawl, rimasta
+senza risposta. L'AI Act è stato modificato prima ancora di essere pienamente applicabile, anche per
+la trattativa politica con gli Stati Uniti sui dazi.
+
+\paragraph{L'ecosistema.} L'AI Act non vive da solo. Le slide lo collocano accanto a GDPR, NIS2, CRA,
+DORA, \emph{Digital Services Act} (Reg.~2022/2065, piattaforme online), \emph{Data Act}
+(Reg.~2023/2854, accesso ai dati e condivisione), nuova direttiva sulla responsabilità per danno da
+prodotti difettosi (Dir.~2024/2853: il software è un prodotto) e normative di settore dell'Allegato~I
+(macchine, dispositivi medici, giocattoli\ldots).
+
+\paragraph{Che tipo di norma è.}
+\begin{enumerate}
+  \item \textbf{Un regolamento}: direttamente applicabile, senza recepimento. Le leggi nazionali
+    colmano solo i vuoti che lascia: autorità, procedura sanzionatoria, sandbox.
+  \item \textbf{Un testo vivo}: modificato dal Reg.~(UE) 2026/1744 (\emph{Digital Omnibus on AI}), che
+    porta nuove scadenze, nuovi divieti, alleggerimenti per PMI e SMC (\emph{small mid-caps}) e un
+    AI Office più forte.
+  \item \textbf{Italia}: L.~132/2025 (legge nazionale sull'IA) e D.lgs.~160 e 179/2026 su autorità,
+    sanzioni e regole specifiche. Secondo Michele toccano molto il diritto del lavoro (uso dell'IA sui
+    dipendenti) e \textbf{non sono materia d'esame}.
+  \item \textbf{Conta la soft law}: linee guida della Commissione (definizione di sistema di IA,
+    divieti, classificazione, art.~50), codici di buone pratiche, norme armonizzate. Non sono
+    vincolanti, ma orientano l'applicazione.
+\end{enumerate}
+
+\paragraph{Dalle lezioni precedenti.}
+\begin{itemize}
+  \item Secondo le slide introduttive l'AI Act ``non protegge i dati e non protegge le reti: regola un
+    \textbf{sistema che decide}''; nella linea del tempo del corso è la generazione 2024 (CRA e AI Act)
+    in cui il prodotto e il modello entrano nel perimetro.
+  \item Nella ``grammatica comune'' compare con gli \textbf{artt.~9} (gestione dei rischi lungo tutto il
+    ciclo di vita) e \textbf{15} (accuratezza, robustezza, cybersicurezza). Per la prima volta un
+    regolamento UE nomina gli \textbf{attacchi di machine learning} come oggetto di un obbligo di
+    compliance.
+  \item È l'esempio di una legge che insegue la tecnologia: nato nel 2020, nella prima bozza non
+    prevedeva nulla sull'IA generativa, aggiunta in corsa dopo il novembre 2022. Fa scuola anche fuori
+    dall'UE, per esempio in California (lezione del 21/09).
+  \item \textbf{IA ad alto rischio $\neq$ IA generativa}: l'alto rischio dipende dall'uso (selezione del
+    personale, infrastrutture critiche, macchinari), non dal tipo di modello (lezione del 21/09).
 \end{itemize}
 
-\paragraph{Appunti A.A.~2025/26.} Il sistema di IA è definito come un sistema automatizzato che opera
-con livelli variabili di autonomia, può adattarsi dopo la diffusione e deduce dagli input come generare
-output che influenzano ambienti fisici o virtuali: una definizione volutamente ampia, che rende difficile
-distinguere l'IA dall'automazione complessa. Il regolamento si applica anche fuori dall'UE quando gli
-output sono usati nell'Unione. Esclusioni citate: scopi esclusivamente militari, ricerca scientifica,
-ricerca e prove prima dell'immissione sul mercato (non le prove in condizioni reali), licenze libere e
-open source, uso personale non professionale. Gli appunti segnalano inoltre due aree che restano
-irrisolte (protezione dei dati nell'addestramento dei modelli generativi e diritto d'autore) e il
-confronto con la Cina, dove ogni contenuto generato da IA va dichiarato.
+% =====================================================================
+\section{Definizioni chiave}
+\label{sec:aiact-definizioni}
 
-\begin{integrazione}[definizione (art.~3(1)) e ambito (art.~2)]
+Nell'AI Act ``l'etichetta decide gli obblighi'': bisogna stabilire se si ha davanti un sistema di IA e
+quale ruolo si ha nella catena del valore.
+
+\paragraph{Sistema di IA (art.~3(1)).} ``Un sistema automatizzato progettato per funzionare con livelli
+di autonomia variabili e che può presentare adattabilità dopo la diffusione e che, per obiettivi
+espliciti o impliciti, deduce dall'input che riceve come generare output quali previsioni, contenuti,
+raccomandazioni o decisioni che possono influenzare ambienti fisici o virtuali.'' Le slide lo scompongono
+in sette elementi: (1) basato su macchina; (2) autonomia variabile; (3) può adattarsi dopo la
+diffusione; (4) obiettivi espliciti o impliciti; (5) \textbf{deduce dall'input}; (6) genera output;
+(7) influenza ambienti. \textbf{L'elemento~5 è decisivo}: la capacità di inferenza separa i sistemi di IA
+dal software tradizionale (linee guida della Commissione sulla definizione, febbraio 2025, circa 13
+pagine, caricate sulla piattaforma). La definizione era stata criticata perché quasi ogni software
+sembrava rientrarvi (lezione del 23/11).
+
+\begin{esame}
+Alla domanda ``che cosa distingue un sistema di IA da un comune sistema automatizzato?'' si risponde con
+la \textbf{capacità di inferenza}. Le domande su provider e deployer riguardano i \textbf{sistemi}, non i
+modelli (lezione del 23/11).
+\end{esame}
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{X X}
+\toprule
+\textbf{Dentro: tecniche che deducono} & \textbf{Fuori: capacità di inferenza limitata}\\
+\midrule
+Machine learning: supervisionato, non supervisionato, auto-supervisionato, per rinforzo &
+  Sistemi per migliorare l'ottimizzazione matematica (es.\ accelerare metodi consolidati)\\
+Deep learning, compresi i grandi modelli linguistici e di visione &
+  Elaborazione di dati con regole predefinite (ordinare, filtrare, fogli di calcolo)\\
+Approcci logici e basati sulla conoscenza: basi di conoscenza, motori inferenziali, ragionamento
+  simbolico & Sistemi basati su euristiche classiche; previsioni con regole statistiche elementari (es.\
+  una media)\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\paragraph{Modello $\neq$ sistema (art.~3(63) e (66)).} Il \textbf{modello} (pesi e architettura) è un
+componente: diventa un \textbf{sistema} quando gli si aggiungono interfaccia utente, pipeline di dati,
+guardrail e filtri, log, integrazioni e API. Un \textbf{modello GPAI} mostra una generalità
+significativa e svolge un'ampia gamma di compiti distinti (art.~3(63)) ed è regolato dal Capo~V. Un
+\textbf{sistema GPAI} è un sistema costruito su un modello GPAI (art.~3(66)) e può essere ad alto rischio
+se usato per una finalità ad alto rischio. La stessa impresa può avere due cappelli: provider del modello
+e provider del sistema.
+
+\paragraph{Gli operatori (art.~3(3)--(8)).}
 \begin{itemize}
-  \item Testo dell'art.~3(1), in sintesi: sistema automatizzato progettato per funzionare con livelli
-    di autonomia variabili, che può presentare adattabilità dopo la diffusione e che, per obiettivi
-    espliciti o impliciti, \textbf{deduce} dagli input ricevuti come generare output (previsioni,
-    contenuti, raccomandazioni, decisioni) che possono influenzare ambienti fisici o virtuali. La
-    capacità di inferenza è l'elemento che distingue l'IA dal software tradizionale; la Commissione ha
-    pubblicato linee guida sulla definizione.
-  \item \textbf{Esclusione open source}: vale solo in parte. Non copre i sistemi immessi sul mercato
-    come ad alto rischio, quelli che rientrano nelle pratiche vietate o negli obblighi di trasparenza
-    dell'art.~50 (art.~2(12)).
-  \item \textbf{Alfabetizzazione in materia di IA} (art.~4): provider e deployer devono garantire un
-    livello sufficiente di competenza del personale che usa i sistemi; si applica dal 2 febbraio 2025.
+  \item \textbf{Provider} (3(3)), ``costruisce e firma'': sviluppa un sistema di IA o un modello GPAI, o
+    lo fa sviluppare, e lo immette sul mercato o lo mette in servizio con il proprio nome o marchio, a
+    pagamento o gratuitamente.
+  \item \textbf{Deployer} (3(4)), ``usa sotto la propria autorità'': imprese, enti pubblici,
+    professionisti; escluso l'uso personale non professionale.
+  \item \textbf{Importatore} (3(6)), ``porta nell'UE'': stabilito nell'UE, immette sul mercato un
+    sistema con il nome o il marchio di un soggetto stabilito in un paese terzo.
+  \item \textbf{Distributore} (3(7)), ``passa di mano'': ogni altro soggetto della catena che rende
+    disponibile il sistema sul mercato UE.
 \end{itemize}
-\end{integrazione}
+A lezione: i ruoli da avere chiarissimi sono \textbf{provider e deployer}. Importatore e distributore si
+capiscono pensando al sistema come prodotto: una telecamera con riconoscimento facciale prodotta in Cina e
+rivenduta da un'azienda europea fa di questa l'importatore.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.2cm} X}
+\toprule
+\textbf{Anello della catena} & \textbf{Che cosa fa}\\
+\midrule
+Provider & progetta, documenta, valuta la conformità, firma la dichiarazione, appone la marcatura CE\\
+Rappresentante autorizzato & obbligatorio se il provider è fuori dall'UE (art.~22); tiene i documenti
+  a disposizione delle autorità\\
+Importatore & verifica valutazione di conformità, documentazione e marcatura CE prima di immettere sul
+  mercato (art.~23)\\
+Distributore & verifica marcatura CE e istruzioni; non rende disponibile un sistema non conforme
+  (art.~24)\\
+Deployer & usa il sistema secondo le istruzioni, lo sorveglia, lo monitora, informa le persone (art.~26)\\
+Persona interessata & non è un operatore, ma ha diritti: reclamo (art.~85) e spiegazione (art.~86)\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\paragraph{Sei parole che cambiano gli obblighi (art.~3).} \textbf{Immissione sul mercato} (3(9)): la
+prima messa a disposizione sul mercato UE. \textbf{Messa in servizio} (3(11)): la fornitura per il primo
+uso direttamente al deployer, o per uso proprio, nell'UE. \textbf{Finalità prevista} (3(12)): l'uso
+indicato dal provider in istruzioni, materiale promozionale e documentazione tecnica. \textbf{Uso
+improprio ragionevolmente prevedibile} (3(13)): uso non conforme alla finalità, ma prevedibile dal
+comportamento umano o dall'interazione con altri sistemi. \textbf{Modifica sostanziale} (3(23)): modifica
+successiva all'immissione, non prevista nella valutazione di conformità iniziale, che incide sulla
+conformità o sulla finalità prevista. \textbf{Incidente grave} (3(49)): causa morte o gravi danni alla
+salute, perturbazione di infrastrutture critiche, violazione di diritti fondamentali, gravi danni a beni
+o all'ambiente.
+
+% =====================================================================
+\section{Ambito di applicazione (art.~2)}
+\label{sec:aiact-ambito}
+
+È una regola di \textbf{localizzazione del mercato}: l'AI Act segue il sistema e il suo output dentro
+l'UE, ovunque sia il provider. Si applica (art.~2(1)) a: (a) provider che immettono sul mercato UE o
+mettono in servizio sistemi di IA, o immettono modelli GPAI, stabiliti nell'UE o in un paese terzo; (b)
+deployer stabiliti o situati nell'UE; (c) provider e deployer di paesi terzi quando l'\textbf{output} del
+sistema è usato nell'UE; (d--e) importatori, distributori e fabbricanti di prodotti che immettono un
+sistema di IA con il proprio prodotto e con il proprio nome; (f) rappresentanti autorizzati di provider
+extra-UE; (g) persone interessate che si trovano nell'UE.
+
+Non si applica (art.~2(3)--(12)) a:
+\begin{itemize}
+  \item fini esclusivamente \textbf{militari, di difesa o di sicurezza nazionale}, chiunque svolga
+    l'attività;
+  \item sistemi e modelli sviluppati e messi in servizio al solo scopo di \textbf{ricerca scientifica};
+  \item ricerca, prova e sviluppo \textbf{prima dell'immissione sul mercato}. Le prove in condizioni
+    reali non sono coperte dall'esclusione;
+  \item persone fisiche che usano l'IA per attività \textbf{puramente personali}: gli obblighi del
+    deployer non si applicano. Chiedere a un chatbot una ricetta è uso personale; il dipendente che lo
+    usa per rispondere a un cliente, o il professore che corregge gli esami con l'IA, è uso
+    professionale (lezione del 23/11);
+  \item sistemi \textbf{liberi e open source}, salvo che siano immessi come ad alto rischio, rientrino
+    nell'art.~5 o siano soggetti all'art.~50;
+  \item autorità pubbliche di paesi terzi nella cooperazione internazionale di polizia e giudiziaria,
+    con garanzie adeguate.
+\end{itemize}
+
+\paragraph{AI Act e GDPR: due livelli, entrambi accesi (art.~2(7)).} L'AI Act lascia impregiudicato il
+GDPR: se il sistema tratta dati personali, si applicano \textbf{cumulativamente}. I ponti tra i due: il
+deployer usa le informazioni del provider per la DPIA (art.~26(9)); la FRIA può rinviare alla DPIA
+(art.~27(4)); l'art.~22 GDPR continua a regolare le decisioni interamente automatizzate. Il nuovo
+\textbf{art.~4a} (introdotto dall'Omnibus) consente ai provider, in via eccezionale e con garanzie
+rigorose, di trattare categorie particolari di dati per individuare e correggere i bias.
 
 % =====================================================================
 \section{L'approccio per livelli di rischio}
@@ -70,228 +215,752 @@ confronto con la Cina, dove ogni contenuto generato da IA va dichiarato.
 
 \begin{center}
 \small
-\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}p{2.6cm} X}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{2.4cm} X}
 \toprule
-\textbf{Livello} & \textbf{Riferimento} & \textbf{Dal corso} \\ \midrule
-Pratiche vietate & art.~5 & Vietate in ogni caso in Europa; esempio: \emph{social scoring} \\
-Sistemi ad alto rischio & art.~6, Allegati~I e~III & Molti legati a infrastrutture critiche, ma
-  anche strumenti HR; soggetti a misure specifiche, anche di cybersicurezza \\
-Obblighi di trasparenza & art.~50 & Dal 2 agosto 2026; es.\ indicare che un contenuto è generato con
-  IA \\
-Rischio minimo & -- & Nessun obbligo specifico (es.\ un chatbot elementare) \\
+\textbf{Livello} & \textbf{Riferimento} & \textbf{Che cosa comporta} \\ \midrule
+Rischio inaccettabile & art.~5 & pratiche vietate \\
+Alto rischio & artt.~6--49 & requisiti e valutazione della conformità \\
+Trasparenza & art.~50 & obblighi di informazione e di etichettatura \\
+Rischio minimo & art.~95 & nessun nuovo obbligo; codici volontari \\
 \midrule
-Modelli GPAI & artt.~51--56 & ``Binario parallelo'', qualunque sia l'uso; obblighi dal 2 agosto 2025 \\
+Modelli GPAI & artt.~51--56 & binario parallelo: documentazione e diritto d'autore per tutti; per il
+  rischio sistemico valutazioni, incidenti, cybersicurezza \\
 \bottomrule
 \end{tabularx}
 \end{center}
-\noindent Fonti: slide introduttive e lezioni del 21/09 e del 02/11. Sulla trasparenza il docente
-osserva che l'obbligo riguarda gli usi commerciali, ma il confine con l'uso personale è sfumato (chi
-diventa influencer monetizza) e consiglia di indicare sempre l'uso dell'IA, anche per ragioni etiche e
-culturali.
+\noindent L'\textbf{alfabetizzazione in materia di IA} (art.~4) vale a tutti i livelli.
 
-\paragraph{La classificazione non si autodefinisce.} A differenza della DPIA del GDPR, dove il titolare
-stabilisce da sé se il rischio è alto, per i sistemi ad alto rischio è \textbf{la norma a
-classificarli} (per esempio l'IA usata sul posto di lavoro) (lezione del 28/09).
+\paragraph{Dalla lezione del 23/11.} A differenza del GDPR, che vale per ogni trattamento, l'AI Act
+impone obblighi \textbf{solo ai sistemi che rientrano nella piramide}: un sistema di IA che non è vietato,
+né ad alto rischio, né soggetto all'art.~50 non ha obblighi AI Act, salvo l'alfabetizzazione, e restano le
+altre norme. I livelli non si escludono: un chatbot usato per un servizio ad alto rischio ha sia gli
+obblighi di trasparenza sia quelli dell'alto rischio.
+
+\paragraph{Dalla lezione del 27/11: due colonne affiancate.} Per chiarire il punto Michele propone di
+leggere la piramide come due colonne: da una parte pratiche vietate e alto rischio, dall'altra la
+trasparenza dell'art.~50. Un chatbot che \textbf{valuta i CV} dei candidati deve dichiararsi IA
+(art.~50) ed è ad alto rischio (Allegato~III, occupazione). Gli obblighi dell'alto rischio comprendono
+comunque già obblighi di trasparenza verso gli utenti.
+
+\paragraph{Dalle lezioni precedenti.} Sulla trasparenza il docente osserva che l'obbligo riguarda gli usi
+commerciali, ma il confine con l'uso personale è sfumato (chi diventa influencer monetizza), e consiglia
+di dichiarare sempre l'uso dell'IA (lezione del 21/09). A differenza della DPIA del GDPR, dove il
+titolare stabilisce da sé se il rischio è alto, per i sistemi ad alto rischio è \textbf{la norma a
+classificarli} (lezione del 28/09).
 
 \begin{esame}
-Gli allegati (incluso l'Allegato~III dell'AI Act, che verrà approfondito più avanti) \textbf{non vanno
-imparati a memoria}: conta riconoscere il quadro normativo in cui ci si trova (lezione del 02/11).
+Gli allegati (compreso l'Allegato~III) \textbf{non vanno imparati a memoria}: conta riconoscere il quadro
+normativo in cui ci si trova (lezione del 02/11).
 \end{esame}
 
-\subsection{Pratiche vietate (art.~5)}
+\subsection{Alfabetizzazione in materia di IA (art.~4)}
+\label{sec:aiact-literacy}
+È l'obbligo che vale per tutti. Nel testo modificato nel 2026: provider e deployer ``adottano misure per
+sostenere lo sviluppo dell'alfabetizzazione in materia di IA del loro personale e delle altre persone che
+si occupano del funzionamento e dell'uso dei sistemi di IA per loro conto''; l'obbligo ``non impone di
+garantire un livello specifico'' di alfabetizzazione a ogni persona.
+\begin{itemize}
+  \item Si applica dal \textbf{2 febbraio 2025} a provider e deployer, qualunque sia il livello di
+    rischio.
+  \item Va calibrato su conoscenze tecniche, esperienza, contesto d'uso e persone interessate.
+  \item La Commissione pubblica esempi pratici sulla piattaforma informativa unica (art.~4(2)).
+  \item In pratica: piano di formazione per ruolo, policy d'uso accettabile degli strumenti di IA,
+    registrazione della formazione svolta, aggiornamento quando i sistemi cambiano.
+\end{itemize}
+
+% =====================================================================
+\section{Pratiche vietate (art.~5)}
 \label{sec:aiact-vietate}
-\paragraph{Appunti A.A.~2025/26.} Tecniche subliminali, manipolative o ingannevoli che causano danni
-significativi; sfruttamento delle vulnerabilità di gruppi specifici; \emph{social scoring} con
-trattamenti ingiustificati o sproporzionati; raccolta non mirata di immagini facciali per creare banche
-dati biometriche; riconoscimento delle emozioni sul luogo di lavoro e negli istituti di istruzione;
-categorizzazione biometrica che deduce attributi sensibili (opinioni politiche, religione). Restano casi
-limite di difficile interpretazione (pubblicità mirata, profilazione comportamentale).
 
-\begin{integrazione}[l'elenco completo dell'art.~5(1)]
-Oltre alle pratiche sopra: la \textbf{valutazione del rischio che una persona commetta un reato} basata
-unicamente sulla profilazione o sui tratti della personalità; l'\textbf{identificazione biometrica
-remota ``in tempo reale''} in spazi accessibili al pubblico a fini di contrasto, salvo eccezioni tassative
-(ricerca di vittime, prevenzione di minacce imminenti, ricerca di sospettati di reati gravi) e con
-autorizzazione. Lo sfruttamento delle vulnerabilità riguarda età, disabilità o situazione sociale o
-economica; il riconoscimento delle emozioni è ammesso per motivi medici o di sicurezza.
-\end{integrazione}
+Usi dell'IA considerati incompatibili con i valori dell'UE. Si applicano dal \textbf{2 febbraio 2025}; due
+nuovi divieti dal \textbf{2 dicembre 2026}.
 
-\subsection{Sistemi ad alto rischio (art.~6, Allegati~I e~III)}
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.8cm} >{\raggedright\arraybackslash}p{4.2cm} X}
+\toprule
+\textbf{Lett.} & \textbf{Pratica} & \textbf{Contenuto}\\
+\midrule
+a & Tecniche subliminali, manipolative o ingannevoli & con l'obiettivo o l'effetto di distorcere in
+  modo sostanziale il comportamento, compromettendo decisioni informate e causando (o potendo causare)
+  un danno significativo\\
+b & Sfruttamento delle vulnerabilità & dovute a età, disabilità o situazione sociale o economica, per
+  distorcere il comportamento causando un danno significativo (es.\ prendere di mira gli anziani)\\
+ba & \emph{Deepfake} intimi non consensuali & generare o manipolare immagini, video o audio intimi o
+  sessualmente espliciti realistici di una persona identificabile senza consenso esplicito.
+  \textbf{Dal 2/12/2026}\\
+bb & Materiale pedopornografico & sistemi che generano o manipolano CSAM ai sensi della
+  Dir.~2011/93/UE. \textbf{Dal 2/12/2026}\\
+c & \emph{Social scoring} & punteggi sul comportamento sociale o sulla personalità che portano a
+  trattamenti sfavorevoli in contesti non collegati o sproporzionati\\
+d & Polizia predittiva individuale & prevedere il rischio che una persona commetta un reato solo in base
+  alla profilazione o ai tratti della personalità\\
+e & \emph{Scraping} facciale & creare o ampliare banche dati di riconoscimento facciale con raccolta non
+  mirata da Internet o da telecamere a circuito chiuso\\
+f & Riconoscimento delle emozioni & sul posto di lavoro e negli istituti di istruzione, salvo motivi
+  medici o di sicurezza\\
+g & Categorizzazione biometrica & dedurre razza, opinioni politiche, appartenenza sindacale, religione,
+  vita o orientamento sessuale da dati biometrici\\
+h & Identificazione biometrica remota in tempo reale & in spazi pubblici a fini di contrasto, solo per
+  finalità ristrette e autorizzate (art.~5(2)--(7))\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\paragraph{Come si legge un divieto.} Le condizioni sono \textbf{cumulative} e vanno verificate una per
+una. Esempio sull'art.~5(1)(f): (1) è un sistema di IA secondo l'art.~3(1)? (2) c'è una condotta
+rilevante? Immissione sul mercato, messa in servizio e uso sono tutte colpite; (3) deduce le emozioni di
+persone fisiche? (4) sul posto di lavoro o in un istituto di istruzione? (5) è destinato a motivi medici o
+di sicurezza? Se le condizioni 1--4 ci sono e la 5 no, la pratica è vietata: sanzione fino a
+\textbf{35 milioni di euro o al 7\%}.
+
+\paragraph{Dalla lezione del 23/11.} Il divieto della lettera~(f) colpisce il riconoscimento delle
+emozioni basato su \textbf{dati biometrici}. Il Garante ha sanzionato un'azienda che faceva
+\emph{sentiment analysis} sulle chat e sulle e-mail dei dipendenti, ma in base al GDPR: leggere un testo
+non è trattare dati biometrici, e il Garante non ha competenza sull'art.~5. Fuori dal lavoro e dalla
+scuola, il riconoscimento delle emozioni (es.\ sui clienti di un call center) non è vietato, ma è ad alto
+rischio. Manipolazione e sfruttamento delle vulnerabilità sono difficili da trovare sul mercato; un
+esempio possibile sono app e giochi per bambini o anziani costruiti per spingere agli acquisti.
+
+% =====================================================================
+\section{Sistemi ad alto rischio}
 \label{sec:aiact-altorischio}
-\paragraph{Appunti A.A.~2025/26.} Sono ad alto rischio i sistemi usati come componenti di sicurezza di
-prodotti regolati (Allegato~I) e quelli dell'Allegato~III, per esempio: gestione di infrastrutture
-critiche; istruzione e occupazione (selezione, valutazione); accesso a servizi essenziali (merito
-creditizio, assicurazioni); identificazione biometrica e riconoscimento delle emozioni. Sono previste
-eccezioni per sistemi che svolgono compiti procedurali limitati, assistono senza sostituire la decisione
-umana, rilevano scostamenti dagli schemi decisionali o svolgono compiti preparatori.
 
-\begin{integrazione}[i due canali dell'art.~6 e la deroga]
+\paragraph{Due porte d'ingresso (art.~6).}
 \begin{itemize}
-  \item \textbf{Art.~6(1)}: il sistema è un prodotto, o un componente di sicurezza di un prodotto,
-    coperto dalla normativa di armonizzazione dell'\textbf{Allegato~I} (macchine, giocattoli,
-    ascensori, dispositivi medici, ecc.) che richiede una valutazione di conformità da parte di terzi.
-  \item \textbf{Art.~6(2)}: il sistema rientra in uno degli otto ambiti dell'\textbf{Allegato~III}:
-    biometria; infrastrutture critiche; istruzione e formazione; occupazione e gestione dei
-    lavoratori; accesso a servizi privati essenziali e a servizi e prestazioni pubbliche (merito
-    creditizio, prezzi delle assicurazioni vita e salute, chiamate di emergenza); attività di
-    contrasto; migrazione, asilo e controllo delle frontiere; amministrazione della giustizia e
-    processi democratici.
-  \item \textbf{Art.~6(3)}: un sistema dell'Allegato~III non è ad alto rischio se non presenta un
-    rischio significativo, perché svolge un compito procedurale limitato, migliora il risultato di
-    un'attività umana già completata, rileva schemi o scostamenti senza sostituire o influenzare la
-    valutazione umana senza un'adeguata revisione, oppure svolge un compito preparatorio. La deroga
-    \textbf{non si applica mai} se il sistema effettua \textbf{profilazione} di persone fisiche. Il
-    provider che se ne avvale deve documentare la valutazione e registrare comunque il sistema
-    (art.~6(4)).
-  \item ``Supervisione umana efficace'', citata negli appunti tra le eccezioni, non è in sé una
-    condizione di deroga: è un requisito che i sistemi ad alto rischio devono rispettare (art.~14).
+  \item \textbf{Art.~6(1), Allegato~I}: il sistema è un prodotto, o un componente di sicurezza di un
+    prodotto, coperto dalla normativa di armonizzazione dell'Allegato~I (macchine, giocattoli,
+    dispositivi medici, ascensori, apparecchiature radio\ldots) che richiede una valutazione della
+    conformità di terzi. Si applica dal \textbf{2 agosto 2028}.
+  \item \textbf{Art.~6(2), Allegato~III}: il sistema è destinato a uno degli otto ambiti dell'Allegato~III.
+    Si applica dal \textbf{2 dicembre 2027}.
 \end{itemize}
-\end{integrazione}
+Novità 2026 (art.~6(1a)--(1b)): l'IA usata solo per assistenza all'utente, ottimizzazione delle
+prestazioni, efficienza, automazione, comodità o controllo di qualità \textbf{non è un componente di
+sicurezza}, a meno che un suo guasto metta in pericolo salute e sicurezza.
 
-\subsection{Obblighi di trasparenza (art.~50)}
-\label{sec:aiact-trasparenza}
-\paragraph{Appunti A.A.~2025/26.} Oltre alle pratiche vietate e all'alto rischio, gli altri sistemi
-hanno in genere solo obblighi di trasparenza, che riguardano i sistemi che interagiscono direttamente con
-persone fisiche, quelli che generano contenuti sintetici (audio, immagini, video, testo), quelli che
-generano o manipolano immagini, audio o video, e i testi pubblicati per informare il pubblico su
-questioni di interesse pubblico.
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{4cm} X}
+\toprule
+\textbf{Ambito dell'Allegato~III} & \textbf{Esempi}\\
+\midrule
+1 Biometria & identificazione biometrica remota, categorizzazione, riconoscimento delle emozioni\\
+2 Infrastrutture critiche & componenti di sicurezza di infrastrutture digitali, traffico, acqua, gas,
+  riscaldamento, elettricità\\
+3 Istruzione & ammissione, valutazione dell'apprendimento, sorveglianza durante gli esami\\
+4 Occupazione & selezione, filtro dei CV, promozioni, licenziamenti, assegnazione di compiti,
+  monitoraggio\\
+5 Servizi essenziali & prestazioni pubbliche, merito creditizio, prezzi delle assicurazioni vita e
+  salute, triage delle emergenze\\
+6 Contrasto & rischio di vittimizzazione, poligrafi, affidabilità delle prove, profilazione\\
+7 Migrazione e frontiere & valutazione del rischio, esame delle domande, rilevamento\\
+8 Giustizia e democrazia & assistenza alle autorità giudiziarie; influenza su elezioni o voto\\
+\bottomrule
+\end{tabularx}
+\end{center}
 
-\begin{integrazione}[chi deve fare cosa]
+\paragraph{La via d'uscita e il suo prezzo (art.~6(3)--(4)).} Si parte dall'uso elencato nell'Allegato~III.
+\begin{enumerate}
+  \item Se il sistema \textbf{profila persone fisiche} è sempre ad alto rischio: ci si ferma qui.
+  \item Altrimenti non è ad alto rischio solo se non presenta un rischio significativo perché: (a) svolge
+    un compito procedurale limitato; (b) migliora il risultato di un'attività umana già completata; (c)
+    rileva schemi senza sostituire la valutazione umana; oppure (d) svolge un compito preparatorio.
+  \item La valutazione va \textbf{documentata} prima dell'immissione sul mercato e consegnata alle
+    autorità su richiesta (art.~6(4)).
+  \item Il sistema va \textbf{registrato} nella banca dati UE anche se non è ad alto rischio
+    (art.~49(2)).
+\end{enumerate}
+
+\paragraph{Dalla lezione del 23/11.} Esempi:
 \begin{itemize}
-  \item \textbf{Provider}: progettare i sistemi che interagiscono con persone in modo che queste
-    sappiano di interagire con un'IA (salvo che sia ovvio); marcare gli output sintetici in formato
-    leggibile da una macchina e rilevabile.
-  \item \textbf{Deployer}: informare le persone esposte a sistemi di riconoscimento delle emozioni o di
-    categorizzazione biometrica; dichiarare i \emph{deep fake}; dichiarare i testi generati o
-    manipolati pubblicati per informare il pubblico, salvo revisione umana con responsabilità
-    editoriale.
+  \item Allegato~I: l'ascensore il cui componente di sicurezza funziona con l'IA;
+  \item Allegato~III: il filtro dei CV, la valutazione del merito creditizio per prestiti, mutui e
+    pagamenti rateali, le ammissioni all'università;
+  \item nel caso EnergiaTech del laboratorio~5, un componente di sicurezza basato sull'IA sarebbe stato
+    ad alto rischio (infrastrutture critiche).
 \end{itemize}
-\end{integrazione}
+Contro-eccezione della profilazione: far preparare all'IA un documento sui profili creditizi di 100
+clienti non è un ``compito preparatorio'', perché il sistema profila. I punti 6--8 dell'Allegato~III
+(contrasto, migrazione, giustizia) richiedono procedure pubbliche e autorizzazioni giudiziarie.
 
-\subsection{Modelli di IA per finalità generali (GPAI)}
-\label{sec:aiact-gpai}
-Dalle slide: i modelli GPAI (artt.~51--56) seguono un \textbf{binario parallelo}, indipendentemente
-dall'uso; dal glossario, gli obblighi si applicano dal \textbf{2 agosto 2025} e la vigilanza spetta
-all'\textbf{AI Office}.
+\begin{esame}
+Le deroghe dell'art.~6(3) non sono ancora applicabili e la loro interpretazione è incerta: il docente
+\textbf{non valuterà} se un sistema rientra in un'eccezione. Vanno conosciuti gli ambiti dell'Allegato~III,
+soprattutto 1--5, e la regola della profilazione (lezione del 23/11).
+\end{esame}
 
-\begin{integrazione}[artt.~51--55]
+Che cosa devono fare provider e deployer di un sistema classificato ad alto rischio è nella
+Sezione~\ref{sec:aiact-obblighi}.
+
+% =====================================================================
+\section{Il regime dell'alto rischio: provider e deployer}
+\label{sec:aiact-obblighi}
+
+Fonte principale: slide \emph{10.~Lesson~2 -- AI Act -- Provider\&Deployer} (27 slide, \emph{Inside the
+high-risk regime}: Capo~III, Sezioni~2 e~3; artt.~8--27, 43--49, 72--73) e lezione del 27/11
+(Capitolo~\ref{lez:2026-11-27}).
+
+\paragraph{Prima domanda: quale cappello indossi?}
 \begin{itemize}
-  \item \textbf{Tutti i provider di modelli GPAI} (art.~53): documentazione tecnica, informazioni per i
-    provider a valle che integrano il modello, politica di rispetto del diritto d'autore, sintesi dei
-    contenuti usati per l'addestramento (con alleggerimenti per i modelli open source).
-  \item \textbf{Modelli con rischio sistemico} (art.~51): presunti tali quando il calcolo usato per
-    l'addestramento supera $10^{25}$ FLOP, o designati dalla Commissione. Obblighi aggiuntivi
-    (art.~55): valutazioni del modello e \emph{adversarial testing}, valutazione e mitigazione dei rischi
-    sistemici, tracciamento e \textbf{segnalazione degli incidenti gravi all'AI Office},
-    \textbf{adeguata protezione di cybersicurezza} del modello e della sua infrastruttura.
-  \item Un \textbf{codice di buone pratiche} (2025) offre ai provider un modo per dimostrare la
-    conformità.
+  \item \textbf{Provider}: sviluppa un sistema ad alto rischio (o lo fa sviluppare) e lo immette sul
+    mercato o lo mette in servizio con il proprio nome o marchio, \textbf{anche per uso proprio}. Lo
+    diventa anche chi ricade nell'art.~25: marchio proprio su un sistema altrui, modifica sostanziale,
+    nuova finalità ad alto rischio (Sezione~\ref{sec:aiact-ruoli}).
+  \item \textbf{Deployer}: usa un sistema ad alto rischio sotto la propria autorità in un'attività
+    professionale. Deployer tipici: datori di lavoro, banche, assicurazioni, scuole, ospedali,
+    pubbliche amministrazioni.
+  \item \textbf{Stesso soggetto, due cappelli}: un'impresa che costruisce in casa un sistema ad alto
+    rischio e lo usa è provider e deployer, e deve rispettare entrambi gli insiemi di obblighi.
+\end{itemize}
+
+% ---------------------------------------------------------------------
+\subsection{Il percorso del provider}
+\label{sec:aiact-provider}
+
+Otto tappe ``dalla lavagna al mercato, e ritorno'':
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.6cm} >{\raggedright\arraybackslash}p{5cm} X}
+\toprule
+\textbf{N.} & \textbf{Tappa} & \textbf{Riferimento}\\
+\midrule
+1 & Classificare & art.~6, Allegati~I e~III\\
+2 & Progettare secondo i requisiti & artt.~8--15\\
+3 & Sistema di gestione della qualità & art.~17\\
+4 & Documentazione tecnica & art.~11, Allegato~IV\\
+5 & Valutazione della conformità & art.~43\\
+6 & Dichiarazione UE di conformità e marcatura CE & artt.~47--48\\
+7 & Registrazione nella banca dati UE & art.~49\\
+8 & Monitorare e segnalare & artt.~20, 72, 73\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\noindent A ogni \textbf{modifica sostanziale} si torna alla tappa~2 (art.~43(4)).
+
+\paragraph{La lista dell'art.~16.} Gli obblighi di chi mette il proprio nome su un sistema ad alto
+rischio (artt.~16--22), in sintesi:
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.9cm} X >{\raggedright\arraybackslash}p{4.2cm}}
+\toprule
+\textbf{Lett.} & \textbf{Obbligo} & \textbf{Riferimento}\\
+\midrule
+a & rispettare i requisiti della Sezione~2 & artt.~8--15\\
+b & indicare nome e recapiti & sul sistema o nella documentazione\\
+c & sistema di gestione della qualità & art.~17\\
+d & conservare la documentazione & art.~18, \textbf{10 anni}\\
+e & conservare i log sotto il proprio controllo & art.~19, \textbf{almeno 6 mesi}\\
+f & valutazione della conformità & art.~43, \textbf{prima} dell'immissione\\
+g & dichiarazione UE di conformità & art.~47\\
+h & marcatura CE & art.~48\\
+i & registrazione & art.~49(1)\\
+j & azioni correttive & art.~20\\
+k & dimostrare la conformità & su richiesta motivata dell'autorità\\
+l & accessibilità & Dir.~2016/2102 e 2019/882\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+% ---------------------------------------------------------------------
+\subsection{I requisiti del sistema (artt.~9--15)}
+\label{sec:aiact-requisiti}
+
+\paragraph{Gestione dei rischi (art.~9): un ciclo, non un documento.} Processo iterativo continuo,
+pianificato e svolto per tutto il ciclo di vita, riesaminato e aggiornato con regolarità. Il ciclo:
+(1)~identificare e analizzare i rischi noti e prevedibili per salute, sicurezza e diritti fondamentali;
+(2)~stimarli e valutarli, compreso l'\textbf{uso improprio ragionevolmente prevedibile}; (3)~valutare i
+dati del monitoraggio successivo all'immissione sul mercato (art.~72); (4)~adottare misure, finché il
+\textbf{rischio residuo} è accettabile.
+\begin{itemize}
+  \item Le misure seguono una \textbf{gerarchia}: eliminare o ridurre i rischi in fase di progettazione;
+    poi mitigazione e controllo; poi informazione e formazione dei deployer.
+  \item Prove su metriche e soglie definite in anticipo, prima dell'immissione sul mercato, anche in
+    condizioni reali (art.~60).
+  \item Attenzione all'impatto sui minori di 18 anni e sugli altri gruppi vulnerabili.
+  \item Il sistema si può integrare nelle procedure di gestione dei rischi richieste da altre norme UE
+    (art.~9(10)).
+\end{itemize}
+Come il GDPR, l'AI Act fissa l'obiettivo, non i singoli passi per raggiungerlo (lezione del 27/11).
+
+\begin{esame}
+Quando l'AI Act parla di rischio intende i rischi per \textbf{salute, sicurezza e diritti fondamentali}
+(diritto al lavoro, allo studio, all'accesso al credito\ldots): indicato come importante per l'esame
+(lezione del 27/11).
+\end{esame}
+
+\paragraph{Dati e governance dei dati (art.~10 e art.~4a): \emph{garbage in, liability out}.}
+\begin{enumerate}
+  \item \textbf{Pratiche di governance}: scelte di progettazione; raccolta e origine dei dati;
+    preparazione (annotazione, etichettatura, pulizia, arricchimento); ipotesi; disponibilità e
+    idoneità.
+  \item \textbf{Criteri di qualità}: set di addestramento, convalida e prova pertinenti, sufficientemente
+    rappresentativi, per quanto possibile privi di errori e completi per la finalità prevista.
+  \item \textbf{Bias}: esaminare i possibili bias che incidono su salute, sicurezza o diritti
+    fondamentali o portano a discriminazioni; adottare misure per individuarli, prevenirli e attenuarli.
+  \item \textbf{Contesto}: tenere conto del contesto geografico, comportamentale o funzionale d'uso
+    (presunzione di conformità: art.~42(1)).
+  \item \textbf{Categorie particolari}: l'art.~4a consente, in via eccezionale, di trattare dati sensibili
+    per correggere i bias, solo se dati sintetici o anonimizzati non bastano, con garanzie rigorose e
+    cancellazione successiva.
+  \item \textbf{Nessun addestramento?} Per i sistemi non addestrati su dati le regole di qualità valgono
+    solo per i set di prova (art.~10(6)).
+\end{enumerate}
+
+\paragraph{Documentazione tecnica (art.~11, Allegato~IV, art.~18): il fascicolo delle prove.} Redatta
+\textbf{prima} dell'immissione sul mercato e tenuta aggiornata; serve ad autorità e organismi notificati
+per verificare la conformità, in modo chiaro e completo; si conserva per \textbf{10 anni} dopo
+l'immissione (art.~18). Contenuto minimo dell'Allegato~IV: (1)~descrizione generale del sistema;
+(2)~elementi e processo di sviluppo; (3)~monitoraggio, funzionamento e controllo; (4)~adeguatezza delle
+metriche di prestazione; (5)~sistema di gestione dei rischi; (6)~modifiche nel ciclo di vita; (7)~norme
+armonizzate applicate; (8)~copia della dichiarazione UE di conformità; (9)~piano di monitoraggio
+successivo all'immissione. Novità 2026: PMI e SMC possono usare il \textbf{modulo semplificato} della
+Commissione, che gli organismi notificati devono accettare.
+
+\paragraph{Registrazione degli eventi (artt.~12, 19, 26(6)): i log come prova.} I sistemi ad alto
+rischio devono consentire tecnicamente la registrazione automatica degli eventi (\emph{log}) per tutta
+la loro vita (art.~12). Servono a individuare situazioni che possono comportare un rischio o una
+modifica sostanziale, a sostenere il monitoraggio successivo all'immissione e a permettere ai deployer di
+sorvegliare il funzionamento. Il provider conserva i log sotto il suo controllo (art.~19), il deployer
+quelli sotto il suo (art.~26(6)), per \textbf{almeno sei mesi}, salvo norme diverse. \textbf{I log sono
+anche dati personali}: agli stessi file si applicano limiti di conservazione, controllo degli accessi e
+integrità del GDPR (artt.~5 e~32).
+
+\paragraph{Istruzioni per l'uso (art.~13): il provider parla al deployer.} Contengono: identità e
+recapiti del provider; caratteristiche, capacità e limiti (finalità prevista; livelli dichiarati di
+accuratezza, robustezza e cybersicurezza; rischi noti o prevedibili; prestazioni su gruppi specifici;
+specifiche dei dati di input); modifiche predeterminate nella valutazione di conformità iniziale; misure
+di supervisione umana, compresi gli strumenti per interpretare gli output; risorse di calcolo e
+hardware, durata prevista, manutenzione e aggiornamenti; come raccogliere, conservare e interpretare i
+log. Contano perché gli obblighi del deployer poggiano su di esse: uso conforme alle istruzioni
+(art.~26(1)), DPIA (art.~26(9)) e FRIA (art.~27). \textbf{Istruzioni scadenti riportano il rischio sul
+provider}.
+
+\paragraph{Supervisione umana fin dalla progettazione (art.~14).} Obiettivo: prevenire o ridurre al
+minimo i rischi per salute, sicurezza o diritti fondamentali, anche in caso di uso improprio
+ragionevolmente prevedibile, con misure proporzionate a rischi, autonomia e contesto. Chi sorveglia deve
+poter:
+\begin{itemize}
+  \item \textbf{capire} capacità e limiti del sistema, individuare anomalie e prestazioni inattese;
+  \item \textbf{restare vigile} sull'\emph{automation bias}, cioè l'eccessivo affidamento sull'output;
+  \item \textbf{interpretare} correttamente l'output con gli strumenti forniti;
+  \item \textbf{scavalcare}: decidere di non usare il sistema, o ignorarne o ribaltarne l'output;
+  \item \textbf{fermare}: intervenire o interrompere con un pulsante di arresto o una procedura simile.
+\end{itemize}
+Per l'identificazione biometrica nessuna azione su una corrispondenza se non è verificata da
+\textbf{due persone competenti} (art.~14(5)).
+
+\paragraph{Accuratezza, robustezza e cybersicurezza (art.~15).} Accuratezza adeguata e dichiarata nelle
+istruzioni con le metriche; robustezza a errori, guasti e incoerenze (ridondanza, piani
+\emph{fail-safe}, gestione dei \emph{feedback loop} nei sistemi che continuano ad apprendere);
+cybersicurezza contro i tentativi di terzi di alterarne uso, output o prestazioni, compresi gli attacchi
+specifici dell'IA. Il tutto in modo costante per l'intero ciclo di vita. È l'anticipazione della
+lezione~3: si veda la Sezione~\ref{sec:aiact-art15}.
+
+% ---------------------------------------------------------------------
+\subsection{Sistema di gestione della qualità (art.~17)}
+La conformità come processo. Il sistema copre: (a)~strategia di conformità normativa, comprese le
+modifiche; (b)~progettazione, controllo e verifica della progettazione; (c)~sviluppo, controllo e
+garanzia della qualità; (d)~esami, prove e convalida; (e)~specifiche tecniche e norme; (f)~sistemi e
+procedure di gestione dei dati; (g)~sistema di gestione dei rischi (art.~9); (h)~monitoraggio successivo
+all'immissione (art.~72); (i)~segnalazione degli incidenti gravi (art.~73); (j)~comunicazione con
+autorità e organismi; (k)~conservazione delle registrazioni; (l)~gestione delle risorse, compresa la
+sicurezza dell'approvvigionamento; (m)~quadro di responsabilità.
+
+\textbf{Proporzionalità}: l'attuazione è proporzionata alle dimensioni del provider, in particolare PMI e
+SMC, ma il rigore e il livello di protezione non si riducono (art.~17(2) modificato). PMI e start-up senza
+imprese associate o collegate possono rispettare alcuni elementi in forma semplificata (art.~63
+modificato).
+
+% ---------------------------------------------------------------------
+\subsection{Valutazione della conformità, dichiarazione, marcatura CE, registrazione}
+\label{sec:aiact-conformita}
+
+\paragraph{Quale procedura (art.~43)?}
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{4.2cm} X}
+\toprule
+\textbf{Sistema ad alto rischio} & \textbf{Procedura}\\
+\midrule
+Prodotto dell'Allegato~I (art.~6(1)) & quella della normativa di settore, con l'aggiunta dei requisiti
+  AI Act; organismo notificato di settore (art.~43(3))\\
+Allegato~III, punto~1 (biometria) & norme armonizzate applicate per intero $\rightarrow$
+  \textbf{controllo interno} (Allegato~VI) o organismo notificato; altrimenti \textbf{organismo
+  notificato} (Allegato~VII)\\
+Allegato~III, punti~2--8 & \textbf{controllo interno} (Allegato~VI): autovalutazione, senza organismo
+  notificato (art.~43(2))\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\noindent Dopo ogni modifica sostanziale serve una nuova valutazione (art.~43(4)). A lezione (27/11):
+per la biometria (es.\ riconoscimento delle emozioni dei \emph{clienti}; quello dei dipendenti è
+vietato) le norme armonizzate \textbf{non esistono ancora}, quindi di regola serve l'organismo
+notificato, autorizzato dall'AgID. Con il controllo interno è l'impresa ad assumersi la responsabilità di
+dichiarare il sistema conforme.
+
+\paragraph{Dichiarazione, marcatura, banca dati (artt.~47, 48, 49 e~71).}
+\begin{itemize}
+  \item \textbf{Dichiarazione UE di conformità} (art.~47): scritta, leggibile da una macchina, firmata;
+    contenuto dell'Allegato~V; una sola dichiarazione può coprire tutte le norme UE applicabili.
+    Firmandola il provider \textbf{si assume la responsabilità}. Si conserva per 10 anni.
+  \item \textbf{Marcatura CE} (art.~48): visibile, leggibile, indelebile. Marcatura CE
+    \textbf{digitale} per i sistemi forniti in forma digitale, accessibile dall'interfaccia o con un
+    codice leggibile da una macchina. Numero dell'organismo notificato, se previsto.
+  \item \textbf{Banca dati UE} (artt.~49 e~71): il provider registra se stesso e il sistema
+    \textbf{prima} dell'immissione sul mercato (Allegato~III, tranne le infrastrutture critiche, che si
+    registrano a livello nazionale). Le voci su contrasto e migrazione stanno in una sezione non
+    pubblica.
+\end{itemize}
+Saltare una tappa non è una formalità: immettere sul mercato un sistema ad alto rischio senza questi
+passaggi viola l'art.~16, con sanzioni fino a \textbf{15 milioni di euro o al 3\%} del fatturato mondiale
+(art.~99(4)(a)).
+
+\begin{nota}[Serve un'autorizzazione prima dell'uso?]
+Alla lezione del 05/10 la trascrizione faceva dire al docente che per i sistemi ad alto rischio serve
+un'autorizzazione dell'autorità prima dell'uso. Le slide della lezione~2 chiariscono il meccanismo: non
+c'è un'autorizzazione generale, ma una \textbf{valutazione della conformità} (per lo più controllo
+interno; organismo notificato per la biometria senza norme armonizzate e per i prodotti dell'Allegato~I),
+la \textbf{registrazione} nella banca dati UE e, per alcuni deployer, la \textbf{notifica dei risultati
+della FRIA} all'autorità di vigilanza del mercato.
+\end{nota}
+
+% ---------------------------------------------------------------------
+\subsection{Dopo il mercato: gli obblighi non finiscono (artt.~20, 72, 73)}
+\begin{itemize}
+  \item \textbf{Monitorare (art.~72)}: un sistema di monitoraggio successivo all'immissione raccoglie e
+    analizza i dati sulle prestazioni per tutta la vita del sistema, compresa l'interazione con altri
+    sistemi. Il piano segue un modello della Commissione e fa parte della documentazione tecnica.
+  \item \textbf{Correggere (art.~20)}: se il sistema non è conforme, il provider lo rende conforme, lo
+    ritira, lo disattiva o lo richiama, e informa distributori, deployer, rappresentante autorizzato e
+    importatori. Se presenta un rischio, indaga e informa le autorità e l'organismo notificato.
+  \item \textbf{Segnalare (art.~73)}: incidenti gravi all'autorità di vigilanza del mercato dello Stato in
+    cui si sono verificati, subito dopo aver stabilito il nesso causale e al più tardi entro
+    \textbf{15 giorni}; \textbf{2 giorni} per violazioni diffuse o infrastrutture critiche;
+    \textbf{10 giorni} in caso di decesso (Sezione~\ref{sec:aiact-art73}).
+\end{itemize}
+
+% ---------------------------------------------------------------------
+\subsection{I fornitori fanno parte della conformità (art.~25(4) modificato)}
+Il provider di un sistema ad alto rischio e ogni terzo che fornisce un sistema di IA, un modello,
+strumenti, servizi, componenti o processi usati nel sistema devono concordare \textbf{per iscritto}
+informazioni, capacità, accesso tecnico e assistenza necessari per la conformità. Esenti gli strumenti e
+i componenti liberi e open source (non i modelli GPAI); l'AI Office può pubblicare clausole tipo
+volontarie; la violazione è sanzionata (art.~99(4)(da)). Che cosa mette un avvocato nel contratto:
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.4cm} X}
+\toprule
+\textbf{Voce} & \textbf{Contenuto}\\
+\midrule
+Informazioni & \emph{model card}, provenienza dei dati, limiti noti, risultati delle valutazioni\\
+Accesso tecnico & prove, log, API necessarie per conformità e monitoraggio\\
+Sicurezza & gestione delle vulnerabilità, SLA per le patch, sviluppo sicuro\\
+Incidenti & notifica entro ore, cooperazione, conservazione delle prove\\
+Gestione delle modifiche & preavviso sugli aggiornamenti del modello che potrebbero essere modifiche
+  sostanziali\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+% ---------------------------------------------------------------------
+\subsection{Il deployer (artt.~26, 27 e~86)}
+\label{sec:aiact-deployer}
+
+Meno obblighi del provider, ma più vicino alle persone interessate.
+
+\paragraph{La lista dell'art.~26.}
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{1.2cm} X}
+\toprule
+\textbf{Art.} & \textbf{Obbligo}\\
+\midrule
+26(1) & usare il sistema secondo le istruzioni, con misure tecniche e organizzative\\
+26(2) & affidare la supervisione umana a persone competenti, formate e con i poteri necessari\\
+26(4) & garantire che i dati di input siano pertinenti e rappresentativi (se sotto il suo controllo)\\
+26(5) & monitorare il funzionamento; informare il provider; sospendere l'uso in caso di rischio;
+  segnalare gli incidenti gravi\\
+26(6) & conservare i log sotto il proprio controllo per almeno sei mesi\\
+26(7) & informare rappresentanti dei lavoratori e lavoratori interessati prima dell'uso sul lavoro\\
+26(8) & autorità pubbliche: registrare l'uso; non usare sistemi non registrati\\
+26(9) & usare le informazioni del provider per la DPIA del GDPR\\
+26(11) & informare le persone fisiche soggette alle decisioni (Allegato~III)\\
+26(12) & cooperare con le autorità competenti\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\paragraph{La supervisione umana nell'organizzazione del deployer (art.~26(2)--(3)).} Quattro
+condizioni: \textbf{competenza} (capire il sistema, i suoi limiti e gli errori tipici; la formazione
+fa parte dell'alfabetizzazione dell'art.~4); \textbf{autorità} (poter davvero scavalcare o fermare il
+sistema senza chiedere il permesso al responsabile di business); \textbf{supporto} (tempo, strumenti e
+canali di escalation: una supervisione sotto obiettivi di produttività è ``supervisione sulla carta'';
+a lezione: non può essere lo stagista appena arrivato);
+\textbf{libertà di organizzazione} (il deployer decide come attuare le misure indicate dal provider,
+art.~26(3)). \textbf{Collegamento con il GDPR}: se la decisione è ``basata unicamente sul trattamento
+automatizzato'' e produce effetti giuridici o analogamente significativi, si applica anche l'art.~22
+GDPR; la linea di confine è un coinvolgimento umano significativo.
+
+\paragraph{Il dovere di allarme del deployer (art.~26(5)).}
+\begin{itemize}
+  \item \textbf{Qualcosa non va}: monitorare sulla base delle istruzioni per l'uso.
+  \item \textbf{Rischio per salute, sicurezza o diritti}: informare senza ingiustificato ritardo il
+    provider o il distributore e l'autorità di vigilanza del mercato, e \textbf{sospendere l'uso}.
+  \item \textbf{Incidente grave}: informare subito prima il provider, poi importatore o distributore e
+    l'autorità. Se il provider non è raggiungibile, l'art.~73 si applica al deployer.
+  \item Istituti finanziari: il dovere di monitoraggio si considera assolto rispettando le regole di
+    governance interna della normativa sui servizi finanziari. Deployer delle forze dell'ordine: esclusi
+    i dati operativi sensibili.
+\end{itemize}
+
+\paragraph{Informare le persone: quattro livelli.}
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.4cm} >{\raggedright\arraybackslash}p{2.8cm} X}
+\toprule
+\textbf{Fonte} & \textbf{Chi} & \textbf{Che cosa}\\
+\midrule
+art.~26(7) & lavoratori & prima di usare un sistema ad alto rischio sul lavoro, informare i
+  rappresentanti dei lavoratori e i lavoratori interessati\\
+art.~26(11) & persone soggette alle decisioni & i deployer di sistemi dell'Allegato~III che prendono o
+  aiutano a prendere decisioni su persone fisiche le informano dell'uso del sistema\\
+art.~86 & diritto alla spiegazione & su richiesta, una spiegazione chiara e significativa del ruolo del
+  sistema e degli elementi principali di una decisione con effetti giuridici o analogamente
+  significativi negativi\\
+artt.~13--15 e~22 GDPR & protezione dei dati & informazioni sulla logica utilizzata, importanza e
+  conseguenze delle decisioni automatizzate; diritto all'intervento umano\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\paragraph{Valutazione d'impatto sui diritti fondamentali (FRIA, art.~27).}
+\begin{itemize}
+  \item \textbf{Chi}: organismi di diritto pubblico; privati che forniscono servizi pubblici; deployer
+    di sistemi per il \textbf{merito creditizio} (Allegato~III, 5(b)) e per i \textbf{prezzi delle
+    assicurazioni vita e salute} (5(c)).
+  \item \textbf{Quando}: prima del primo uso; si aggiorna se gli elementi cambiano. I risultati si
+    \textbf{notificano all'autorità di vigilanza del mercato}.
+  \item \textbf{Che cosa} (art.~27(1)(a)--(f)): (a)~processi del deployer in cui il sistema è usato;
+    (b)~periodo e frequenza d'uso; (c)~categorie di persone e gruppi che possono essere interessati;
+    (d)~rischi specifici di danno per loro; (e)~misure di supervisione umana; (f)~misure se i rischi si
+    concretizzano, compresi governance e reclami.
+\end{itemize}
+
+\paragraph{FRIA e DPIA: integrare, non duplicare.}
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{1.9cm} X X}
+\toprule
+ & \textbf{DPIA (art.~35 GDPR)} & \textbf{FRIA (art.~27 AI Act)}\\
+\midrule
+Chi & titolare del trattamento & alcuni deployer di sistemi ad alto rischio\\
+Quando & trattamento che può presentare un rischio elevato per diritti e libertà & uso di un sistema
+  ad alto rischio dell'Allegato~III (deployer elencati)\\
+Ambito & trattamento di dati personali & tutti i diritti fondamentali: non discriminazione, dignità,
+  accesso ai servizi\ldots\\
+Autorità & consultazione preventiva del Garante se resta un rischio elevato & risultati notificati
+  all'autorità di vigilanza del mercato\\
+Ponte & usa le informazioni del provider (art.~26(9)) & può rinviare alla DPIA (art.~27(4))\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{esame}
+Le slide di confronto \textbf{provider/deployer} (slide~2 e~25) e \textbf{DPIA/FRIA} (slide~24) sono
+indicate da Michele come particolarmente utili per l'esame (lezione del 27/11).
+\end{esame}
+
+% ---------------------------------------------------------------------
+\subsection{Provider e deployer a confronto}
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.3cm} X X}
+\toprule
+\textbf{Tema} & \textbf{Provider} & \textbf{Deployer}\\
+\midrule
+Rischio & sistema di gestione dei rischi (art.~9) & FRIA se richiesta (art.~27); DPIA (GDPR)\\
+Dati & governance dei dati di addestramento, convalida e prova (art.~10) & dati di input pertinenti e
+  rappresentativi (art.~26(4))\\
+Log & registrazione fin dalla progettazione (art.~12); conservazione $\geq$ 6 mesi (art.~19) &
+  conservazione dei log sotto il proprio controllo $\geq$ 6 mesi (art.~26(6))\\
+Supervisione & progettare per la supervisione (art.~14) & affidarla a persone competenti
+  (art.~26(2))\\
+Trasparenza & istruzioni per l'uso (art.~13) & informare lavoratori e persone (art.~26(7), (11));
+  spiegare (art.~86)\\
+Incidenti & segnalazione alle autorità (art.~73); azioni correttive (art.~20) & avvisare il provider,
+  sospendere, segnalare (art.~26(5))\\
+Registrazione & prima dell'immissione sul mercato (art.~49(1)) & solo le autorità pubbliche
+  (art.~49(3))\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{esame}
+\textbf{Quattro idee da tenere} (slide conclusiva della lezione~2):
+\begin{enumerate}
+  \item \textbf{provider = proprietario del prodotto}: requisiti fin dalla progettazione, QMS,
+    conformità, CE, registrazione, monitoraggio;
+  \item \textbf{deployer = utilizzatore responsabile}: supervisione, dati di input, log, informazione,
+    dovere di allarme;
+  \item \textbf{le prove sono tutto}: documentazione, log e valutazioni sono ciò che le autorità
+    leggono;
+  \item \textbf{i ruoli possono cambiare}: riaddestrare, cambiare marchio o finalità può fare di te il
+    provider.
+\end{enumerate}
+\end{esame}
+
+% ---------------------------------------------------------------------
+\subsection{Esercizio: Banca Aurora e ScoreLine}
+\label{sec:aiact-aurora}
+Banca Aurora, banca italiana, acquista ``ScoreLine'', un sistema di valutazione del merito creditizio,
+da un provider tedesco. Gli operatori di filiale vedono un punteggio da 1 a 10 per ogni richiesta di
+prestito al consumo.
+\begin{enumerate}
+  \item[Q1] ScoreLine è ad alto rischio? In base a quale disposizione?
+  \item[Q2] Quali sono i tre obblighi più importanti di Banca Aurora?
+  \item[Q3] Serve una FRIA? E una DPIA?
+  \item[Q4] Dopo sei mesi la banca riaddestra ScoreLine sui propri dati, cambiandone gli output. Che
+    cosa succede?
+\end{enumerate}
+Michele ha proposto l'esercizio come facoltativo, con risposte da mandargli per e-mail prima della
+lezione del 30/11, senza voto. Nessuna soluzione ufficiale per ora.
+
+\begin{integrazione}[traccia di soluzione dei redattori]
+\begin{itemize}
+  \item[Q1] Sì: valutazione del merito creditizio di persone fisiche, \textbf{Allegato~III, punto~5(b)}
+    (art.~6(2)). Assegna un punteggio a persone, quindi le profila: la via d'uscita dell'art.~6(3) è
+    esclusa. Le regole sull'alto rischio dell'Allegato~III si applicano dal 2/12/2027.
+  \item[Q2] La banca è \textbf{deployer}. Fra gli obblighi dell'art.~26: (1)~usare ScoreLine secondo
+    le istruzioni del provider, con dati di input pertinenti e rappresentativi; (2)~affidare la
+    \textbf{supervisione umana} a operatori competenti, formati e con il potere di discostarsi dal
+    punteggio; (3)~\textbf{FRIA} prima del primo uso e informazione ai clienti che il sistema è usato
+    (art.~26(11)), con diritto alla spiegazione (art.~86). Seguono log per almeno sei mesi,
+    monitoraggio e dovere di allarme (art.~26(5)). Per il monitoraggio la banca può contare sulle regole
+    di governance interna del settore finanziario.
+  \item[Q3] FRIA \textbf{sì}: la banca è deployer di un sistema dell'Allegato~III, punto~5(b)
+    (art.~27). DPIA \textbf{sì}: valutazione sistematica di aspetti personali basata su un trattamento
+    automatizzato, compresa la profilazione, su cui si fondano decisioni con effetti significativi
+    (art.~35(3)(a) GDPR). La banca usa le informazioni del provider (art.~26(9)) e la FRIA può rinviare
+    alla DPIA (art.~27(4)). Se la decisione sul prestito fosse di fatto interamente automatizzata si
+    applicherebbe anche l'art.~22 GDPR.
+  \item[Q4] Riaddestrare il sistema sui propri dati, cambiandone gli output, è una \textbf{modifica
+    sostanziale}: per l'art.~25(1)(b) la banca \textbf{diventa provider} di ScoreLine modificato, con
+    tutti gli obblighi dell'art.~16. Servono quindi una nuova valutazione della conformità (art.~43(4);
+    controllo interno, punto~5), documentazione, dichiarazione UE, marcatura CE e registrazione. Il
+    provider tedesco non è più provider di quel sistema, ma deve cooperare (art.~25(2)).
 \end{itemize}
 \end{integrazione}
 
 % =====================================================================
-\section{Ruoli lungo la catena del valore}
+\section{Obblighi di trasparenza (art.~50)}
+\label{sec:aiact-trasparenza}
+
+Le persone devono sapere quando parlano con una macchina o guardano contenuti sintetici. Si applica dal
+\textbf{2 agosto 2026}.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3cm} >{\raggedright\arraybackslash}p{1.6cm} X >{\raggedright\arraybackslash}p{3cm}}
+\toprule
+\textbf{Obbligo} & \textbf{Chi} & \textbf{Che cosa} & \textbf{Esempio}\\
+\midrule
+50(1) Interazione & provider & progettare il sistema in modo che le persone sappiano di interagire con
+  un'IA, salvo che sia evidente per una persona ragionevolmente informata & chatbot dell'assistenza
+  clienti\\
+50(2) Contenuti sintetici & provider & marcare gli output in formato leggibile da una macchina,
+  rilevabili come generati artificialmente & generatori di immagini, clonazione della voce, LLM\\
+50(3) Emozioni e categorizzazione biometrica & deployer & informare le persone esposte; trattare i dati
+  secondo il GDPR & analisi delle emozioni in un negozio\\
+50(4) \emph{Deepfake} e testi di interesse pubblico & deployer & dichiarare che il contenuto è generato
+  o manipolato artificialmente & video sintetico in una campagna pubblicitaria\\
+\bottomrule
+\end{tabularx}
+\end{center}
+L'informazione va data in modo chiaro, al più tardi alla prima interazione o esposizione, ed essere
+accessibile (art.~50(5)).
+
+\paragraph{Marcatura ed etichettatura: un sistema a due chiavi.} Il \textbf{provider} (50(2)) applica una
+\textbf{marcatura tecnica}: watermark, metadati, fingerprint, provenienza crittografica, efficaci,
+interoperabili, robusti e affidabili per quanto tecnicamente possibile, tenendo conto di costi e stato
+dell'arte. Il \textbf{deployer} (50(4)) appone un'\textbf{etichetta leggibile dall'uomo}: una
+dichiarazione visibile per i deepfake e per i testi generati con IA su questioni di interesse pubblico,
+controparte umana del marchio leggibile dalla macchina. I sistemi generativi già sul mercato prima del
+2 agosto 2026 devono rispettare il 50(2) entro il \textbf{2 dicembre 2026} (art.~111(4)). La Commissione
+valuta se il codice di buone pratiche su marcatura ed etichettatura è adeguato; altrimenti adotta un atto
+di esecuzione (art.~50(7)).
+
+\paragraph{Dalla lezione del 23/11.} Esempio dell'art.~50(4): un'agenzia pubblicitaria genera un video con
+l'IA; il marchio tecnico del provider non si vede, quindi l'agenzia deve etichettarlo. Secondo il docente
+l'etichetta può non servire per contenuti palesemente artificiali (video satirici), ma va verificato sul
+testo, che per le opere artistiche, satiriche o di finzione prevede un obbligo attenuato. Sul 50(3) il
+docente osserva che l'informazione era già dovuta in base al GDPR.
+
+% =====================================================================
+\section{Modelli di IA per finalità generali (GPAI)}
+\label{sec:aiact-gpai}
+
+\begin{itemize}
+  \item \textbf{Tutti i provider di modelli GPAI} (art.~53): documentazione tecnica, informazioni per i
+    provider a valle, politica sul diritto d'autore, sintesi pubblica dei contenuti di addestramento.
+    Alleggerimenti parziali per i modelli open source.
+  \item \textbf{Rischio sistemico} (artt.~51 e~55): presunto oltre $10^{25}$ FLOP di calcolo per
+    l'addestramento, o designato dalla Commissione. Si aggiungono valutazioni del modello,
+    \emph{adversarial testing}, segnalazione degli incidenti gravi all'AI Office, protezione di
+    cybersicurezza adeguata.
+  \item \textbf{Codice di buone pratiche} (luglio 2025): un modo per dimostrare la conformità
+    (art.~56).
+  \item \textbf{Tempi}: obblighi dal 2 agosto 2025; i modelli immessi prima devono adeguarsi entro il
+    2 agosto 2027.
+  \item \textbf{Esecuzione}: AI Office; sanzioni fino a 15 milioni di euro o al 3\% (art.~101).
+\end{itemize}
+A lezione: i modelli GPAI (GPT, Claude, Gemini, Copilot) non erano nella bozza del 2020--21 e sono stati
+inseriti di corsa. Gli \textbf{agenti di IA} non sono nominati: la Commissione li tratta come sistemi di
+IA, classificati secondo l'uso. Un agente che fa verifiche di merito creditizio o seleziona CV è ad alto
+rischio.
+
+\begin{esame}
+Basta sapere che la categoria GPAI esiste, non i dettagli degli articoli. Non confonderla con il
+sistema: se la domanda riguarda un sistema di IA, non si risponde che è un modello GPAI con gli obblighi
+dell'alto rischio (lezione del 23/11).
+\end{esame}
+
+% =====================================================================
+\section{La trappola dell'art.~25: quando si diventa provider}
 \label{sec:aiact-ruoli}
 
-Dalla slide sul perimetro: gli \textbf{artt.~22--25} distribuiscono i ruoli lungo la catena del valore,
-e \textbf{un deployer che modifica un sistema può diventarne il provider}. Ruoli riassunti nelle schede
-di ripasso: provider, deployer, importatore, distributore, fabbricante del prodotto (art.~25:
-riqualificazione come provider).
+Un distributore, un importatore, un deployer o un altro terzo \textbf{è considerato provider} di un
+sistema ad alto rischio, con \textbf{tutti gli obblighi dell'art.~16}, se:
+\begin{enumerate}
+  \item appone il proprio \textbf{nome o marchio} su un sistema ad alto rischio già sul mercato (salvo
+    che i contratti ripartiscano diversamente gli obblighi);
+  \item apporta una \textbf{modifica sostanziale} a un sistema ad alto rischio, che resta tale;
+  \item \textbf{cambia la finalità prevista} di un sistema non ad alto rischio, compreso un sistema per
+    finalità generali, in modo che diventi ad alto rischio.
+\end{enumerate}
+Esempio delle slide: una banca prende un chatbot per finalità generali, lo addestra sui propri dati sui
+prestiti e lo usa per decidere a chi concedere credito. Diventa \textbf{provider di un sistema ad alto
+rischio} (Allegato~III, punto~5(b)). Già nelle slide introduttive: gli artt.~22--25 distribuiscono i ruoli
+lungo la catena del valore e \textbf{un deployer che modifica un sistema può diventarne il provider}.
 
-\paragraph{Appunti A.A.~2025/26.}
-\begin{itemize}
-  \item \textbf{Provider}: persona fisica o giuridica, autorità pubblica o organismo che sviluppa un
-    sistema di IA (o lo fa sviluppare) e lo immette sul mercato o lo mette in servizio con il proprio
-    nome o marchio.
-  \item \textbf{Deployer}: chi usa un sistema di IA sotto la propria autorità in ambito
-    professionale; l'uso personale non professionale è escluso.
-  \item \textbf{Importatore} (immette nell'UE sistemi di provider extra-UE), \textbf{distributore}
-    (rende disponibile il sistema nella catena), \textbf{fabbricante del prodotto} (integra l'IA in
-    prodotti regolati, come macchine o dispositivi medici).
-  \item \textbf{Finalità prevista} e \textbf{modifica sostanziale}: la finalità prevista è quella
-    indicata dal provider; una modifica successiva non prevista dal provider, che incide sulla
-    conformità o cambia la finalità valutata, può portare a riclassificare il sistema.
-  \item \textbf{Art.~25}: distributore, importatore, deployer o altro terzo è considerato provider di un
-    sistema ad alto rischio se vi appone nome o marchio, se vi apporta una modifica sostanziale, o se
-    modifica un sistema non ad alto rischio in modo che lo diventi. Il rischio è concreto per startup e
-    società di servizi che costruiscono soluzioni su sistemi esistenti: un semplice \emph{rebranding}
-    può far scattare tutti gli obblighi del provider.
-\end{itemize}
+\paragraph{Dalla lezione del 27/11.} Esempi di Michele: riaddestrare il sistema sui propri dati
+(modifica sostanziale); usare per una finalità dell'Allegato~III un sistema nato per i videogiochi
+(cambio di finalità). La \textbf{ratio}: il provider ha valutato la conformità su una certa
+documentazione, certi dati e certe istruzioni, non su altri usi; se il deployer cambia lo strumento, ne
+risponde lui. Per questo l'art.~25 obbliga in pratica ogni deployer a leggere termini, condizioni e
+istruzioni del provider e ad \textbf{attenervisi}: diventare provider significa assumere obblighi che un
+deployer difficilmente ha già in piedi, con il rischio di sanzioni. Il ruolo delle istruzioni per l'uso
+(art.~13) è proprio fissare la finalità prevista (Sezione~\ref{sec:aiact-requisiti}).
 
 \begin{integrazione}[precisazioni sull'art.~25]
 \begin{itemize}
-  \item Il terzo caso dell'art.~25(1)(c) riguarda la modifica della \textbf{finalità prevista} di un
-    sistema non ad alto rischio, compreso un sistema GPAI, che lo rende ad alto rischio.
   \item Il provider originario non è più considerato provider di quel sistema specifico, ma deve
-    \textbf{cooperare} e fornire informazioni e accesso tecnico necessari (art.~25(2)).
+    \textbf{cooperare} e fornire le informazioni e l'accesso tecnico necessari (art.~25(2)).
   \item Il \textbf{fabbricante del prodotto} dell'Allegato~I che immette sul mercato con il proprio nome
     un prodotto con un sistema di IA ad alto rischio come componente di sicurezza è considerato provider
     (art.~25(3)).
-  \item Gli \textbf{artt.~22--24} disciplinano rispettivamente rappresentante autorizzato dei provider
-    extra-UE, importatori e distributori (verifiche su marcatura CE, documentazione e dichiarazione di
-    conformità prima di immettere o distribuire).
 \end{itemize}
 \end{integrazione}
-
-% =====================================================================
-\section{Obblighi per i sistemi ad alto rischio}
-\label{sec:aiact-obblighi}
-
-Dalle slide, i punti in cui ``entra la sicurezza'': \textbf{art.~9} sistema di gestione dei rischi,
-\textbf{art.~10} dati e governance dei dati, \textbf{art.~15} accuratezza, robustezza e cybersicurezza,
-\textbf{art.~73} segnalazione degli incidenti gravi. Dal glossario: la \textbf{FRIA} (valutazione
-d'impatto sui diritti fondamentali) è richiesta a \textbf{determinati deployer} di sistemi ad alto
-rischio; come la DPIA, richiede un monitoraggio continuo (lezione del 09/11). La valutazione di
-conformità segue la logica della marcatura CE, applicata a software e modelli: documentazione tecnica,
-valutazione di conformità, vigilanza del mercato (slide sul passaggio dall'obbligo alla prova).
-
-\paragraph{Appunti A.A.~2025/26.} I provider devono adottare un sistema di gestione dei rischi, redigere
-la documentazione tecnica, svolgere la valutazione di conformità e apporre la marcatura CE; i deployer
-hanno obblighi più limitati (misure di sicurezza e governance, supervisione umana, FRIA quando
-richiesta); importatori e distributori verificano valutazione e dichiarazione di conformità. Gli
-appunti citano anche l'\emph{AI Pact}, iniziativa volontaria per anticipare la conformità.
-
-\begin{integrazione}[requisiti e obblighi]
-\textbf{Requisiti del sistema (artt.~8--15)}: sistema di gestione dei rischi per tutto il ciclo di vita
-(9); qualità e governance dei dati di addestramento, validazione e prova, anche contro i bias (10);
-documentazione tecnica (11); registrazione automatica degli eventi, cioè log (12); trasparenza e
-istruzioni per i deployer (13); supervisione umana (14); accuratezza, robustezza e cybersicurezza (15).
-
-\textbf{Obblighi del provider (artt.~16--21 e collegati)}: sistema di gestione della qualità (17);
-conservazione di documentazione e log; azioni correttive; valutazione di conformità (43),
-dichiarazione UE di conformità (47) e marcatura CE (48); \textbf{registrazione nella banca dati UE}
-(49, 71); monitoraggio successivo all'immissione sul mercato (72); segnalazione degli incidenti gravi
-(73).
-
-\textbf{Obblighi del deployer (art.~26)}: usare il sistema secondo le istruzioni; affidare la
-supervisione umana a persone competenti; garantire la pertinenza dei dati di input sotto il proprio
-controllo; monitorare il funzionamento e segnalare rischi e incidenti al provider; conservare i log
-(almeno sei mesi); informare i rappresentanti dei lavoratori prima di usare il sistema sul posto di
-lavoro e le persone soggette a decisioni del sistema.
-
-\textbf{FRIA (art.~27)}: la devono svolgere, prima del primo uso, i deployer che sono organismi di
-diritto pubblico o privati che forniscono servizi pubblici, e i deployer dei sistemi per il merito
-creditizio e per i prezzi delle assicurazioni vita e salute. È un obbligo del \textbf{deployer}, non del
-provider; i risultati vanno comunicati all'autorità di vigilanza del mercato e la FRIA integra
-l'eventuale DPIA.
-
-\textbf{Valutazione di conformità (art.~43)}: per gran parte dei sistemi dell'Allegato~III è un
-\textbf{controllo interno} del provider (Allegato~VI); l'organismo notificato interviene soprattutto per
-la biometria; per i prodotti dell'Allegato~I si segue la procedura della normativa di settore.
-\end{integrazione}
-
-\begin{verifica}
-\begin{itemize}
-  \item Gli appunti A.A.~2025/26 elencano la FRIA tra gli obblighi dei \emph{provider}: nel testo
-    dell'AI Act (art.~27) è un obbligo di alcuni \emph{deployer}, come dice anche il glossario del
-    corso.
-  \item Lezione del 05/10: la trascrizione fa dire al docente che per i sistemi ad alto rischio serve un
-    passaggio o un'autorizzazione dell'autorità prima dell'uso. Nel testo del regolamento non c'è
-    un'autorizzazione generale: ci sono la valutazione di conformità (per lo più interna), la
-    registrazione nella banca dati UE e, per alcuni deployer, la comunicazione dei risultati della FRIA
-    all'autorità. Da chiarire nella lezione dedicata.
-\end{itemize}
-\end{verifica}
 
 % =====================================================================
 \section{Cybersicurezza: l'art.~15 e il rapporto con il CRA}
@@ -299,10 +968,9 @@ la biometria; per i prodotti dell'Allegato~I si segue la procedura della normati
 
 L'\textbf{art.~15} chiede che i sistemi ad alto rischio raggiungano un livello adeguato di
 \textbf{accuratezza, robustezza e cybersicurezza}, e lo mantengano per tutto il ciclo di vita. Le
-minacce nominate dal regolamento, citate nelle slide, sono gli attacchi di machine learning:
+minacce nominate dal regolamento, citate nelle slide introduttive, sono gli attacchi di machine learning:
 \textbf{data poisoning}, \textbf{model poisoning}, \textbf{esempi avversari}, \textbf{evasione del
-modello}. Gli appunti A.A.~2025/26 aggiungono gli attacchi alla riservatezza e di inferenza e il furto
-o la fuoriuscita del modello.
+modello}.
 
 \paragraph{Presunzione di conformità tramite il CRA} (lezione del 02/11). I prodotti con elementi digitali
 che rientrano nel CRA e sono anche sistemi di IA ad alto rischio si considerano conformi ai requisiti di
@@ -347,39 +1015,38 @@ vogliono intercettare.
 \section{Incidenti gravi (art.~73)}
 \label{sec:aiact-art73}
 
-Nella tabella dei cinque ``orologi'' delle slide l'AI Act conta la \textbf{gravità dell'esito}: l'orologio
-parte da un \textbf{incidente grave}, una volta stabilito il \textbf{nesso causale} con il sistema di IA;
-destinataria è l'\textbf{autorità di vigilanza del mercato}.
+Nella tabella dei cinque ``orologi'' delle slide introduttive l'AI Act conta la \textbf{gravità
+dell'esito}: l'orologio parte da un \textbf{incidente grave} (art.~3(49), Sezione~\ref{sec:aiact-definizioni}),
+una volta stabilito il \textbf{nesso causale} con il sistema di IA; destinataria è l'\textbf{autorità di
+vigilanza del mercato}.
 
 \begin{center}
 \small
 \begin{tabularx}{\linewidth}{X >{\raggedright\arraybackslash}p{4.2cm}}
 \toprule
-\textbf{Caso (slide introduttive e glossario)} & \textbf{Termine} \\ \midrule
+\textbf{Caso (slide introduttive, glossario, slide della lezione~2)} & \textbf{Termine} \\ \midrule
 Regola generale & \textbf{15 giorni} \\
-Incidente che riguarda un'infrastruttura critica & \textbf{2 giorni} \\
+Violazione diffusa o incidente che riguarda un'infrastruttura critica & \textbf{2 giorni} \\
 Decesso di una persona & \textbf{10 giorni} \\
 \bottomrule
 \end{tabularx}
 \end{center}
-\noindent Non ci sono early warning né relazione finale a scadenza fissa come in NIS2, DORA e CRA. Gli
-appunti A.A.~2025/26 osservano che l'art.~73 ricalca la logica delle notifiche di data breach del GDPR.
+\noindent Non ci sono early warning né relazione finale a scadenza fissa come in NIS2, DORA e CRA. I
+termini sono anche nella tabella del Capitolo~\ref{cap:scadenze}.
+
+\paragraph{Chi segnala (slide della lezione~2).} Obbligato è il \textbf{provider}, che segnala
+all'autorità di vigilanza del mercato dello Stato in cui si è verificato l'incidente \textbf{subito dopo}
+aver stabilito il nesso causale, e comunque entro i termini della tabella. Il \textbf{deployer} che
+individua un incidente grave informa subito prima il provider, poi importatore o distributore e
+l'autorità; se il provider non è raggiungibile, l'art.~73 si applica al deployer (art.~26(5),
+Sezione~\ref{sec:aiact-deployer}).
 
 \begin{integrazione}[dettagli dell'art.~73]
 \begin{itemize}
-  \item \textbf{Incidente grave} (art.~3(49)): incidente o malfunzionamento che causa, direttamente o
-    indirettamente, il decesso o un grave danno alla salute di una persona; una perturbazione grave e
-    irreversibile della gestione o del funzionamento di un'infrastruttura critica; la violazione di
-    obblighi del diritto dell'Unione a tutela dei diritti fondamentali; un grave danno a beni o
-    all'ambiente.
-  \item Obbligato è il \textbf{provider}, che segnala all'autorità di vigilanza del mercato dello Stato
-    in cui si è verificato l'incidente \textbf{subito dopo} aver stabilito il nesso causale o la sua
-    ragionevole probabilità, e comunque entro i termini della tabella, che decorrono dalla
-    \textbf{conoscenza} dell'incidente. Il termine di 2 giorni vale anche per le \textbf{violazioni
-    diffuse}. È ammessa una prima segnalazione incompleta.
+  \item Basta anche la \textbf{ragionevole probabilità} del nesso causale; i termini decorrono dalla
+    \textbf{conoscenza} dell'incidente. È ammessa una prima segnalazione incompleta.
   \item Il provider indaga senza alterare il sistema in modo da compromettere la valutazione delle
-    cause prima di aver informato l'autorità; il \textbf{deployer} che individua un incidente grave
-    informa subito il provider (art.~26(5)).
+    cause prima di aver informato l'autorità.
   \item Per i sistemi dell'Allegato~III di provider già soggetti, in base ad altri atti dell'Unione, a
     obblighi di segnalazione equivalenti, e per i dispositivi medici, la segnalazione AI Act
     si limita alle violazioni dei diritti fondamentali (art.~73(9)--(10)).
@@ -387,61 +1054,63 @@ appunti A.A.~2025/26 osservano che l'art.~73 ricalca la logica delle notifiche d
 \end{itemize}
 \end{integrazione}
 
-\begin{nota}[Tabella delle scadenze]
-L'art.~73 compare nella tabella dei cinque orologi delle slide e del glossario, ma non ancora nella
-tabella comparativa del Capitolo~\ref{cap:scadenze}: va aggiunto dopo la lezione dedicata.
-\end{nota}
-
 % =====================================================================
 \section{Governance e autorità}
 \label{sec:aiact-autorita}
 
-Dalle slide sulle istituzioni: per l'IA operano l'\textbf{AI Office} (presso la Commissione) e
-l'\textbf{AI Board}, le \textbf{autorità nazionali di vigilanza del mercato}, le \textbf{autorità di
-notifica} e gli \textbf{organismi notificati}. Il glossario attribuisce ad AI Office e AI Board il
-coordinamento dell'applicazione e la vigilanza sui GPAI. Per l'Italia il docente ha citato
-l'\textbf{AgID}, agenzia governativa e non indipendente come il Garante (lezione del 21/09).
-
-\begin{integrazione}[autorità italiane]
-La \textbf{L.~23 settembre 2025, n.~132} (legge italiana sull'IA) designa l'\textbf{AgID} come autorità
-di notifica e l'\textbf{ACN} come autorità di vigilanza del mercato, con compiti ispettivi e
-sanzionatori; restano ferme le competenze delle autorità di settore (per esempio Banca d'Italia, CONSOB
-e IVASS per il settore finanziario) e del Garante per i dati personali.
-\end{integrazione}
-
-\begin{verifica}
-Ruolo di AgID e ACN per l'AI Act: è lo stesso punto aperto nel diario del 21/09; da confermare sulle slide
-AI Act.
-\end{verifica}
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{4.3cm} X}
+\toprule
+\textbf{Livello UE (Capo~VII)} & \\
+\midrule
+AI Office (Commissione) & modelli GPAI; dal 2026 competenza \textbf{esclusiva} per i sistemi di IA
+  costruiti su un modello GPAI dello stesso provider e per quelli integrati nelle piattaforme online
+  di dimensioni molto grandi (art.~75)\\
+Comitato europeo per l'IA (AI Board) & rappresentanti degli Stati membri; coerenza dell'applicazione\\
+Gruppo scientifico e forum consultivo & esperti indipendenti; portatori di interessi\\
+\midrule
+\textbf{Italia (D.lgs.~179/2026)} & \\
+\midrule
+ACN & autorità di vigilanza del mercato a \textbf{competenza generale} e punto di contatto unico\\
+AgID & \textbf{autorità di notifica}: designa e controlla gli organismi notificati\\
+Banca d'Italia, CONSOB, IVASS & sistemi ad alto rischio usati da soggetti finanziari vigilati
+  (art.~74(6))\\
+Garante privacy & vigilanza del mercato sui sistemi dell'art.~74(8) (contrasto, frontiere, giustizia)\\
+\bottomrule
+\end{tabularx}
+\end{center}
+Il docente aveva già citato l'\textbf{AgID} come agenzia governativa, non indipendente come il Garante
+(lezione del 21/09). Il 27/11 Michele indica \textbf{ACN e AgID} come le due autorità da ricordare
+(vigilanza del mercato e notifica) e ammette che il quadro è ``molto misto'': sarebbe stato più semplice
+avere un'unica autorità, come nel GDPR.
 
 % =====================================================================
-\section{Sanzioni}
+\section{Sanzioni (art.~99)}
 \label{sec:aiact-sanzioni}
 
-Dal glossario del corso: sanzioni fino a \textbf{35 milioni di euro o al 7\%} del fatturato mondiale
-annuo (il massimo, per le pratiche vietate). Gli appunti A.A.~2025/26 riportano tre fasce e osservano che
-le sanzioni AI Act possono cumularsi con quelle di altri regimi, come il GDPR.
-
-\begin{integrazione}[le fasce dell'art.~99]
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{4.5cm} X}
+\toprule
+\textbf{Massimo} & \textbf{Violazione}\\
+\midrule
+\textbf{35 milioni di euro o 7\%} del fatturato mondiale annuo & pratiche vietate (art.~5)\\
+\textbf{15 milioni di euro o 3\%} & obblighi di operatori e organismi notificati, compresi gli obblighi
+  dell'alto rischio e la trasparenza dell'art.~50\\
+\textbf{7,5 milioni di euro o 1\%} & informazioni inesatte, incomplete o fuorvianti a organismi
+  notificati o autorità\\
+\bottomrule
+\end{tabularx}
+\end{center}
 \begin{itemize}
-  \item \textbf{Pratiche vietate} (art.~5): fino a 35 milioni di euro o al 7\% del fatturato mondiale
-    annuo, se superiore.
-  \item \textbf{Altri obblighi} (operatori, organismi notificati, art.~50): fino a 15 milioni di euro o
-    al 3\%.
-  \item \textbf{Informazioni inesatte, incomplete o fuorvianti} alle autorità: fino a 7,5 milioni di
-    euro o all'1\%.
-  \item Per le \textbf{PMI e le startup} vale l'importo \emph{inferiore} tra i due.
-  \item \textbf{Provider di modelli GPAI} (art.~101): sanzioni irrogate dalla Commissione, fino a
-    15 milioni di euro o al 3\%.
+  \item Per le imprese vale l'importo \textbf{più alto}; per PMI e start-up il \textbf{più basso}
+    (art.~99(6)); per le SMC il più basso per la seconda e la terza fascia (art.~99(6a), nuovo).
+  \item Provider di modelli GPAI: fino a 15 milioni o al 3\% (art.~101).
+  \item Le sanzioni irrogate in base ad altre norme per la stessa condotta si tengono in considerazione
+    (art.~99(7)(c)). Non c'è quindi un semplice cumulo con il GDPR: la percentuale dell'11\% riportata
+    negli appunti dell'anno precedente non trova riscontro nelle slide.
 \end{itemize}
-\end{integrazione}
-
-\begin{verifica}
-Gli appunti A.A.~2025/26 riportano per l'alto rischio ``50 milioni o 3\%'' e per le informazioni
-inesatte ``7 milioni o 1\%'': il testo dell'art.~99 indica 15 milioni o 3\% e 7,5 milioni o 1\%.
-Riportano anche che, cumulando con il GDPR, le sanzioni potrebbero arrivare all'``11\%'' del fatturato:
-dato non verificato (i regimi hanno presupposti diversi). Verificare sulle slide AI Act.
-\end{verifica}
 
 % =====================================================================
 \section{Calendario di applicazione}
@@ -449,30 +1118,26 @@ dato non verificato (i regimi hanno presupposti diversi). Verificare sulle slide
 
 \begin{center}
 \small
-\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.4cm} X}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3cm} X}
 \toprule
-\textbf{Data} & \textbf{Che cosa (slide introduttive)} \\ \midrule
-1 agosto 2024 & Entrata in vigore \\
-2 febbraio 2025 & Pratiche vietate e alfabetizzazione in materia di IA \\
-2 agosto 2025 & Obblighi per i modelli GPAI \\
-2 agosto 2026 & Obblighi di trasparenza (art.~50) \\
-27 luglio 2026 & Entra in vigore l'\textbf{AI Omnibus}, che rinvia l'alto rischio \\
-2 dicembre 2027 & Alto rischio, sistemi dell'\textbf{Allegato~III} (dopo il rinvio) \\
-2 agosto 2028 & Alto rischio, sistemi dell'\textbf{Allegato~I} (dopo il rinvio) \\
+\textbf{Data} & \textbf{Che cosa si applica (art.~113 modificato dal Reg.~2026/1744)} \\ \midrule
+1 agosto 2024 & entrata in vigore \\
+2 febbraio 2025 & definizioni, alfabetizzazione, divieti \\
+2 agosto 2025 & GPAI, governance, organismi notificati, sanzioni \\
+2 agosto 2026 & applicazione generale: art.~50 e il resto \\
+\textbf{2 dicembre 2026} & nuovi divieti (ba) e (bb); art.~50(2) per i sistemi già sul mercato \\
+\textbf{2 dicembre 2027} & alto rischio, \textbf{Allegato~III} \\
+\textbf{2 agosto 2028} & alto rischio, \textbf{Allegato~I} \\
+\textbf{2 agosto 2030} & sistemi ad alto rischio già in uso presso autorità pubbliche \\
 \bottomrule
 \end{tabularx}
 \end{center}
-Le slide parlano di un ``calendario che si è mosso mentre le scrivevamo''. Per il docente il rinvio
-nasce anche dalle pressioni politiche statunitensi (lezione del 21/09). In generale le slide avvertono
-che in questa materia ``la risposta dell'anno scorso è spesso sbagliata'': tre delle scadenze
-presentate sono cambiate negli ultimi dodici mesi.
-
-\paragraph{Appunti A.A.~2025/26 (superati).} Gli appunti collocano l'avvio del \emph{Digital Omnibus} a
-novembre 2025 (semplificazione di GDPR, Cybersecurity Act, DORA e AI Act, con armonizzazione delle
-notifiche di incidenti e data breach) e riportano un rinvio dell'applicazione piena da agosto 2026 ad
-agosto 2027, oltre all'applicazione dell'art.~15 da agosto 2026: date superate dall'AI Omnibus
-riportato nelle slide di quest'anno. Indicano anche come data di entrata in vigore il 2 agosto 2024,
-mentre le slide indicano il 1 agosto 2024.
+\noindent In grassetto le date introdotte o spostate dal \emph{Digital Omnibus on AI} (in rosso nelle
+slide). Le slide introduttive indicavano per l'Omnibus l'entrata in vigore il 27 luglio 2026 e parlavano
+di un ``calendario che si è mosso mentre le scrivevamo'': in questa materia ``la risposta dell'anno scorso
+è spesso sbagliata''. Per il docente il rinvio nasce anche dalle pressioni politiche statunitensi (lezione
+del 21/09). Il 23/11 Vaciago ha aggiunto che l'Omnibus è nato all'ultimo minuto proprio per rinviare
+l'applicazione: la scadenza di agosto 2026 avrebbe avuto un impatto serio sul mercato europeo.
 
 \begin{integrazione}[calendario originario]
 Nel testo originario del regolamento: applicazione generale dal 2 agosto 2026, compreso l'alto rischio
@@ -480,52 +1145,79 @@ dell'Allegato~III; alto rischio dell'Allegato~I (art.~6(1)) dal 2 agosto 2027; g
 notificati e sanzioni dal 2 agosto 2025; i modelli GPAI già sul mercato prima del 2 agosto 2025 hanno
 tempo fino al 2 agosto 2027. Le proposte \emph{Digital Omnibus} della Commissione (novembre 2025)
 collegavano l'applicazione dell'alto rischio alla disponibilità di norme armonizzate e strumenti di
-supporto, con date limite che corrispondono a quelle delle slide.
+supporto, con le date limite poi adottate.
 \end{integrazione}
 
 \begin{verifica}
-Il diario del 21/09 segnala che il docente ha parlato sia di un \emph{Digital Omnibus} ``applicato a
-luglio'' sia di un punto unico di segnalazione ENISA ``non ancora in vigore'', mentre le slide citano
-solo l'\emph{AI Omnibus} in vigore dal 27 luglio 2026. Distinguere i due pacchetti (AI Omnibus già
-applicabile; parte del Digital Omnibus su notifiche e GDPR ancora in corso?) nella lezione dedicata.
+Il diario del 21/09 riporta anche un punto unico di segnalazione ENISA ``non ancora in vigore'',
+attribuito al \emph{Digital Omnibus}. Le slide AI Act parlano solo del \emph{Digital Omnibus on AI}
+(Reg.~2026/1744): resta da chiarire a che punto è la parte del pacchetto su notifiche e GDPR.
 \end{verifica}
+
+% =====================================================================
+\section{Sostegno all'innovazione (Capo~VI)}
+\label{sec:aiact-innovazione}
+
+\begin{itemize}
+  \item \textbf{Spazi di sperimentazione normativa} (\emph{sandbox}): almeno uno per Stato membro,
+    operativo entro il 2 agosto 2027, più uno a livello UE gestito dall'AI Office (art.~57); vi sono
+    coinvolte le autorità per la protezione dei dati. I dati personali raccolti lecitamente per altre
+    finalità si possono riutilizzare solo per sistemi di interesse pubblico e a condizioni rigorose
+    (art.~59).
+  \item \textbf{Prove in condizioni reali}: i sistemi ad alto rischio si possono provare fuori dalle
+    sandbox con un piano registrato e il consenso informato (artt.~60--61); nuovo art.~60a per i prodotti
+    dell'Allegato~I, Sezione~B.
+  \item \textbf{Alleggerimenti per PMI e SMC}: modulo semplificato di documentazione tecnica (art.~11),
+    sistema di gestione della qualità semplificato (art.~63), tariffe e sanzioni più basse, accesso
+    prioritario alle sandbox.
+  \item \textbf{Codici di condotta}: applicazione volontaria dei requisiti dell'alto rischio ad altri
+    sistemi (art.~95).
+\end{itemize}
+A lezione (27/11) queste misure sono state solo citate: importanti, ma ``non il nucleo giuridico''
+dell'AI Act.
 
 % =====================================================================
 \section{Rapporti con CRA, GDPR e altre norme}
 \label{sec:aiact-rapporti}
 
 \paragraph{CRA.} Presunzione di conformità all'art.~15 per i prodotti che rispettano il CRA
-(Sezione~\ref{sec:aiact-art15}). La valutazione di conformità di CRA e AI Act serve a dimostrare la
+(Sezione~\ref{sec:aiact-art15}). La valutazione della conformità di CRA e AI Act serve a dimostrare la
 diligenza: un certificato è un elemento di prova, mai un'immunità (slide introduttive).
 
-\paragraph{GDPR.} Il GDPR si applica a chiunque tratti dati personali, l'AI Act riguarda in primo luogo i
-provider (lezione del 02/11). Nel GDPR il titolare valuta da sé il rischio (DPIA) e, se resta alto,
-consulta l'autorità o rinuncia; nell'AI Act è la norma a classificare i sistemi ad alto rischio (lezioni
-del 28/09 e del 05/10). FRIA e DPIA richiedono entrambe un monitoraggio continuo (lezione del 09/11).
-Per il docente, nel 2026, con NIS2, DORA, Cybersecurity Act, AI Act e la \emph{shadow AI}, il DPO
-dovrebbe esserci in ogni azienda (lezione del 28/09).
+\paragraph{GDPR.} Si applicano entrambi (Sezione~\ref{sec:aiact-ambito}). Il GDPR riguarda chiunque tratti
+dati personali, l'AI Act in primo luogo i provider (lezione del 02/11). Nel GDPR il titolare valuta da sé
+il rischio (DPIA) e, se resta alto, consulta l'autorità o rinuncia; nell'AI Act è la norma a classificare
+i sistemi ad alto rischio (lezioni del 28/09 e del 05/10). FRIA e DPIA richiedono entrambe un monitoraggio
+continuo (lezione del 09/11). Per il docente, nel 2026, con NIS2, DORA, Cybersecurity Act, AI Act e la
+\emph{shadow AI}, il DPO dovrebbe esserci in ogni azienda (lezione del 28/09).
 
 \paragraph{Supply chain.} Come GDPR art.~28, NIS2 art.~21(2)(d), DORA artt.~28--30 e CRA artt.~13--14,
 l'AI Act (artt.~22--25) regola i rapporti lungo la catena di fornitura (slide introduttive).
 
-\begin{integrazione}[coordinamento con il GDPR e con le norme di settore]
+\begin{integrazione}[coordinamento con le norme di settore]
 \begin{itemize}
-  \item L'AI Act lascia impregiudicato il GDPR (art.~2(7)): se un sistema di IA tratta dati personali
-    servono comunque base giuridica, informativa ed eventualmente DPIA.
-  \item Il deployer usa le informazioni fornite dal provider (art.~13) per svolgere la propria DPIA
-    (art.~26(9)); la FRIA integra la DPIA senza sostituirla (art.~27(4)).
-  \item In via eccezionale i provider possono trattare categorie particolari di dati per individuare e
-    correggere i bias, con garanzie rigorose (art.~10(5)).
   \item Per i prodotti dell'Allegato~I (macchine, dispositivi medici, ecc.) i requisiti AI Act si
-    integrano nella valutazione di conformità prevista dalla normativa di settore.
+    integrano nella valutazione della conformità prevista dalla normativa di settore.
   \item Lo stesso evento può attivare più regimi: nello scenario del corso, il triage IA inaffidabile
     dopo il ransomware è insieme un possibile incidente grave AI Act, un incidente NIS2 per la
     struttura sanitaria e un data breach GDPR.
 \end{itemize}
 \end{integrazione}
 
-\dacompletare{Da integrare dopo la lezione dedicata all'AI Act (data da comunicare) con slide e diario:
-definizione e ambito, pratiche vietate, Allegato~III, art.~25, obblighi di provider e deployer, FRIA,
-art.~15 e attacchi di machine learning, art.~73, autorità italiane, sanzioni, calendario dopo l'AI
-Omnibus. Aggiungere poi l'art.~73 alla tabella del Capitolo~\ref{cap:scadenze} e il calendario alle
-schede di ripasso.}
+\begin{esame}
+\textbf{Cinque cose da ricordare} (slide conclusiva della lezione~1):
+\begin{enumerate}
+  \item \textbf{la funzione conta più della tecnologia}: l'AI Act regola gli usi, e lo stesso modello può
+    essere a rischio minimo o ad alto rischio;
+  \item \textbf{il ruolo decide gli obblighi}: provider o deployer, e l'art.~25 può cambiare il ruolo;
+  \item \textbf{la classificazione è un atto giuridico}: va documentata, registrata, difesa;
+  \item \textbf{le date si sono spostate}: alto rischio dell'Allegato~III dal 2/12/2027, dell'Allegato~I
+    dal 2/8/2028;
+  \item \textbf{un sistema, molte leggi}: GDPR, NIS2 e CRA corrono in parallelo e la compliance va
+    integrata.
+\end{enumerate}
+\end{esame}
+
+\dacompletare{Lezione~3 (30/11): segnalazione degli incidenti gravi (art.~73) e cybersicurezza dei
+sistemi di IA (art.~15) in dettaglio, con le definizioni di incidente grave e di uso improprio
+ragionevolmente prevedibile; poi il laboratorio sull'AI Act.}
