@@ -7,8 +7,10 @@ Capitolo~\ref{lez:2026-11-23}): introduzione di Vaciago e lezione di Michele sul
 \emph{09.~Lesson\_1\_AI\_Act\_Overview} (42 slide), e il \textbf{27/11} (lezione~2, \emph{Inside the high-risk regime},
 Capitolo~\ref{lez:2026-11-27}): fine delle slide \emph{09} (32--42) e slide \emph{10.~Lesson~2 -- AI Act
 -- Provider\&Deployer} (27 slide), entrambe da Michele, online. Le slide seguono il \textbf{testo
-consolidato modificato dal Reg.~(UE) 2026/1744} (\emph{Digital Omnibus on AI}). Incidenti gravi
-(art.~73) e cybersicurezza (art.~15) saranno approfonditi il 30/11 (lezione~3). Altre fonti: slide introduttive
+consolidato modificato dal Reg.~(UE) 2026/1744} (\emph{Digital Omnibus on AI}). Il \textbf{30/11}
+(lezione~3, Capitolo~\ref{lez:2026-11-30}) Michele ha corretto l'esercizio Banca Aurora e spiegato
+cybersicurezza (art.~15) e incidenti gravi (art.~73) sulle slide \emph{11.~Lesson~3 -- AI Act --
+Cybersecurity} (17 slide) e \emph{12.~Lesson~3 -- AI Act -- Reporting obligations} (38 slide). Altre fonti: slide introduttive
 (\emph{01.~Introductory class}), glossario del laboratorio~1, diario delle lezioni del 21/09, 28/09,
 05/10, 02/11 e 09/11. Ciò che non viene dal corso è nei riquadri viola di integrazione.
 \end{nota}
@@ -823,10 +825,37 @@ prestito al consumo.
   \item[Q4] Dopo sei mesi la banca riaddestra ScoreLine sui propri dati, cambiandone gli output. Che
     cosa succede?
 \end{enumerate}
-Michele ha proposto l'esercizio come facoltativo, con risposte da mandargli per e-mail prima della
-lezione del 30/11, senza voto. Nessuna soluzione ufficiale per ora.
+Michele ha proposto l'esercizio come facoltativo e lo ha corretto in aula il 30/11, con le risposte degli
+studenti: ``va saputo rispondere perché l'esame vada liscio''. All'esame la domanda aperta non sarà così
+piccola, ma un caso come questo può esserne una parte.
 
-\begin{integrazione}[traccia di soluzione dei redattori]
+\begin{nota}[la correzione in aula (30/11)]
+\begin{itemize}
+  \item[Q1] \textbf{Sì}, Allegato~III: l'accesso al credito è un servizio essenziale. \textbf{Non} è una
+    pratica vietata: il \emph{social scoring} vietato dall'art.~5 valuta una persona sulla sua vita e sul
+    suo comportamento in generale, con conseguenze negative in ambiti che non c'entrano (la multa per il
+    parcheggio che fa salire il premio dell'assicurazione); qui si valuta il merito creditizio.
+  \item[Q2] La banca è \textbf{deployer} (il sistema è sviluppato e immesso sul mercato dal provider
+    tedesco). Obblighi citati: FRIA, \textbf{supervisione umana} (il provider la progetta \emph{by design},
+    il deployer la affida a una persona competente e con risorse), \textbf{trasparenza} verso i clienti
+    (obbligo trasversale, anche GDPR), \textbf{conservazione dei log} per almeno sei mesi.
+  \item[Q3] \textbf{FRIA sì}: l'art.~27 la richiede proprio ai deployer privati di sistemi per il merito
+    creditizio; ha un angolo ``a 360 gradi'' sui diritti fondamentali, mentre la DPIA riguarda la
+    protezione dei dati personali. \textbf{DPIA sì} (art.~35 GDPR): trattamento automatizzato di dati
+    personali (pagamenti, profilo di rischio dei consumatori) da cui derivano decisioni con effetti
+    giuridici o significativi.
+  \item[Q4] \textbf{Dipende}, ed è la ``trappola'' dell'art.~25. Se la banca si limita a riaddestrare il
+    sistema con nuove richieste di prestito, per la stessa finalità e senza fonti di dati nuove, non c'è né
+    cambio di finalità né modifica sostanziale: resta deployer. Se invece vi fonde dati raccolti per altri
+    scopi (per esempio le spese con la carta di credito, che rivelano il gioco d'azzardo), allarga il
+    perimetro del sistema: nuove fonti, nuovi rischi e possibili attacchi, nuove attività di data
+    governance non coperte dalla valutazione della conformità del provider. La finalità è la stessa, ma c'è
+    una \textbf{modifica sostanziale}: la banca può diventare \textbf{provider}, con tutti i relativi
+    obblighi.
+\end{itemize}
+\end{nota}
+
+\begin{integrazione}[traccia di soluzione dei redattori (prima della correzione)]
 \begin{itemize}
   \item[Q1] Sì: valutazione del merito creditizio di persone fisiche, \textbf{Allegato~III, punto~5(b)}
     (art.~6(2)). Assegna un punteggio a persone, quindi le profila: la via d'uscita dell'art.~6(3) è
@@ -844,8 +873,8 @@ lezione del 30/11, senza voto. Nessuna soluzione ufficiale per ora.
     (art.~35(3)(a) GDPR). La banca usa le informazioni del provider (art.~26(9)) e la FRIA può rinviare
     alla DPIA (art.~27(4)). Se la decisione sul prestito fosse di fatto interamente automatizzata si
     applicherebbe anche l'art.~22 GDPR.
-  \item[Q4] Riaddestrare il sistema sui propri dati, cambiandone gli output, è una \textbf{modifica
-    sostanziale}: per l'art.~25(1)(b) la banca \textbf{diventa provider} di ScoreLine modificato, con
+  \item[Q4] Se il riaddestramento è una \textbf{modifica sostanziale} (in aula: dipende da quali dati si
+    usano), per l'art.~25(1)(b) la banca \textbf{diventa provider} di ScoreLine modificato, con
     tutti gli obblighi dell'art.~16. Servono quindi una nuova valutazione della conformità (art.~43(4);
     controllo interno, punto~5), documentazione, dichiarazione UE, marcatura CE e registrazione. Il
     provider tedesco non è più provider di quel sistema, ma deve cooperare (art.~25(2)).
@@ -966,92 +995,440 @@ deployer difficilmente ha già in piedi, con il rischio di sanzioni. Il ruolo de
 \section{Cybersicurezza: l'art.~15 e il rapporto con il CRA}
 \label{sec:aiact-art15}
 
-L'\textbf{art.~15} chiede che i sistemi ad alto rischio raggiungano un livello adeguato di
-\textbf{accuratezza, robustezza e cybersicurezza}, e lo mantengano per tutto il ciclo di vita. Le
-minacce nominate dal regolamento, citate nelle slide introduttive, sono gli attacchi di machine learning:
-\textbf{data poisoning}, \textbf{model poisoning}, \textbf{esempi avversari}, \textbf{evasione del
-modello}.
+\paragraph{Perché è un tema giuridico.} Per i sistemi ad alto rischio la cybersicurezza è una
+\textbf{condizione di accesso al mercato}: senza conformità niente marcatura CE (artt.~15, 16, 43). Un
+attacco riuscito a un sistema di IA può danneggiare salute, sicurezza o diritti fondamentali e far
+scattare obblighi di segnalazione in più norme. Dopo l'incidente autorità e giudici chiedono se la
+protezione era adeguata, e la risposta sta nella documentazione (slide~11, p.~3). Come tutte le norme del
+corso, l'art.~15 \textbf{non dice come} proteggere il sistema: dice quale livello di protezione è dovuto,
+chi ne risponde e che cosa va provato. Le scelte tecniche sono la prova (\rif{2026-11-30}{30/11}).
 
-\paragraph{Presunzione di conformità tramite il CRA} (lezione del 02/11). I prodotti con elementi digitali
-che rientrano nel CRA e sono anche sistemi di IA ad alto rischio si considerano conformi ai requisiti di
-cybersicurezza dell'art.~15 se:
-\begin{enumerate}
-  \item soddisfano i requisiti essenziali dell'\textbf{Allegato~I, Parte~I} del CRA;
-  \item i processi del fabbricante rispettano l'\textbf{Allegato~I, Parte~II} del CRA (gestione delle
-    vulnerabilità);
-  \item il livello di protezione richiesto dall'AI Act è dimostrato nella \textbf{dichiarazione UE di
-    conformità} rilasciata ai sensi del CRA.
-\end{enumerate}
-Si veda anche il Capitolo~\ref{cap:cra}.
+\paragraph{Il testo (art.~15(1) e (5)).} I sistemi ad alto rischio vanno progettati e sviluppati in modo
+da raggiungere un livello \textbf{adeguato} di \textbf{accuratezza, robustezza e cybersicurezza} e da
+mantenerlo \textbf{per tutto il ciclo di vita} (aggiornamenti, drift e patch compresi). Devono essere
+\textbf{resilienti} ai tentativi di terzi non autorizzati di alterarne uso, output o prestazioni
+sfruttando vulnerabilità: non invulnerabili, ma capaci di resistere, rilevare e rispondere, con soluzioni
+proporzionate ai rischi e allo stato dell'arte. È la \textbf{security by design}, accanto alla privacy by
+design del GDPR e alla supervisione umana by design dell'art.~14.
+
+\paragraph{Dove si può attaccare un sistema di IA (slide~11, pp.~4 e~6).}
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.6cm} X >{\raggedright\arraybackslash}p{3.8cm}}
+\toprule
+\textbf{Punto} & \textbf{Che cosa succede} & \textbf{Minaccia (art.~15(5))}\\
+\midrule
+Dati di addestramento & qualcuno corrompe i dati da cui il modello impara, che impara la lezione sbagliata
+  & \textbf{data poisoning}\\
+Modello e componenti & un modello pre-addestrato o una libreria arriva già manomesso, o il modello viene
+  rubato & \textbf{model poisoning}, furto del modello\\
+Input & input costruiti per far sbagliare il modello; istruzioni nascoste in un documento che dirottano un
+  assistente & \textbf{esempi avversari / evasione}, prompt injection\\
+Output & domande mirate fanno rivelare al modello informazioni sui dati di addestramento o su altri utenti
+  & \textbf{attacchi alla riservatezza}\\
+Il modello stesso & debolezze del modello sfruttabili & \textbf{difetti del modello}\\
+\bottomrule
+\end{tabularx}
+\end{center}
+Le misure richieste, ``ove opportuno'', servono a \textbf{prevenire, rilevare, rispondere, risolvere e
+controllare} questi attacchi: l'intero ciclo di vita di un incidente, ``gli stessi verbi di un SOC'',
+scritti nella legge. Il legame con la Q4 di Banca Aurora: allargare i dati di addestramento allarga anche
+il perimetro di attacco. Gli attacchi alla riservatezza richiamano subito il GDPR; per lo stesso motivo
+Michele consiglia ai clienti di non caricare informazioni commerciali riservate negli LLM, soprattutto con
+i piani gratuiti.
+
+\paragraph{Accuratezza e robustezza (art.~15(2)--(4)).}
+\begin{itemize}
+  \item \textbf{Accuratezza}: livelli e metriche vanno \textbf{dichiarati nelle istruzioni per l'uso}
+    (art.~15(3)); la Commissione promuove benchmark e metodologie di misura con gli enti di metrologia
+    (art.~15(2)). Il livello dichiarato diventa una \textbf{promessa} su cui il deployer fa affidamento: per
+    un sistema che analizza CV il provider deve dire quanto sbaglia, così il deployer può informare gli
+    utenti e decidere se usarlo.
+  \item \textbf{Robustezza}: resilienza a errori, guasti e incoerenze, anche dovuti all'interazione con
+    persone o altri sistemi; misure come ridondanza tecnica, backup e piani \emph{fail-safe}. Per i
+    sistemi che continuano ad apprendere, ridurre i \emph{feedback loop} in cui output distorti diventano
+    input futuri.
+\end{itemize}
+
+\paragraph{L'art.~15 come ``crocevia'' (slide~11, p.~8).} L'art.~15 è l'articolo dei \textbf{principi},
+come l'art.~5 del GDPR: le azioni concrete sono negli altri articoli del regime dell'alto rischio.
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.2cm} X}
+\toprule
+\textbf{Articolo} & \textbf{Ruolo per la sicurezza}\\
+\midrule
+9 & le minacce di sicurezza sono rischi da identificare, valutare e trattare (da qui si sa a quali rischi è
+  esposto il sistema)\\
+10 & la data governance protegge integrità e origine dei dataset (e serve all'accuratezza)\\
+12 & i log rendono gli attacchi rilevabili e gli incidenti ricostruibili\\
+14 & una persona può scavalcare o fermare un sistema compromesso\\
+17 & procedure, sicurezza della fornitura, gestione degli incidenti nel QMS\\
+72--73 & monitoraggio dopo l'immissione e segnalazione degli incidenti gravi\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\paragraph{Tre vie per presumere la conformità (artt.~40 e~42).}
+\begin{itemize}
+  \item \textbf{Norme armonizzate} (art.~40): richieste a CEN-CENELEC (JTC~21), anche sulla cybersicurezza
+    dei sistemi di IA; una volta citate nella Gazzetta ufficiale, applicarle dà la presunzione di
+    conformità.
+  \item \textbf{Certificazione di cybersicurezza} (art.~42(2)): certificato o dichiarazione nell'ambito di
+    uno schema del \textbf{Cybersecurity Act} (Reg.~2019/881) citato in Gazzetta, per le parti
+    dell'art.~15 che copre (Capitolo~\ref{cap:csa}).
+  \item \textbf{CRA} (art.~42(3), nuovo; art.~12 CRA): i sistemi ad alto rischio che sono anche prodotti con
+    elementi digitali e rispettano i requisiti essenziali dell'Allegato~I del CRA, dimostrati nella
+    dichiarazione UE di conformità CRA, si considerano conformi alla parte di cybersicurezza dell'art.~15.
+\end{itemize}
+\textbf{Una presunzione non è un'immunità}: sposta l'\textbf{onere della prova}. Senza norme o
+certificazioni è il provider a dover dimostrare all'autorità che tutto è in regola; con esse è
+l'autorità a dover dimostrare la non conformità, e solo per ciò che norma, schema o dichiarazione coprono
+davvero. Per Michele è una ``mossa intelligente'' del legislatore: dà valore a certificazioni che oggi, nella
+maggior parte dei casi, non sono obbligatorie.
+
+\paragraph{Prodotto CRA e sistema ad alto rischio (slide~11, p.~12).} Di regola la procedura di valutazione
+della conformità dell'AI Act (art.~43) copre anche i requisiti essenziali di cybersicurezza del CRA;
+eccezione: i prodotti \textbf{importanti} e \textbf{critici} del CRA seguono le procedure del CRA per i
+requisiti di cybersicurezza. Si veda anche il Capitolo~\ref{cap:cra}.
 
 \begin{esame}
 Da ricordare: esiste un'\textbf{interazione forte tra l'art.~15 dell'AI Act e il CRA} per i sistemi di IA
-ad alto rischio (lezione del 02/11).
+ad alto rischio (lezione del 02/11). Il 30/11 Michele insiste sul non confondere le norme: spesso un
+sistema di IA rientra anche in un'altra legge.
 \end{esame}
+
+\paragraph{Il resto del ``cyber rulebook'' (slide~11, pp.~11--17).} Nessuna di queste norme sostituisce le
+altre: obiettivi diversi, obblighi sovrapposti, orologi paralleli.
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{1.3cm} >{\raggedright\arraybackslash}p{2.6cm}
+  >{\raggedright\arraybackslash}p{2.4cm} X >{\raggedright\arraybackslash}p{2.6cm}}
+\toprule
+\textbf{Norma} & \textbf{Destinatario} & \textbf{Dovere di sicurezza} & \textbf{Segnalazione} &
+  \textbf{Autorità (IT)}\\
+\midrule
+AI Act & sistema ad alto rischio & art.~15, by design & incidenti gravi: $\leq$ 15 giorni (2 / 10) &
+  ACN (vigilanza del mercato)\\
+CRA & prodotto con elementi digitali & Allegato~I & 24 h / 72 h / 14 giorni -- 1 mese & CSIRT + ENISA
+  (SRP)\\
+NIS2 & soggetto essenziale / importante & misure dell'art.~21 & 24 h / 72 h / 1 mese & ACN, CSIRT Italia\\
+GDPR & titolare / responsabile & artt.~25, 32 & 72 h al Garante; interessati & Garante privacy\\
+DORA & entità finanziaria & quadro di gestione del rischio ICT & incidenti ICT gravi, termini stretti &
+  Banca d'Italia, CONSOB, IVASS\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\begin{itemize}
+  \item \textbf{CRA}: obblighi di segnalazione dall'11/9/2026, il resto dall'11/12/2027; il SaaS puro è
+    fuori, salvo che sia una soluzione di elaborazione remota di un prodotto (Capitolo~\ref{cap:cra}).
+  \item \textbf{Catena di fornitura}: ``la maggior parte dei sistemi di IA si assembla, non si costruisce''.
+    Accordi scritti con i fornitori (art.~25(4) AI Act), informazioni ai provider a valle e protezione dei
+    modelli con rischio sistemico (artt.~53, 55), sicurezza dei rapporti con i fornitori diretti (art.~21(2)(d)
+    NIS2), due diligence sui componenti di terzi, open source compreso (art.~13(5) CRA). Esternalizzare un
+    componente non esternalizza la responsabilità: il provider del sistema ad alto rischio risponde di tutto.
+  \item \textbf{In Italia} l'\textbf{ACN} è al crocevia: autorità NIS2 e CSIRT Italia, autorità di
+    vigilanza del mercato e punto di contatto unico per l'AI Act (D.lgs.~179/2026), autorità nazionale di
+    certificazione per il Cybersecurity Act, in coordinamento con Garante, AgID, Banca d'Italia, CONSOB e
+    IVASS. Per Michele è ``la madre di tutte le autorità'' su cybersicurezza e IA.
+\end{itemize}
 
 \paragraph{Nello scenario del corso.} Nell'incidente delle 8:14 lo strumento di triage basato su IA,
 addestrato sul database compromesso, inizia a dare risultati inaffidabili e nessuno se ne accorge per due
 giorni (lezione del 21/09): è il tipo di evento che l'art.~15 (robustezza, dati avvelenati) e l'art.~73
 vogliono intercettare.
 
-\begin{integrazione}[il testo dell'art.~15 e la certificazione]
-\begin{itemize}
-  \item I livelli di accuratezza e le relative metriche vanno dichiarati nelle istruzioni per l'uso
-    (art.~15(3)).
-  \item \textbf{Robustezza} (art.~15(4)): resilienza a errori, guasti e incoerenze, anche con soluzioni
-    di ridondanza, backup e \emph{fail-safe}; per i sistemi che continuano ad apprendere, gestione dei
-    \emph{feedback loop} che potrebbero distorcere gli output.
-  \item \textbf{Cybersicurezza} (art.~15(5)): resilienza ai tentativi di terzi non autorizzati di
-    alterarne uso, output o prestazioni sfruttando vulnerabilità; misure, ove opportuno, contro data
-    poisoning, model poisoning, esempi avversari ed evasione del modello, attacchi alla riservatezza e
-    difetti del modello.
-  \item Oltre alla via del CRA (art.~12 CRA), la conformità all'art.~15 si presume anche per i sistemi
-    certificati nell'ambito di uno schema europeo del \textbf{Cybersecurity Act} che copra quei
-    requisiti (art.~42(2) AI Act; Capitolo~\ref{cap:csa}).
-\end{itemize}
-\end{integrazione}
-
 % =====================================================================
 \section{Incidenti gravi (art.~73)}
 \label{sec:aiact-art73}
 
-Nella tabella dei cinque ``orologi'' delle slide introduttive l'AI Act conta la \textbf{gravità
-dell'esito}: l'orologio parte da un \textbf{incidente grave} (art.~3(49), Sezione~\ref{sec:aiact-definizioni}),
-una volta stabilito il \textbf{nesso causale} con il sistema di IA; destinataria è l'\textbf{autorità di
-vigilanza del mercato}.
+Per Michele è forse la parte più importante dell'AI Act e l'ultimo argomento di teoria (\rif{2026-11-30}{30/11};
+slide~12). È un nuovo strato di segnalazione, accanto a GDPR, NIS2, CRA e DORA, e \textbf{non è ancora
+applicabile}: per i sistemi dell'Allegato~III dal \textbf{2/12/2027}, per quelli dell'Allegato~I dal
+\textbf{2/8/2028}; i sistemi già sul mercato prima di quelle date solo dopo una modifica significativa
+del progetto (art.~111(2)). Le linee guida della Commissione sono ancora bozze.
+
+\paragraph{Chi segnala a chi (slide~12, p.~2).} Il \textbf{provider} segnala all'autorità di vigilanza del
+mercato di ogni Stato interessato (art.~73(1)); il \textbf{deployer} avvisa provider, importatore o
+distributore e autorità (art.~26(5)); l'autorità informa gli organismi per i diritti fondamentali
+(art.~77(1)) per i casi della lettera~(c) e notifica la Commissione (art.~73(11)); il provider di un
+\textbf{modello GPAI con rischio sistemico} segnala all'\textbf{AI Office} (art.~55(1)(c)).
+
+\subsection{Che cos'è un incidente grave (art.~3(49))}
+Si segnalano solo gli incidenti gravi dei \textbf{sistemi ad alto rischio}: le pratiche vietate sono
+vietate, gli altri sistemi non hanno questo obbligo. \textbf{Incidente grave}: un incidente o
+malfunzionamento di un sistema di IA che, \textbf{direttamente o indirettamente}, causa:
+\begin{enumerate}[label=(\alph*)]
+  \item la morte di una persona o un grave danno alla sua salute;
+  \item una perturbazione \textbf{grave e irreversibile} della gestione o del funzionamento di
+    un'\textbf{infrastruttura critica};
+  \item la violazione degli obblighi del diritto dell'Unione che tutelano i \textbf{diritti fondamentali};
+  \item un grave danno a beni o all'ambiente.
+\end{enumerate}
+Servono \textbf{tre elementi insieme}; se ne manca uno non è un incidente grave, ma può contare per il
+monitoraggio successivo all'immissione (art.~72):
+\begin{enumerate}
+  \item \textbf{un evento}: \emph{incidente} (succede qualcosa legato all'uso del sistema, che può anche
+    funzionare esattamente come progettato: un uso improprio ragionevolmente prevedibile, un'interazione
+    inattesa con persone o altri sistemi) o \emph{malfunzionamento} (il sistema non funziona come previsto:
+    output sbagliati, perdita di accuratezza, comportamento inatteso, guasto causato da un attacco come il
+    data poisoning). La legge copre quindi sia il sistema che si rompe sia quello che funziona come
+    costruito;
+  \item \textbf{un nesso causale}, diretto (una valvola comandata dall'IA si apre per errore e allaga un
+    impianto) o indiretto (un medico segue un triage sbagliato dell'IA). Basta la \textbf{ragionevole
+    probabilità} del nesso (art.~73(2)): ``meglio prevenire che curare'';
+  \item \textbf{un danno qualificato}: almeno uno degli esiti (a)--(d).
+\end{enumerate}
+
+\begin{nota}[uso improprio ragionevolmente prevedibile]
+Uso diverso dalla finalità prevista che il provider deve prevedere \emph{ex ante} nel sistema di gestione
+dei rischi (art.~9). L'esempio di Michele, fuori dall'IA: un giocattolo per bambini di due o tre anni a
+forma di forchetta non arriverà mai sul mercato, perché è prevedibile che il bambino si faccia male.
+\end{nota}
+
+\paragraph{Un limite che protegge il provider.} Le bozze di linee guida della Commissione (settembre 2025)
+limitano la causalità ai casi in cui il sistema è usato secondo la \textbf{finalità prevista} o in un
+\textbf{uso improprio ragionevolmente prevedibile}, e l'incidente non è dovuto a usi sbagliati e inattesi
+o a errori degli utenti. Se il deployer usa il sistema per altro, lo riaddestra, lo modifica in modo
+sostanziale o ne cambia la finalità, il provider non risponde di quell'incidente e non deve segnalarlo
+(lo stesso ragionamento della trappola dell'art.~25).
+
+\paragraph{I quattro danni, con gli esempi del corso.}
+\begin{itemize}
+  \item[(a)] Salute fisica e \textbf{mentale} di \textbf{chiunque}, non solo degli utenti o delle persone
+    valutate; ``grave'' esclude effetti lievi e passeggeri. Esempi: IA medica, triage di pronto soccorso
+    (i codici bianco, verde, giallo, rosso; Allegato~III, 5(d)), componenti di sicurezza di macchine e
+    veicoli (Allegato~I). La morte ha un termine proprio.
+  \item[(b)] \textbf{Entrambi} gli aggettivi, grave e irreversibile. Infrastruttura critica (art.~3(62)) =
+    art.~2(4) della direttiva CER 2022/2557: bene, impianto, apparecchiatura, rete o sistema necessario per
+    fornire un servizio essenziale (energia, acqua, anche la gestione IT, come in NIS2). Termine di 2
+    giorni.
+  \item[(c)] Il danno è \textbf{giuridico}: è violato un obbligo del diritto dell'Unione che tutela diritti
+    fondamentali (Carta, direttive antidiscriminazione 2000/43, 2000/78, 2006/54, GDPR, tutela dei
+    consumatori). Esempi: assunzioni o crediti discriminatori, negazione illegittima di prestazioni
+    pubbliche, trattamento illecito di dati personali; un sistema di credit scoring che per un
+    malfunzionamento nega il prestito a molte persone. Allarga ``incredibilmente'' il perimetro. Non è mai
+    escluso dai paragrafi~9 e~10.
+  \item[(d)] Danni gravi a beni, edifici, risorse naturali o all'ambiente: un processo industriale
+    controllato dall'IA che provoca un'esplosione o lo sversamento di un inquinante; spesso insieme ad (a)
+    o (b).
+\end{itemize}
+
+\paragraph{Violazione diffusa (art.~3(61)).} Atto od omissione contrario al diritto dell'Unione che tutela
+gli interessi delle persone e che danneggia (o può danneggiare) interessi collettivi:
+\textbf{(a)}~di persone residenti in almeno \textbf{due Stati membri diversi} da quello in cui l'atto è
+avvenuto, in cui è stabilito il provider (o il suo rappresentante) o, se la violazione è del deployer, in
+cui è stabilito il deployer; oppure \textbf{(b)}~con caratteristiche comuni (stessa pratica illecita o
+stesso interesse leso), in modo concomitante, dallo stesso operatore, in almeno \textbf{tre Stati membri}
+(lo Stato di riferimento può essere uno dei tre). Esempi delle slide (provider in Italia): danneggiati in
+Italia e Spagna $\to$ non diffusa (un solo Stato oltre l'Italia), 15 giorni; in Spagna e Francia $\to$
+diffusa per (a), 2 giorni; in Italia, Spagna e Francia con la stessa pratica $\to$ diffusa per (a) e (b),
+2 giorni. Per far scattare l'obbligo la violazione diffusa deve comunque essere un incidente grave: per
+questo Michele ritiene la doppia definizione inutile (``non mi piace per niente'').
+
+\subsection{Gli obblighi del provider, paragrafo per paragrafo}
+\begin{itemize}
+  \item \textbf{(1) Chi, cosa, a chi.} Il provider di un sistema ad alto rischio \textbf{immesso sul mercato
+    dell'Unione} (anche extra-UE; non sistemi ancora in prova) segnala \textbf{ogni} incidente grave: nessuna
+    soglia di materialità oltre la definizione, a differenza di NIS2 e DORA. Destinataria è l'autorità di
+    vigilanza del mercato di \textbf{ogni Stato membro in cui l'incidente si è verificato}, non quella dello
+    Stato del provider: la logica è quella del mercato dei prodotti, che segue il consumatore (diversa
+    dallo sportello unico del GDPR). Più Stati, più segnalazioni. Nell'esempio di Banca Aurora il provider
+    tedesco segnala all'autorità italiana. In Italia: ACN; Banca d'Italia, CONSOB o IVASS per le entità
+    finanziarie vigilate; il Garante per i sistemi dell'art.~74(8) (D.lgs.~179/2026).
+  \item \textbf{(2) Termine generale.} \textbf{Subito} dopo aver stabilito il nesso causale (o la sua
+    ragionevole probabilità) e comunque \textbf{entro 15 giorni} dalla \textbf{conoscenza}, ``quello che
+    arriva prima''. Il termine tiene conto della gravità: 15 giorni sono un tetto, non la regola (``non
+    sarà visto bene'' aspettare 15 giorni se si sapeva dal primo giorno).
+  \item \textbf{(3) Due giorni} per l'incidente che riguarda un'\textbf{infrastruttura critica}
+    (lettera~(b)) o per una \textbf{violazione diffusa}: subito e al più tardi entro 2 giorni dalla
+    conoscenza, senza la condizione del nesso causale. Il test transfrontaliero dell'art.~3(61) va fatto il
+    primo giorno. Perché così breve: pensare all'acqua di una città.
+  \item \textbf{(4) Dieci giorni} in caso di \textbf{morte}: soglia più bassa, si segnala appena si
+    \textbf{sospetta} il nesso; al più tardi 10 giorni dalla conoscenza.
+  \item \textbf{(5) Segnalare presto, completare dopo}: è ammessa una prima segnalazione
+    \textbf{incompleta}, seguita da quella completa quando l'indagine dà risultati. Va evitata una
+    segnalazione inesatta o fuorviante (fino a 7,5 milioni o 1\%, art.~99(5)): le incertezze si dichiarano.
+  \item \textbf{(6) Dopo la segnalazione}: indagare senza ritardo, valutare il rischio, adottare azioni
+    correttive (art.~20: conformare, ritirare, disattivare, richiamare), cooperare con le autorità e con
+    l'organismo notificato. \textbf{Regola delle prove}: nessuna indagine che alteri il sistema in modo da
+    compromettere la valutazione delle cause prima di aver informato l'autorità (in pratica: fotografare
+    modello, configurazione, dataset e log; avvisare prima di riaddestrare, correggere o tornare indietro).
+  \item \textbf{(7)} Per la lettera~(c) l'autorità informa gli organismi nazionali che vigilano sui diritti
+    fondamentali (art.~77(1): organismi per la parità, autorità per la protezione dei dati), che possono
+    aprire procedimenti paralleli. Le linee guida della Commissione, dovute entro il 2/8/2025, sono uscite
+    in bozza con un modello di segnalazione il 26/9/2025.
+  \item \textbf{(8)} L'autorità adotta le misure dell'art.~19 del Reg.~2019/1020 \textbf{entro 7 giorni}:
+    fino al ritiro o al richiamo dal mercato. L'AI Act è una normativa di \textbf{prodotto}: come il prodotto
+    tolto dagli scaffali del supermarket. Michele spera che il termine sia rispettato, a differenza di molti
+    termini delle autorità di protezione dei dati.
+  \item \textbf{(9) Regimi equivalenti}: per i sistemi dell'\textbf{Allegato~III} di provider già soggetti a
+    obblighi di segnalazione equivalenti in altre norme dell'Unione, l'AI Act chiede di segnalare
+    \textbf{solo} gli incidenti della lettera~(c). Le bozze di linee guida citano DORA, NIS2 e CER.
+  \item \textbf{(10) Dispositivi medici} (MDR/IVDR, Allegato~I): anche qui solo la lettera~(c), all'autorità
+    designata da ogni Stato; salute e sicurezza seguono la vigilanza di settore.
+  \item \textbf{(11)} Le autorità nazionali notificano \textbf{subito} alla Commissione ogni incidente grave,
+    anche senza misure: una segnalazione in uno Stato diventa presto nota in tutta l'Unione.
+\end{itemize}
 
 \begin{center}
 \small
-\begin{tabularx}{\linewidth}{X >{\raggedright\arraybackslash}p{4.2cm}}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.2cm} X}
 \toprule
-\textbf{Caso (slide introduttive, glossario, slide della lezione~2)} & \textbf{Termine} \\ \midrule
-Regola generale & \textbf{15 giorni} \\
-Violazione diffusa o incidente che riguarda un'infrastruttura critica & \textbf{2 giorni} \\
-Decesso di una persona & \textbf{10 giorni} \\
+\textbf{Termine} & \textbf{Quando}\\
+\midrule
+\textbf{2 giorni} (73(3)) & lettera~(b), infrastruttura critica; violazione diffusa (art.~3(61))\\
+\textbf{10 giorni} (73(4)) & morte di una persona (basta il sospetto del nesso)\\
+\textbf{15 giorni} (73(2)) & tutti gli altri casi: (a) salute, (c) diritti fondamentali, (d) beni o ambiente\\
 \bottomrule
 \end{tabularx}
 \end{center}
-\noindent Non ci sono early warning né relazione finale a scadenza fissa come in NIS2, DORA e CRA. I
-termini sono anche nella tabella del Capitolo~\ref{cap:scadenze}.
+Regole per combinarli: tutti decorrono dalla \textbf{conoscenza} del provider (o del deployer quando segnala
+lui); \textbf{prevale il termine più breve} (acqua avvelenata da un incidente a un'infrastruttura critica che
+causa una morte $\to$ 2 giorni, non 10); i termini sono \textbf{tetti}, il dovere primario è segnalare subito.
 
-\paragraph{Chi segnala (slide della lezione~2).} Obbligato è il \textbf{provider}, che segnala
-all'autorità di vigilanza del mercato dello Stato in cui si è verificato l'incidente \textbf{subito dopo}
-aver stabilito il nesso causale, e comunque entro i termini della tabella. Il \textbf{deployer} che
-individua un incidente grave informa subito prima il provider, poi importatore o distributore e
-l'autorità; se il provider non è raggiungibile, l'art.~73 si applica al deployer (art.~26(5),
-Sezione~\ref{sec:aiact-deployer}).
+\paragraph{Conoscenza e log.} La conoscenza è sapere di fatti che indicano un possibile incidente grave, dal
+monitoraggio, da un avviso del deployer, da un reclamo, dalla stampa; conta anche l'informazione disponibile
+e ignorata. Le autorità ricostruiranno chi sapeva cosa e quando da ticket, e-mail e log: un registro con
+data e ora dal primo minuto protegge il provider. Qui si vede l'utilità dei \textbf{log} (sei mesi presso il
+deployer, sistema progettato per registrarli dal provider): dicono quando parte l'orologio e servono
+all'autorità per indagare.
 
-\begin{integrazione}[dettagli dell'art.~73]
+\paragraph{Contenuto della segnalazione (modello della Commissione, bozza).} (1)~chi segnala: identità e
+contatti del provider (o deployer), rappresentante per i provider extra-UE; (2)~il sistema: nome, versione,
+\textbf{numero di registrazione nella banca dati UE} (a differenza del GDPR, dove i trattamenti non si
+registrano: l'autorità sa subito di che sistema si parla), finalità, categoria; (3)~l'evento: descrizione,
+data, Stati, come è stato rilevato; (4)~il danno: quale lettera dell'art.~3(49), persone coinvolte,
+gravità, se transfrontaliero; (5)~il nesso causale: prove e valutazione preliminare; (6)~le misure: azioni
+immediate e correttive, informazioni ai deployer (un sistema venduto a migliaia di deployer può avere
+l'incidente su un'area vastissima).
+
+\paragraph{Percorso decisionale del provider (slide~12, p.~30).}
+\begin{enumerate}
+  \item Il sistema è ad alto rischio e immesso sul mercato UE? No $\to$ l'art.~73 non si applica.
+  \item Evento + nesso causale + danno (a)--(d)? No $\to$ registrare e monitorare (art.~72).
+  \item Allegato~III con regime equivalente (73(9)) o dispositivo medico (73(10))? Sì $\to$ solo la
+    lettera~(c).
+  \item Quale orologio? Morte 10 giorni; lettera~(b) o violazione diffusa 2 giorni; altrimenti 15; in ogni
+    caso subito.
+  \item Dove è successo? Autorità di ogni Stato interessato (MDR: autorità scelta dallo Stato).
+  \item Dopo: indagare, valutare, correggere, cooperare, senza alterare il sistema prima di informare.
+\end{enumerate}
+
+\subsection{Lex specialis: quando non si segnala con l'AI Act}
+Il paragrafo~9 evita le sovrapposizioni: l'AI Act ``non vuole scavalcare la normativa di settore che c'è
+già'', ne riempie i vuoti. È il principio \textbf{lex specialis derogat generali}: NIS2 è la legge generale,
+DORA (da lunedì 7/12) quella speciale per il settore finanziario. Gli esempi di Michele:
 \begin{itemize}
-  \item Basta anche la \textbf{ragionevole probabilità} del nesso causale; i termini decorrono dalla
-    \textbf{conoscenza} dell'incidente. È ammessa una prima segnalazione incompleta.
-  \item Il provider indaga senza alterare il sistema in modo da compromettere la valutazione delle
-    cause prima di aver informato l'autorità.
-  \item Per i sistemi dell'Allegato~III di provider già soggetti, in base ad altri atti dell'Unione, a
-    obblighi di segnalazione equivalenti, e per i dispositivi medici, la segnalazione AI Act
-    si limita alle violazioni dei diritti fondamentali (art.~73(9)--(10)).
-  \item Per i modelli GPAI con rischio sistemico la segnalazione va all'AI Office (art.~55).
+  \item un sistema ad alto rischio che gestisce i \textbf{pagamenti digitali} di una banca ha un incidente
+    grave che blocca l'infrastruttura di pagamento (lettera~(b)) $\to$ si segnala con \textbf{DORA}, non con
+    l'AI Act;
+  \item il componente di sicurezza basato su IA della gestione dell'\textbf{acqua} di una città causa una
+    perturbazione grave e irreversibile (lettera~(b)), o anche una morte $\to$ si segnala con \textbf{NIS2};
+  \item se invece l'incidente lede i \textbf{diritti fondamentali} (lettera~(c)): il sistema impedisce di
+    chiedere un prestito per comprare casa $\to$ si segnala \textbf{con l'AI Act}. Così anche, secondo
+    Michele, qualche ora senz'acqua o senza luce: non è irreversibile, quindi non è la lettera~(b), ma può
+    toccare i diritti fondamentali;
+  \item \textbf{dispositivi medici} (paragrafo~10): se un dispositivo medico con IA causa una morte si segue
+    l'MDR (da non studiare nel dettaglio), non l'AI Act;
+  \item \textbf{selezione dei CV}: sistema ad alto rischio coperto anche dal diritto antidiscriminatorio; per
+    la lettera~(c) si segnala con l'AI Act.
 \end{itemize}
+Restano possibili \textbf{doppie segnalazioni}: un incidente della lettera~(c) che coinvolge dati personali va
+segnalato al Garante (GDPR) e all'autorità di vigilanza (AI Act), come nel Lab~5 c'erano due notifiche,
+NIS2 e GDPR. Il paragrafo~9 evita al massimo la terza.
+
+\begin{esame}[come verranno chieste le segnalazioni]
+Michele: all'esame \textbf{non} ci saranno domande costruite apposta per confondere sulle lettere dell'art.~3(49)
+e sugli incroci tra regimi (niente ``palle curve''). Conta invece mostrare di aver capito la
+\textbf{complessità} dei regimi che si intrecciano, che si vede bene dalle risposte. Gli esempi da tenere a
+mente sono quelli sul sistema finanziario e sull'energia/acqua. Mentire o nascondere qualcosa all'autorità
+``non è un'opzione'', né in un lab né all'esame.
+\end{esame}
+
+\subsection{Il deployer: il campanello d'allarme (art.~26(5))}
+Il deployer vede per primo il danno: monitora il sistema secondo le istruzioni e alimenta il monitoraggio del
+provider (art.~72).
+\begin{itemize}
+  \item \textbf{Incidente grave}: informa \textbf{subito} prima il \textbf{provider} (le bozze di linee guida:
+    entro 24 ore), poi importatore o distributore, se ci sono, e le autorità di vigilanza degli Stati
+    interessati. Il deployer coopera (art.~26(12)) ma non ha gli altri obblighi del provider.
+  \item \textbf{Provider irraggiungibile} (``si nasconde sotto il letto''): l'art.~73 si applica \emph{mutatis
+    mutandis} al deployer, con gli stessi orologi (2 / 10 / 15 giorni) dalla \emph{sua} conoscenza.
+  \item \textbf{Rischio senza incidente grave} (art.~79(1)): informare provider o distributore e autorità senza
+    ingiustificato ritardo e \textbf{sospendere} l'uso del sistema.
+  \item Esclusioni: dati operativi sensibili dei deployer delle forze dell'ordine; per gli istituti finanziari
+    il monitoraggio si assolve con le regole di governance del settore.
+\end{itemize}
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2cm} X X}
+\toprule
+ & \textbf{Provider (art.~73)} & \textbf{Deployer (art.~26(5))}\\
+\midrule
+Quando & ogni incidente grave & incidente grave individuato; o motivo di ritenere che il sistema presenti un
+  rischio\\
+A chi & autorità di vigilanza di ogni Stato in cui è avvenuto & prima il provider, poi importatore/distributore
+  e autorità\\
+Termine & subito; $\leq$ 2 / 10 / 15 giorni dalla conoscenza & subito (bozza: 24 h); rischio: senza
+  ingiustificato ritardo\\
+Contenuto & segnalazione, anche iniziale e incompleta & informazioni su incidente o rischio\\
+Dopo & indagare, valutare, correggere, cooperare; regola delle prove & sospendere l'uso (rischio); cooperare;
+  conservare i log (26(6))\\
+Ripiego & --- & segnala lui con l'art.~73 se il provider non è raggiungibile\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Modelli GPAI con rischio sistemico e sanzioni}
+Un modello GPAI ha \textbf{rischio sistemico} (art.~3(65)) per capacità di alto impatto, presunte oltre
+$10^{25}$~FLOP di calcolo di addestramento (art.~51), o per designazione della Commissione (criteri
+dell'Allegato~XIII). Il provider (OpenAI, Anthropic\ldots) deve tracciare, documentare e segnalare
+\textbf{senza ingiustificato ritardo} all'\textbf{AI Office} (e, se opportuno, alle autorità nazionali) gli
+incidenti gravi e le possibili misure correttive (art.~55(1)(c)); il regolamento non fissa giorni, lo fa il
+codice di buone pratiche. In vigore dal 2/8/2025 (modelli precedenti entro il 2/8/2027), sanzioni dell'AI
+Office dal 2/8/2026. Michele: ``non ve lo chiederemo''.
+
+\textbf{Sanzioni} (artt.~99 e~101): fino a \textbf{15 milioni o 3\%} per deployer (art.~26), provider (art.~16,
+comprese le procedure di segnalazione del QMS, art.~17(1)(i)) e provider GPAI (Capo~V, dalla Commissione);
+fino a \textbf{7,5 milioni o 1\%} per informazioni inesatte, incomplete o fuorvianti a organismi notificati o
+autorità. Le sanzioni dipendono dall'obbligo violato, non dall'attore. Il resto del regime spetta agli Stati
+(in Italia, D.lgs.~179/2026).
+
+\subsection{Esercizio: TalentScore}
+\label{sec:aiact-talentscore}
+Marzo 2028. TalentScore S.r.l., con sede a Milano, è provider di un sistema che seleziona le candidature di
+lavoro (immesso sul mercato UE a gennaio 2028), usato da una catena italiana di negozi per assumere
+personale solo in Italia. Le candidature sotto una soglia sono scartate in automatico, senza revisione
+umana. Il 6/3/2028 l'ufficio del personale del deployer avvisa il provider che i candidati residenti in
+alcuni CAP (zone a reddito medio più basso) sono scartati con una frequenza quattro volte superiore agli
+altri. L'analisi del provider, conclusa il 9/3, conferma lo schema: lo causa una feature ``zona di
+residenza'' appresa dai dati storici delle assunzioni. In diversi di quei CAP la quota di residenti di
+origine straniera è alta.
+\begin{enumerate}
+  \item È un incidente grave ai sensi dell'AI Act? Se sì, quale lettera dell'art.~3(49)?
+  \item È una violazione diffusa?
+  \item Che cosa deve fare il provider, verso chi ed entro quando?
+\end{enumerate}
+Da preparare prima del laboratorio del 4/12, con risposte da mandare a Michele per e-mail (le leggerà in
+forma aggregata e anonima). Indicazione: rispondere \textbf{solo} sull'AI Act, senza pensare al GDPR.
+
+\begin{integrazione}[traccia di soluzione dei redattori]
+\begin{enumerate}
+  \item Sì. Sistema ad alto rischio (Allegato~III, punto~4(a): selezione del personale) sul mercato UE;
+    \emph{evento}: malfunzionamento (output distorti da una feature appresa dai dati storici), con il
+    sistema usato secondo la finalità prevista; \emph{nesso}: diretto, perché lo scarto è automatico;
+    \emph{danno}: lettera~\textbf{(c)}, violazione di obblighi del diritto dell'Unione a tutela dei diritti
+    fondamentali (non discriminazione, anche indiretta per origine etnica: direttiva 2000/43; Carta, art.~21).
+  \item No: le persone danneggiate risiedono solo in Italia, lo Stato in cui il provider è stabilito e in cui
+    si è verificato l'incidente; non ci sono altri due Stati (test (a)) né tre Stati (test (b)).
+  \item Il provider segnala all'autorità di vigilanza del mercato italiana (l'ACN), \textbf{subito} dopo aver
+    stabilito il nesso (il 9/3) e comunque entro \textbf{15 giorni} dalla conoscenza: l'orologio esterno parte
+    il 6/3, quando il deployer lo avvisa, quindi al più tardi il 21/3. Può mandare una prima segnalazione
+    incompleta; poi indaga senza alterare il sistema prima di aver informato l'autorità, valuta il rischio,
+    adotta azioni correttive (art.~20) e informa i deployer. L'autorità informa gli organismi per i diritti
+    fondamentali (art.~73(7)). Il caso mostra anche un difetto di supervisione umana (nessuna revisione).
+\end{enumerate}
 \end{integrazione}
 
 % =====================================================================
@@ -1151,7 +1528,10 @@ supporto, con le date limite poi adottate.
 \begin{verifica}
 Il diario del 21/09 riporta anche un punto unico di segnalazione ENISA ``non ancora in vigore'',
 attribuito al \emph{Digital Omnibus}. Le slide AI Act parlano solo del \emph{Digital Omnibus on AI}
-(Reg.~2026/1744): resta da chiarire a che punto è la parte del pacchetto su notifiche e GDPR.
+(Reg.~2026/1744): resta da chiarire a che punto è la parte del pacchetto su notifiche e GDPR. Il 30/11
+Michele conferma che è in arrivo una modifica di GDPR, NIS2 e DORA per una piattaforma unica delle notifiche
+(gestita a livello europeo, che inoltra alle autorità nazionali) e si aspetta che in futuro vi entri anche
+l'AI Act.
 \end{verifica}
 
 % =====================================================================
@@ -1218,6 +1598,7 @@ l'AI Act (artt.~22--25) regola i rapporti lungo la catena di fornitura (slide in
 \end{enumerate}
 \end{esame}
 
-\dacompletare{Lezione~3 (30/11): segnalazione degli incidenti gravi (art.~73) e cybersicurezza dei
-sistemi di IA (art.~15) in dettaglio, con le definizioni di incidente grave e di uso improprio
-ragionevolmente prevedibile; poi il laboratorio sull'AI Act.}
+\begin{nota}[prossimi passi del corso]
+Venerdì 4/12: laboratorio sull'AI Act in presenza (formato, a gruppi o individuale, da decidere), aperto con
+le risposte all'esercizio TalentScore (Sezione~\ref{sec:aiact-talentscore}). Lunedì 7/12: DORA.
+\end{nota}

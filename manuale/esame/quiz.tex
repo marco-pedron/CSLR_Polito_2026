@@ -762,6 +762,86 @@ What happens?
 \end{opzioni}
 \end{domanda}
 
+\begin{domanda}[AI Act, social scoring -- \rif{2026-11-30}{30/11}]\label{q:ai-scoring}
+An Italian bank deploys a system that scores consumer loan applications from 1 to 10. Under the AI Act it is:
+\begin{opzioni}
+  \item a prohibited social scoring practice (Art.~5);
+  \item a high-risk AI system (Annex~III, creditworthiness): access to credit is an essential service;
+  \item a minimal-risk system, because a human officer sees the score;
+  \item outside the AI Act, because only the GDPR applies to credit decisions.
+\end{opzioni}
+\end{domanda}
+
+\begin{domanda}[AI Act, art.~15 -- \rif{2026-11-30}{30/11}]\label{q:ai-art15}
+Article~15 AI Act. \textbf{Select the WRONG statement.}
+\begin{opzioni}
+  \item It requires an appropriate level of accuracy, robustness and cybersecurity throughout the lifecycle.
+  \item It lists the specific technical controls (e.g.\ encryption algorithms) the provider must implement.
+  \item It names threats such as data poisoning, model poisoning, adversarial examples and confidentiality attacks.
+  \item Accuracy levels and metrics must be declared in the instructions for use.
+\end{opzioni}
+\end{domanda}
+
+\begin{domanda}[AI Act, presunzione -- \rif{2026-11-30}{30/11}]\label{q:ai-presunzione}
+A high-risk AI system that is also a product with digital elements meets the CRA essential requirements. What follows for Art.~15?
+\begin{opzioni}
+  \item The system is immune from any check by the market surveillance authority.
+  \item Its cybersecurity part is presumed compliant: the burden of proving non-compliance shifts to the authority, only for what the CRA declaration covers.
+  \item The provider no longer needs a conformity assessment under the AI Act.
+  \item Nothing: the CRA and the AI Act are independent.
+\end{opzioni}
+\end{domanda}
+
+\begin{domanda}[AI Act, incidente grave -- \rif{2026-11-30}{30/11}]\label{q:ai-incidente}
+Which event is a \textbf{serious incident} under Art.~3(49) AI Act?
+\begin{opzioni}
+  \item A minimal-risk chatbot gives a rude answer to a customer.
+  \item A high-risk recruitment system, used as intended, systematically rejects candidates of foreign origin, infringing anti-discrimination law.
+  \item A deployer repurposes a credit-scoring system to monitor employees, and the employees complain.
+  \item A personal data breach of a company's payroll database, with no AI system involved.
+\end{opzioni}
+\end{domanda}
+
+\begin{domanda}[AI Act, termini -- \rif{2026-11-30}{30/11}]\label{q:ai-termini}
+A malfunction of a high-risk AI system irreversibly disrupts a city's water supply and causes the death of a person. Ignoring Art.~73(9), what is the latest deadline for the report?
+\begin{opzioni}
+  \item 15 days from awareness.
+  \item 10 days from awareness, because a person died.
+  \item 2 days from awareness: critical infrastructure, and the shortest applicable deadline prevails.
+  \item 72 hours from the causal link.
+\end{opzioni}
+\end{domanda}
+
+\begin{domanda}[AI Act, autorità -- \rif{2026-11-30}{30/11}]\label{q:ai-autorita-73}
+A German provider's high-risk system causes a serious incident at an Italian bank. To whom does the provider report?
+\begin{opzioni}
+  \item The German market surveillance authority, as the provider's home authority.
+  \item The market surveillance authority of Italy, the Member State where the incident occurred.
+  \item The AI Office only.
+  \item The lead data protection authority, as under the GDPR one-stop shop.
+\end{opzioni}
+\end{domanda}
+
+\begin{domanda}[AI Act, regimi equivalenti -- \rif{2026-11-30}{30/11}]\label{q:ai-lexspecialis}
+A high-risk AI system of a bank (Annex~III) blocks the digital payment infrastructure (point (b)). Under Art.~73(9) AI Act:
+\begin{opzioni}
+  \item the bank reports under the AI Act within 2 days and also under DORA;
+  \item the incident is reported under DORA; under the AI Act only point (c) incidents (fundamental rights) would be reported;
+  \item nothing is reported because the system is a payment system;
+  \item it is reported to the AI Office.
+\end{opzioni}
+\end{domanda}
+
+\begin{domanda}[AI Act, dopo la segnalazione -- \rif{2026-11-30}{30/11}]\label{q:ai-prove}
+After reporting a serious incident, the provider \textbf{must not}:
+\begin{opzioni}
+  \item submit an initial incomplete report followed by a complete one;
+  \item carry out a risk assessment of the incident and take corrective action;
+  \item retrain or patch the system in a way that may affect the evaluation of the causes before informing the authority;
+  \item cooperate with the notified body.
+\end{opzioni}
+\end{domanda}
+
 % =====================================================================
 \section{Tempistiche trasversali}
 
@@ -930,5 +1010,19 @@ About ``72 hours'' in EU law. \textbf{Select the WRONG statement.}
   \sol{q:ai-allarme}{b} Il deployer informa subito il provider, poi importatore o distributore e
     l'autorità di vigilanza del mercato; se il provider non è raggiungibile, l'art.~73 si applica al
     deployer (art.~26(5)). Non ci sono early warning a 24 ore come in NIS2 o CRA.
+  \sol{q:ai-scoring}{b} Non è social scoring: quello valuta la persona sulla vita in generale con conseguenze
+    in ambiti estranei. La banca è deployer e deve fare FRIA (art.~27) e DPIA (art.~35 GDPR).
+  \sol{q:ai-art15}{b} L'art.~15 dice il livello di protezione dovuto, non come raggiungerlo: è un articolo di
+    principio, attuato dagli artt.~9, 10, 12, 14, 17.
+  \sol{q:ai-presunzione}{b} Una presunzione non è un'immunità: sposta l'onere della prova (art.~42(3) AI Act,
+    art.~12 CRA). Di regola la procedura dell'art.~43 copre anche i requisiti CRA.
+  \sol{q:ai-incidente}{b} Evento (malfunzionamento), nesso causale e danno della lettera~(c). La (c) è un uso
+    non prevedibile del deployer (il provider non risponde; può scattare l'art.~25); la (a) non è ad alto rischio.
+  \sol{q:ai-termini}{c} Infrastruttura critica $\to$ 2 giorni; con la morte sarebbero 10, ma prevale il più breve.
+  \sol{q:ai-autorita-73}{b} La logica è quella del mercato dei prodotti: l'autorità dello Stato in cui l'incidente
+    è avvenuto (in Italia l'ACN; per le banche vigilate la Banca d'Italia), non quella del provider.
+  \sol{q:ai-lexspecialis}{b} Per i sistemi dell'Allegato~III in settori con obblighi equivalenti (DORA, NIS2) l'AI
+    Act chiede solo la lettera~(c): lex specialis.
+  \sol{q:ai-prove}{c} Regola delle prove dell'art.~73(6): prima si informa l'autorità, poi si modifica il sistema.
   \sol{q:72h}{c} Le 72 ore di DORA decorrono dalla notifica iniziale, non dalla consapevolezza.
 \end{description}
