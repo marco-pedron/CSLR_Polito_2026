@@ -2,414 +2,713 @@
 \label{cap:dora}
 
 \begin{nota}[Stato e fonti]
-\textbf{Stato: non ancora trattato a lezione} (lezione dedicata prevista dopo quella sulla NIS2, data
-non ancora comunicata). Questo capitolo è un \textbf{inquadramento provvisorio}. Fonti usate: slide
-introduttive (\emph{01.~Introductory class}), glossario del laboratorio~1, diario delle lezioni del
-21/09, 05/10, 12/10 e 09/11, laboratorio~2 (Capitolo~\ref{lab:02}), tema d'esame precedente
-(Capitolo~\ref{cap:tema-precedente}); come fonte secondaria gli \textbf{appunti di studenti
-dell'A.A.~2025/26}, sempre indicati come tali. Tutto il resto è nei riquadri viola di integrazione.
+Trattato a lezione il \textbf{7/12/2026} da Michele (Capitolo~\ref{lez:2026-12-07}), ultima norma del
+programma d'esame. Fonti: le slide \emph{Lesson~1 -- DORA -- Digital Operational Resilience Act} (42 slide,
+lette dai fotogrammi della registrazione), la lezione, i richiami nelle lezioni precedenti (21/09, 05/10,
+12/10, 09/11, 13/11, 30/11), il laboratorio~2 (Capitolo~\ref{lab:02}) e il tema d'esame precedente
+(Capitolo~\ref{cap:tema-precedente}); come fonte secondaria gli \textbf{appunti di studenti dell'A.A.~2025/26},
+sempre indicati come tali. Numeri di articoli e riferimenti alle norme tecniche sono nei riquadri viola:
+all'esame \textbf{non} servono (lezione del 7/12).
 \end{nota}
 
 % =====================================================================
-\section{Natura e ambito}
+\section{Che cos'è}
 \label{sec:dora-ambito}
-
-Il \textbf{Digital Operational Resilience Act} (Regolamento (UE) 2022/2554) è un \textbf{regolamento}:
-si applica direttamente e in modo identico in tutti gli Stati membri. È applicabile dal
-\textbf{17 gennaio 2025}. Protegge la \textbf{resilienza di una funzione finanziaria} (slide
-introduttive) e riguarda \textbf{solo banche, finanza e assicurazioni}: un ospedale, per esempio, non
-vi è soggetto (lezione del 21/09). Le norme successive al GDPR sono ``segmentate'': il DORA vale solo
-per il settore finanziario (lezione del 05/10).
-
-\begin{esame}
-Tipica domanda aperta indicata dal docente: capire \textbf{quale soggetto} deve notificare e \textbf{a
-quale norma} è soggetta l'azienda, per esempio ``è soggetta a DORA o no?'' (lezione del 21/09).
-\end{esame}
-
-\paragraph{Appunti A.A.~2025/26.} Il DORA è descritto come ``applicazione obbligatoria dei principi
-della ISO/IEC~27001'' al settore finanziario: molte aree (gestione del rischio con ciclo PDCA, gestione
-degli incidenti, continuità operativa, fornitori, sviluppo sicuro e gestione delle modifiche)
-ricalcano i controlli ISO, per cui chi è già certificato parte avvantaggiato. Elenco di entità citato:
-enti creditizi e di pagamento, prestatori di servizi di informazione sui conti, istituti di moneta
-elettronica, imprese di assicurazione e riassicurazione, agenzie di rating, imprese di investimento e
-sedi di negoziazione. Secondo gli appunti il docente sottolineava che, se si è fornitori di una banca o
-di un'assicurazione, si deve rispettare il DORA ``non perché la legge lo imponga, ma perché lo imporrà
-il cliente'': gli obblighi si propagano lungo la catena per via contrattuale.
-
-\begin{integrazione}[ambito (art.~2) e proporzionalità (art.~4)]
-\begin{itemize}
-  \item Il DORA è in vigore dal 16 gennaio 2023 e si applica dal 17 gennaio 2025; è accompagnato dalla
-    Direttiva (UE) 2022/2556, che adegua le direttive settoriali, e da numerose norme tecniche di
-    regolamentazione e di attuazione (RTS e ITS) adottate come regolamenti delegati e di esecuzione.
-  \item L'art.~2(1) elenca venti categorie di entità finanziarie: oltre a quelle sopra, depositari
-    centrali di titoli, controparti centrali, repertori di dati sulle negoziazioni, gestori di fondi di
-    investimento alternativi e società di gestione di OICVM, fornitori di servizi di comunicazione dati,
-    intermediari assicurativi, enti pensionistici aziendali o professionali, amministratori di indici
-    di riferimento critici, fornitori di servizi di crowdfunding, repertori di cartolarizzazioni,
-    prestatori di servizi per le cripto-attività ed emittenti di token collegati ad attività.
-  \item Sono soggetti al DORA anche i \textbf{fornitori terzi di servizi ICT}, ma solo per la parte
-    sulla sorveglianza dei fornitori \emph{critici} (Sezione~\ref{sec:dora-oversight}); per il resto
-    gli obblighi li raggiungono tramite i contratti con le entità finanziarie.
-  \item \textbf{Proporzionalità (art.~4)}: le regole si applicano tenendo conto di dimensione, profilo
-    di rischio complessivo, natura, scala e complessità dei servizi. Le entità più piccole (per esempio
-    alcune imprese di investimento piccole e non interconnesse) seguono un \textbf{quadro semplificato}
-    di gestione del rischio ICT (art.~16).
-\end{itemize}
-\end{integrazione}
-
-% =====================================================================
-\section{I cinque pilastri}
-\label{sec:dora-pilastri}
-
-A lezione il DORA è stato finora richiamato per tre aspetti: il quadro di gestione del rischio ICT
-(artt.~5--16), la notifica degli incidenti gravi (art.~19) e il rapporto con i fornitori ICT
-(artt.~28--30, con la sorveglianza diretta dei fornitori critici). La struttura completa del
-regolamento si riassume di solito in cinque pilastri.
-
-\begin{integrazione}[struttura del regolamento]
-\begin{enumerate}
-  \item \textbf{Gestione del rischio ICT} (Capo~II, artt.~5--16): governance e quadro di gestione del
-    rischio.
-  \item \textbf{Gestione, classificazione e segnalazione degli incidenti ICT} (Capo~III,
-    artt.~17--23).
-  \item \textbf{Test di resilienza operativa digitale} (Capo~IV, artt.~24--27), compresi i
-    \emph{threat-led penetration test} (TLPT).
-  \item \textbf{Gestione del rischio ICT derivante da terzi} (Capo~V, artt.~28--44), compreso il
-    quadro di sorveglianza dei fornitori terzi critici (artt.~31--44).
-  \item \textbf{Condivisione delle informazioni} su minacce e vulnerabilità tra entità finanziarie
-    (Capo~VI, art.~45).
-\end{enumerate}
-\end{integrazione}
-
-% =====================================================================
-\section{Governance e quadro di gestione del rischio ICT}
-\label{sec:dora-rischio}
-
-Nella ``grammatica comune'' delle slide introduttive il DORA compare con gli \textbf{artt.~5--16}: un
-\textbf{quadro di gestione del rischio ICT}, di cui è titolare l'\textbf{organo di gestione}, che lo
-approva. È lo stesso metodo basato sul rischio di GDPR, NIS2 e ISO/IEC~27001.
-
-\begin{esame}
-In un appello precedente è uscita la domanda chiusa \emph{DORA strategies (select the WRONG answer)}
-(Capitolo~\ref{cap:tema-precedente}). La \textbf{strategia di resilienza operativa digitale} comprende
-tolleranza al rischio ICT, obiettivi, architettura, rilevazione e test; \textbf{strategia multi-vendor};
-gestione e conformità dell'esternalizzazione ICT; \textbf{strategia di comunicazione} per gli incidenti.
-La definisce e approva l'\textbf{organo di gestione}. Affermazioni errate tipiche: che la approvi il
-fornitore ICT, che coincida con il risk assessment GDPR, che il DORA imponga una checklist fissa.
-\end{esame}
-
-\paragraph{Una policy non basta.} Un'organizzazione ha policy che derivano da GDPR, NIS2, DORA, AI
-Act: chi è ICT risk manager non può gestire solo quelle ``DORA'', deve governarne l'interconnessione
-(lezione del 09/11).
-
-\paragraph{Appunti A.A.~2025/26.} Il quadro di gestione del rischio ICT comprende governance e controlli
-interni, politiche su disponibilità, autenticità, integrità e riservatezza dei dati, ruoli e
-responsabilità chiari per tutte le funzioni ICT e la strategia di resilienza. Altri punti:
-\begin{itemize}
-  \item \textbf{il risk assessment dipende dalla norma}: per il GDPR i dati sanitari dei dipendenti
-    sono ad alto rischio, per il DORA contano soprattutto i dati di pagamento e la disponibilità dei
-    servizi. La prima domanda da fare è quindi ``per quale norma è questo risk assessment?'', e serve
-    una valutazione integrata per evitare risultati incoerenti;
-  \item \textbf{continuità}: una politica di continuità operativa ICT e piani di risposta e ripristino,
-    testati regolarmente; una \textbf{politica di backup} (ambito, frequenza, riservatezza), procedure
-    di ripristino e metodi per verificarne l'efficacia. Molti fornitori ICT non hanno backup e disaster
-    recovery adeguati: il DORA costringe a rivalutarli ed eventualmente a sostituirli;
-  \item \textbf{audit interno ICT} con revisori indipendenti e competenti, frequenza proporzionata al
-    rischio, riesame del quadro almeno annuale o dopo incidenti gravi; un \textbf{processo di
-    follow-up} che verifichi la chiusura delle carenze;
-  \item \textbf{organo di gestione}: definisce e approva il quadro, ne sorveglia l'attuazione,
-    assicura le risorse, monitora rischi ed esiti degli audit;
-  \item emerge la figura dell'\textbf{ICT risk manager}, ruolo molto più tecnico del DPO;
-  \item \textbf{proporzionalità} (art.~4): niente checklist fissa, un quadro da calibrare
-    sull'organizzazione (una startup di cinque persone non è una banca da ventimila dipendenti, ma deve
-    comunque dimostrare una resilienza adeguata).
-\end{itemize}
-
-\begin{integrazione}[artt.~5--16 in sintesi]
-\begin{itemize}
-  \item \textbf{Art.~5}: l'organo di gestione definisce, approva, sorveglia ed è responsabile
-    dell'attuazione del quadro; ha la \textbf{responsabilità ultima} della gestione del rischio ICT,
-    approva la strategia, i piani di continuità e di audit, assegna il budget e deve mantenere
-    conoscenze adeguate (anche con formazione periodica).
-  \item \textbf{Art.~6}: quadro documentato, riesaminato \textbf{almeno una volta l'anno} e dopo
-    incidenti gravi, sottoposto ad audit interno; la gestione del rischio ICT è affidata a una
-    \textbf{funzione di controllo} con adeguata indipendenza (modello delle tre linee di difesa). La
-    strategia di resilienza è prevista dall'art.~6(8), la strategia multi-vendor dall'art.~6(9).
-  \item \textbf{Artt.~7--14}: sistemi e strumenti ICT aggiornati (7); identificazione di funzioni,
-    asset e dipendenze (8); protezione e prevenzione (9); rilevazione (10); risposta e ripristino, con
-    la politica di continuità operativa ICT (11); backup, ripristino e recupero, con sistemi di backup
-    separati (12); apprendimento ed evoluzione dopo gli incidenti (13); comunicazione (14).
-  \item \textbf{Art.~16}: quadro semplificato per le entità minori.
-\end{itemize}
-\end{integrazione}
-
-% =====================================================================
-\section{Incidenti ICT gravi: classificazione e notifica}
-\label{sec:dora-incidenti}
-
-L'orologio del DORA parte dalla \textbf{classificazione dell'incidente come grave} (\emph{major}); il
-destinatario è l'\textbf{autorità competente} di settore, nel quadro delle autorità europee di
-vigilanza (ESA). Le slide riassumono la logica: il DORA conta l'\textbf{impatto su una funzione}.
 
 \begin{center}
 \small
-\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.4cm} X}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3cm} X}
 \toprule
-\textbf{Fase} & \textbf{Termine (slide introduttive e glossario)} \\ \midrule
-Notifica iniziale & \textbf{4 h dalla classificazione} come grave, e comunque entro \textbf{24 h dalla
-  consapevolezza} \\
-Relazione intermedia & \textbf{72 h} dalla notifica iniziale \\
-Relazione finale & entro \textbf{1 mese} \\
+\textbf{L'atto} & \textbf{Regolamento (UE) 2022/2554} sulla resilienza operativa digitale del settore
+  finanziario: direttamente applicabile in ogni Stato membro. Accompagnato dalla \textbf{Direttiva (UE)
+  2022/2556}, che allinea le direttive di settore (banche, pagamenti, assicurazioni\ldots). \\
+\textbf{Le date} & In vigore dal \textbf{16 gennaio 2023}, applicabile dal \textbf{17 gennaio 2025}: da
+  allora le entità finanziarie devono rispettarlo per intero. \\
+\textbf{Atti di livello~2} & Molte regole tecniche stanno in \textbf{norme tecniche di regolamentazione e di
+  attuazione} (RTS e ITS) preparate dalle autorità europee di vigilanza (EBA, EIOPA, ESMA) e adottate dalla
+  Commissione: classificazione degli incidenti, modelli di segnalazione, registro delle informazioni. \\
+\textbf{Italia} & \textbf{D.lgs.~10 marzo 2025, n.~23}: designa le autorità competenti (\textbf{Banca
+  d'Italia, CONSOB, IVASS, COVIP}) e fissa le sanzioni nazionali. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+A differenza dell'AI Act, il DORA è \textbf{già pienamente applicabile}. Gli atti di livello~2 sono diritto
+derivato: il regolamento delega a organismi tecnici o alla Commissione le parti tecniche, che diventano
+legge senza ripassare dal procedimento legislativo (lezione del 7/12). Il DORA riguarda \textbf{solo il
+settore finanziario}: un ospedale non vi è soggetto (lezione del 21/09); le norme successive al GDPR sono
+``segmentate'' per settore (lezione del 05/10).
+
+\paragraph{Il problema.} Le slide ne indicano quattro: la finanza \textbf{gira sull'ICT} (pagamenti,
+negoziazione, assicurazioni: un guasto ferma i servizi e si propaga); le regole sul rischio ICT erano
+\textbf{frammentate} tra settori e Stati; molte entità dipendono dagli \textbf{stessi pochi fornitori}, per
+cui il guasto di uno colpisce centinaia di entità (rischio di concentrazione); i supervisori vedevano banche
+e assicurazioni ma \textbf{non i loro fornitori}. La risposta: un'unica disciplina per tutto il settore
+finanziario dell'UE su rischio ICT, incidenti, test e terze parti e, per la prima volta, la
+\textbf{vigilanza UE diretta sui fornitori ICT critici}.
+
+\paragraph{Il concetto chiave.} La \textbf{resilienza operativa digitale} è la capacità di un'entità
+finanziaria di mantenere in funzione i propri servizi, con i propri sistemi o tramite i fornitori ICT,
+costruendo, testando e rivedendo continuamente la propria sicurezza ICT, \emph{anche mentre le cose vanno
+male}. In pratica:
+\begin{itemize}
+  \item \textbf{costruire, garantire, rivedere}: un processo continuo, non una certificazione una tantum;
+  \item \textbf{direttamente o tramite fornitori}: l'entità risponde anche di ciò che esternalizza;
+  \item tutte le capacità ICT: prevenzione, rilevazione, risposta, ripristino, apprendimento;
+  \item continuità dei servizi ai clienti \textbf{anche durante le interruzioni}: il DORA dà per scontato
+    che gli incidenti \emph{capiteranno}; conta continuare a operare e ripristinare.
+\end{itemize}
+Michele lo presenta anche come strategia di difesa: un attacco al sistema finanziario impedisce ai
+cittadini di pagare spesa e bollette.
+
+\begin{esame}
+Tipica domanda aperta indicata dal docente: capire \textbf{quale soggetto} deve notificare e \textbf{a
+quale norma} è soggetta l'azienda, per esempio ``è soggetta a DORA o no?'' (lezione del 21/09). Se nel caso
+c'è un'entità finanziaria, per gli incidenti ICT si applica il DORA, non la NIS2 (lezione del 7/12).
+\end{esame}
+
+% =====================================================================
+\section{I pilastri}
+\label{sec:dora-pilastri}
+
+Cinque pilastri più uno (slide 5):
+\begin{enumerate}
+  \item \textbf{Gestione del rischio ICT}: governance, quadro, protezione, rilevazione, risposta,
+    ripristino, backup, apprendimento. È il ``cerchio più grande'' che contiene gli altri.
+  \item \textbf{Gestione e segnalazione degli incidenti}: processo, classificazione, segnalazione degli
+    incidenti \textbf{gravi} all'autorità.
+  \item \textbf{Test di resilienza}: programma di test; valutazioni delle vulnerabilità e penetration test.
+  \item \textbf{Rischio ICT da terzi}: strategia, registro, due diligence, clausole contrattuali
+    obbligatorie, uscita.
+  \item \textbf{Sorveglianza dei fornitori critici}: vigilanza a livello UE sui fornitori ICT terzi critici
+    (CTPP).
+  \item[+] \textbf{Condivisione delle informazioni}: scambio volontario di informazioni sulle minacce tra
+    entità finanziarie (``meno importante per il corso'').
+\end{enumerate}
+
+\begin{esame}
+All'esame non si chiede di elencare i pilastri o le fasi del ciclo di gestione del rischio, ma una domanda
+chiusa può chiedere quale opzione \emph{non} è un pilastro del DORA (per esempio ``protezione dei dati
+personali'') (lezione del 7/12).
+\end{esame}
+
+\begin{integrazione}[struttura del regolamento]
+Capo~II, artt.~5--16 (rischio ICT); Capo~III, artt.~17--23 (incidenti); Capo~IV, artt.~24--27 (test,
+compresi i TLPT); Capo~V, artt.~28--44 (terze parti, con la sorveglianza dei fornitori critici agli
+artt.~31--44); Capo~VI, art.~45 (condivisione delle informazioni).
+\end{integrazione}
+
+% =====================================================================
+\section{Il DORA tra le norme UE: lex specialis}
+\label{sec:dora-lexspecialis}
+
+Nella mappa delle slide il DORA (entità finanziarie e loro fornitori ICT) è circondato da: \textbf{NIS2}
+(regole orizzontali per molti settori; per le entità finanziarie prevale il DORA), \textbf{direttiva CER}
+(resilienza \emph{fisica} dei soggetti critici, non trattata nel corso), \textbf{CRA} (sicurezza dei
+prodotti con elementi digitali che le entità acquistano), \textbf{GDPR} (si applica \textbf{in parallelo}:
+i data breach si notificano comunque al Garante), \textbf{Cybersecurity Act} (ENISA e certificazioni),
+\textbf{AI Act} (per esempio il credit scoring; per le banche la segnalazione di tipo DORA può restringere
+quella dell'AI Act).
+
+\paragraph{DORA e NIS2.} Banche e infrastrutture dei mercati finanziari sono anche soggetti NIS2, ma dove il
+DORA fissa regole equivalenti su rischio ICT e segnalazione degli incidenti si applica il DORA e le
+corrispondenti regole NIS2 no: la norma di settore prevale su quella generale, \textbf{lex specialis
+derogat generali}. La NIS2 è orizzontale, il DORA verticale sul settore finanziario (lezione del 7/12; il
+glossario del corso dava già questo esempio). Le autorità competenti condividono le informazioni sugli
+incidenti con i CSIRT e i punti di contatto unici NIS2; in Italia il D.lgs.~23/2025 chiede a banche e
+infrastrutture di mercato di mandare le notifiche anche al \textbf{CSIRT Italia} (ACN), come il DORA
+consente.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{1.4cm} X >{\raggedright\arraybackslash}p{4.2cm}}
+\toprule
+\textbf{Norma} & \textbf{Si applica ancora a un'entità finanziaria?} & \textbf{Esempio} \\ \midrule
+NIS2 & \textbf{No} per gestione del rischio e segnalazione degli incidenti: prevale il DORA & Il disservizio
+  di una banca si segnala con il DORA, non con la NIS2 \\
+GDPR & \textbf{Sì}, in parallelo: i data breach vanno al Garante entro 72 ore & Attacco con dati dei clienti
+  esposti $\to$ notifica DORA \textbf{e} notifica GDPR \\
+AI Act & \textbf{Sì}; ma per i sistemi dell'Allegato~III di provider con obblighi di segnalazione
+  equivalenti si segnalano solo gli incidenti sui diritti fondamentali & Il sistema di credit scoring della
+  banca \\
 \bottomrule
 \end{tabularx}
 \end{center}
 
 \begin{esame}
-\begin{itemize}
-  \item Il docente ha sottolineato le sole \textbf{4 ore} del DORA (lezione del 21/09).
-  \item Le \textbf{72 ore} del DORA decorrono dalla \emph{notifica iniziale}, quelle della NIS2 dalla
-    \emph{consapevolezza}: è una delle trappole elencate nel Capitolo~\ref{cap:scadenze}.
-  \item Una notifica DORA non adempie quella GDPR (e viceversa): nel laboratorio~3 il responsabile del
-    trattamento aveva già notificato l'incidente ``ai sensi del DORA'' a un'autorità di settore, ma
-    ``diverse norme, diverse notifiche'' (lezione del 12/10).
-\end{itemize}
+Confondere DORA e NIS2 è un errore: termini, autorità e obblighi di segnalazione sono diversi (lezione del
+7/12). Una notifica DORA non adempie quella GDPR, e viceversa: ``diverse norme, diverse notifiche''
+(lezione del 12/10).
 \end{esame}
 
-\paragraph{Nei casi del corso.} Nel laboratorio~2 (Capitolo~\ref{lab:02}) il fondo pensione francese
-classifica l'incidente come grave ai sensi del DORA e lo segnala all'ACPR, mentre la notifica GDPR va
-alla CNIL: due binari distinti. La Simulazione~2 (Capitolo~\ref{cap:simulazioni}) calcola le scadenze
-DORA e GDPR per un istituto di pagamento.
-
-\paragraph{Appunti A.A.~2025/26.} Ogni entità deve avere un \textbf{processo di gestione degli incidenti
-ICT} (rilevazione, gestione, classificazione, notifica), separato o integrato con quelli per GDPR e
-NIS2; per le entità soggette a più obblighi l'integrazione è preferibile. Il DORA non ha una formula di
-gravità come quella ENISA per i data breach, ma una serie di \textbf{criteri di classificazione}: numero
-e rilevanza dei clienti colpiti, numero e importanza delle transazioni, impatto reputazionale, durata e
-tempo di indisponibilità del servizio, diffusione geografica (soprattutto se coinvolge due o più Stati),
-perdite di dati (disponibilità, autenticità, integrità, riservatezza), criticità dei servizi, impatto
-economico. La relazione finale contiene cause di fondo, cronologia, misure di contenimento e ripristino,
-costi e perdite diretti e indiretti, eventuali incidenti ricorrenti. Se l'incidente è anche un data
-breach vanno rispettati tutti i termini di entrambe le norme.
-
-\begin{integrazione}[artt.~17--23 e norme tecniche]
+\begin{integrazione}[come funziona la prevalenza]
 \begin{itemize}
-  \item \textbf{Art.~17}: processo di gestione degli incidenti (rilevazione, registrazione,
-    classificazione, escalation, comunicazione). \textbf{Art.~18}: criteri di classificazione,
-    precisati con soglie numeriche dal Regolamento delegato (UE) 2024/1772.
-  \item \textbf{Art.~19}: notifica degli incidenti gravi all'autorità competente (iniziale, intermedia,
-    finale); notifica \textbf{volontaria} delle minacce informatiche significative; obbligo di
-    \textbf{informare i clienti} se l'incidente incide sui loro interessi finanziari. L'autorità
-    trasmette le informazioni alle ESA, alla BCE dove pertinente e al punto di contatto unico o CSIRT
-    designati ai sensi della NIS2.
-  \item \textbf{Termini} (Regolamento delegato (UE) 2025/301): notifica iniziale entro 4 ore dalla
-    classificazione e non oltre 24 ore dalla conoscenza; relazione intermedia entro 72 ore dalla
-    notifica iniziale; relazione finale entro \textbf{un mese dall'ultima relazione intermedia
-    aggiornata}. Formulari e procedure nel Regolamento di esecuzione (UE) 2025/302.
-  \item Per gli enti creditizi e di pagamento il DORA assorbe la notifica degli incidenti operativi o
-    di sicurezza legati ai pagamenti prevista prima dalla PSD2.
-  \item \textbf{Art.~21}: le ESA dovevano valutare la fattibilità di un \textbf{hub UE unico} per le
-    segnalazioni: è la stessa direzione di centralizzazione di cui il docente parla per il Digital
-    Omnibus ed ENISA.
+  \item Il DORA si qualifica come atto settoriale ai fini dell'art.~4 NIS2 (art.~1(2) DORA; considerando~28
+    NIS2): per le entità finanziarie non si applicano le misure dell'art.~21, gli obblighi di notifica
+    dell'art.~23 e la relativa vigilanza NIS2.
+  \item La prevalenza riguarda l'entità finanziaria, \textbf{non i suoi fornitori}: un cloud provider resta
+    soggetto NIS2 (infrastrutture digitali) per i propri obblighi, ed è al tempo stesso fornitore terzo di
+    servizi ICT ai sensi del DORA verso la banca.
 \end{itemize}
 \end{integrazione}
 
-\begin{verifica}
+Per la differenza di logica tra le due norme (prevenzione contro resilienza) si veda la nota nella
+Sezione~\ref{sec:nis2-misure}.
+
+% =====================================================================
+\section{Chi è dentro: ambito e proporzionalità}
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.2cm} X}
+\toprule
+Banche e pagamenti & Enti creditizi, istituti di pagamento, prestatori di servizi di informazione sui conti,
+  istituti di moneta elettronica \\
+Investimenti e mercati & Imprese di investimento, sedi di negoziazione, depositari centrali di titoli,
+  controparti centrali, repertori di dati sulle negoziazioni, fornitori di servizi di comunicazione dati,
+  repertori di cartolarizzazioni \\
+Gestione del risparmio & Gestori di fondi di investimento alternativi, società di gestione di OICVM \\
+Assicurazioni e pensioni & Imprese di assicurazione e riassicurazione, intermediari assicurativi, enti
+  pensionistici aziendali o professionali (fondi pensione) \\
+Cripto e nuovi operatori & Prestatori di servizi per le cripto-attività ed emittenti di token collegati ad
+  attività (MiCA), fornitori di servizi di crowdfunding \\
+Altri & Agenzie di rating del credito, amministratori di indici di riferimento critici \\
+\bottomrule
+\end{tabularx}
+\end{center}
+In più i \textbf{fornitori terzi di servizi ICT}, soprattutto tramite la sorveglianza dei fornitori critici.
+I prestatori di servizi per le cripto-attività hanno obblighi propri nel regolamento MiCA e anche quelli del
+DORA, come parte del settore finanziario (lezione del 7/12).
+
+\paragraph{Esclusioni.} Alcune entità molto piccole o esentate: gestori di fondi alternativi sotto le soglie
+UE, piccole imprese di assicurazione esentate da Solvency~II, fondi pensione con non più di 15 aderenti in
+tutto, intermediari assicurativi microimprese o PMI (con eccezioni), alcuni istituti di giroconto postale.
+Non vanno imparate a memoria: non saranno usate per rendere l'esame più difficile.
+
+\paragraph{Proporzionalità.} Stesse regole, profondità diversa: si tiene conto di \textbf{dimensione e
+profilo di rischio complessivo} e di \textbf{natura, scala e complessità} di servizi e attività. Le
+\textbf{microimprese} hanno requisiti più leggeri (per esempio nessuna funzione di controllo indipendente,
+test più semplici); alcune entità piccole e non interconnesse applicano un \textbf{quadro semplificato} di
+gestione del rischio ICT. ``Non possiamo aspettarci le stesse misure da una startup e da una banca''
+(lezione del 7/12).
+
+\paragraph{Appunti A.A.~2025/26.} Secondo gli appunti il docente sottolineava che, se si è fornitori di una
+banca o di un'assicurazione, si deve rispettare il DORA ``non perché la legge lo imponga, ma perché lo
+imporrà il cliente'': è l'effetto domino spiegato quest'anno (Sezione~\ref{sec:dora-terze-parti}).
+
+\begin{integrazione}[riferimenti]
+Ambito all'art.~2(1) (venti categorie di entità), esclusioni all'art.~2(3), proporzionalità all'art.~4,
+quadro semplificato all'art.~16.
+\end{integrazione}
+
+% =====================================================================
+\section{Governance e gestione del rischio ICT}
+\label{sec:dora-rischio}
+
+\paragraph{Che cos'è un rischio ICT.} ``Qualsiasi circostanza ragionevolmente identificabile relativa ai
+sistemi informativi e di rete che, se si materializza, può compromettere la sicurezza dei sistemi \emph{o dei
+servizi che supportano}''. Non si guarda solo alla perdita di dati, come viene spontaneo pensando al data
+breach, ma alla \textbf{continuità dei servizi}.
+
+\paragraph{L'organo di gestione è responsabile.} Il rischio ICT è una responsabilità del consiglio: definisce,
+approva e sorveglia tutto il quadro, e i suoi membri devono avere e mantenere conoscenze sufficienti. In
+pratica il consiglio:
 \begin{itemize}
-  \item \textbf{Decorrenza della relazione finale.} Le slide dicono solo ``1 mese''; gli appunti
-    A.A.~2025/26 in un punto dicono ``1 mese dalla relazione intermedia o dal suo ultimo
-    aggiornamento'', in un altro ``1 mese dall'incidente''. Il testo delle norme tecniche (vedi
-    integrazione) è nel primo senso. È la stessa verifica aperta nel Capitolo~\ref{cap:scadenze}: da
-    confermare sulle slide DORA.
-  \item \textbf{Fine settimana.} Le norme tecniche prevedono, per alcune entità, la possibilità di
-    inviare le relazioni con scadenza nel fine settimana o in un giorno festivo entro mezzogiorno del
-    primo giorno lavorativo successivo, con eccezioni per le entità più rilevanti. Il corso insegna che
-    ``le scadenze corrono anche nel weekend'': in assenza di indicazioni del docente, all'esame
-    conviene applicare la regola prudente. Verificare.
+  \item ha la \textbf{responsabilità ultima} del rischio ICT, che non può delegare all'IT;
+  \item fissa ruoli e responsabilità per tutte le funzioni ICT;
+  \item approva la \textbf{strategia di resilienza operativa digitale} e la \textbf{tolleranza al rischio};
+  \item approva e rivede la politica di continuità operativa, i piani di risposta e ripristino e i piani di
+    audit ICT;
+  \item assegna il \textbf{budget} e approva la politica sui servizi ICT di terzi;
+  \item si \textbf{forma} regolarmente.
 \end{itemize}
-\end{verifica}
+I membri del consiglio possono rispondere \textbf{personalmente}, con sanzioni pecuniarie o interdittive
+(sospensione dalla carica), se non si formano o non approvano strategia e tolleranza al rischio (lezione del
+7/12). È la stessa scelta della NIS2.
+
+\begin{esame}
+In un appello precedente è uscita la domanda chiusa \emph{DORA strategies (select the WRONG answer)}
+(Capitolo~\ref{cap:tema-precedente}). La \textbf{strategia di resilienza operativa digitale} comprende
+tolleranza al rischio ICT, obiettivi di sicurezza, architettura ICT di riferimento, rilevazione, test e
+comunicazione; può comprendere una \textbf{strategia multi-vendor}. La approva l'\textbf{organo di gestione}.
+Affermazioni errate tipiche: che la approvi il fornitore ICT, che coincida con il risk assessment GDPR, che il
+DORA imponga una checklist fissa.
+\end{esame}
+
+\paragraph{Il quadro di gestione del rischio ICT.}
+\begin{itemize}
+  \item \textbf{Contenuto}: strategie, politiche, procedure, protocolli e strumenti ICT necessari per
+    proteggere informazioni e asset ICT (software, hardware, server, locali, dati) da danni e accessi non
+    autorizzati.
+  \item \textbf{Funzione di controllo indipendente}: la gestione del rischio ICT è affidata a una funzione
+    con indipendenza adeguata, senza conflitti di interesse (salvo le microimprese), per esempio il CISO.
+  \item \textbf{Tre linee di difesa}: gestione del rischio, controllo e \textbf{audit interno} separati;
+    l'audit rivede regolarmente il quadro. Altrimenti l'IT scriverebbe, rivedrebbe e controllerebbe da sola
+    la propria strategia, ``parlando con se stessa''; sopra, il consiglio.
+  \item \textbf{Riesame almeno annuale}, dopo incidenti ICT gravi e su istruzione dei supervisori; il
+    quadro migliora con le lezioni apprese.
+  \item \textbf{Follow-up dell'audit}: un processo formale verifica che i rilievi critici siano corretti in
+    tempo.
+  \item \textbf{Strategia di resilienza}: tolleranza al rischio, obiettivi di sicurezza, architettura,
+    rilevazione, test e comunicazione.
+\end{itemize}
+
+\paragraph{Il ciclo in otto passi.}
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{l X l X}
+\toprule
+1 & \textbf{Sistemi e strumenti}: affidabili, capacità adeguata, aggiornati &
+5 & \textbf{Risposta e ripristino}: continuità operativa, piani di risposta e ripristino \\
+2 & \textbf{Identificare}: funzioni, asset, dipendenze, rischi &
+6 & \textbf{Backup e ripristino}: backup, ripristino, ridondanza \\
+3 & \textbf{Proteggere e prevenire}: politiche di sicurezza, accessi, patching, cifratura &
+7 & \textbf{Imparare ed evolvere}: analisi post-incidente, formazione \\
+4 & \textbf{Rilevare}: anomalie, allerte, soglie &
+8 & \textbf{Comunicare}: piani di comunicazione di crisi \\
+\bottomrule
+\end{tabularx}
+\end{center}
+I controlli di dettaglio (accessi, cifratura, log, patching\ldots) sono in una norma tecnica UE adottata
+dalla Commissione.
+
+\paragraph{Continuità operativa, backup e ripristino.} L'entità deve sapersi rimettere in piedi: politiche di
+backup documentate (che cosa, ogni quanto, secondo criticità e riservatezza dei dati) e procedure di
+ripristino testate. In pratica: politica di continuità operativa ICT e piani di risposta e ripristino
+\textbf{testati almeno una volta l'anno}; \textbf{RTO e RPO} per ogni funzione; backup su sistemi
+\textbf{fisicamente e logicamente separati} da quelli di origine; ripristino che non comprometta sicurezza e
+integrità; \textbf{capacità ICT ridondanti} e, per controparti centrali e altre entità, un \textbf{sito
+secondario}; una \textbf{funzione di gestione delle crisi}.
+
+\paragraph{Imparare, comunicare, regime semplificato.} Analisi dopo gli incidenti gravi, con le lezioni che
+alimentano il quadro; \textbf{formazione obbligatoria} di sicurezza ICT e resilienza per tutto il personale e
+per i vertici. \textbf{Piani di comunicazione di crisi} per comunicare incidenti gravi o vulnerabilità a
+clienti, controparti e pubblico, con almeno una persona incaricata. Piccole imprese di investimento non
+interconnesse, piccoli fondi pensione e alcuni istituti di pagamento e di moneta elettronica esentati
+applicano un \textbf{quadro semplificato}: stessi obiettivi, documentazione e processi più leggeri.
+
+\paragraph{Una policy non basta.} Un'organizzazione ha policy che derivano da GDPR, NIS2, DORA, AI Act: chi
+gestisce il rischio ICT deve governarne l'interconnessione (lezione del 09/11).
+
+\paragraph{Appunti A.A.~2025/26.} Gli appunti descrivono il DORA come ``applicazione obbligatoria dei
+principi della ISO/IEC~27001'' al settore finanziario (gestione del rischio con ciclo PDCA, incidenti, continuità, fornitori, sviluppo
+sicuro): chi è già certificato parte avvantaggiato. Il \textbf{risk assessment dipende dalla norma}: per il
+GDPR i dati sanitari dei dipendenti sono ad alto rischio, per il DORA contano soprattutto i dati di pagamento
+e la disponibilità dei servizi; la prima domanda è ``per quale norma è questo risk assessment?''. Emerge la
+figura dell'\textbf{ICT risk manager}, più tecnica del DPO. Molti fornitori ICT non hanno backup e disaster
+recovery adeguati: il DORA costringe a rivalutarli.
+
+\begin{integrazione}[artt.~5--16 in sintesi]
+Art.~5 organo di gestione; art.~6 quadro, riesame annuale, funzione di controllo, audit, strategia (art.~6(8))
+e strategia multi-vendor (art.~6(9)); artt.~7--14 sistemi (7), identificazione (8), protezione e prevenzione
+(9), rilevazione (10), risposta e ripristino con la politica di continuità (11), backup (12), apprendimento
+(13), comunicazione (14); art.~15 norme tecniche (Reg.~delegato (UE) 2024/1774); art.~16 quadro
+semplificato.
+\end{integrazione}
 
 % =====================================================================
 \section{Test di resilienza operativa digitale}
 \label{sec:dora-test}
 
-A lezione i test DORA non sono ancora stati trattati; il diario ricorda solo che il
-\emph{penetration test} è un attacco simulato autorizzato, anch'esso soft law con possibili
-conseguenze legali (lezione del 09/11). Gli appunti A.A.~2025/26 citano i test tra le componenti della
-strategia di resilienza.
-
-\begin{integrazione}[artt.~24--27]
+Testare regolarmente e, per le entità più importanti, simulare attacchi reali sui sistemi in produzione.
 \begin{itemize}
-  \item \textbf{Programma di test} (art.~24) proporzionato e basato sul rischio, eseguito da parti
-    indipendenti (interne o esterne); i sistemi che supportano funzioni critiche o importanti vanno
+  \item Ogni entità finanziaria (le microimprese con regole più leggere) ha un \textbf{programma di test di
+    resilienza operativa digitale} basato sul rischio, parte del quadro di gestione del rischio ICT.
+  \item I test sono eseguiti da parti \textbf{indipendenti}, interne o esterne. I terzi danno più garanzie di
+    indipendenza, ma accedono ai dati: servono contratti e tutele, anche GDPR (lezione del 7/12).
+  \item Tutti i sistemi e le applicazioni ICT che supportano \textbf{funzioni critiche o importanti} sono
     testati \textbf{almeno una volta l'anno}.
-  \item \textbf{Tipi di test} (art.~25): valutazioni e scansioni delle vulnerabilità, analisi open
-    source, valutazioni della sicurezza delle reti, gap analysis, verifiche della sicurezza fisica,
-    questionari, revisioni del codice sorgente dove possibile, test basati su scenari, test di
-    compatibilità, di prestazione, end-to-end, penetration test.
-  \item \textbf{TLPT} (art.~26): test di penetrazione guidati dalla minaccia, \textbf{almeno ogni tre
-    anni}, per le entità individuate dalle autorità competenti; riguardano funzioni critiche o
-    importanti su sistemi di produzione reali, possono coinvolgere i fornitori ICT e si ispirano al
-    quadro TIBER-EU. Dettagli nel Regolamento delegato (UE) 2025/1190.
-  \item \textbf{Tester} (art.~27): requisiti di idoneità, reputazione, competenza, certificazioni e
-    assicurazione; l'uso di tester interni è ammesso a condizioni (tra cui ricorrere a tester esterni
-    almeno ogni tre test), mentre gli enti creditizi significativi devono usare solo tester esterni.
+  \item Le debolezze trovate vanno \textbf{corrette e documentate}, non nascoste.
+  \item Strumenti: valutazioni e scansioni delle vulnerabilità, analisi open source, valutazioni della
+    sicurezza di rete, gap analysis, verifiche della sicurezza fisica, questionari e software di
+    scansione, revisione del codice sorgente dove possibile, test basati su scenari, di compatibilità, di
+    prestazione, end-to-end, \textbf{penetration test}.
+\end{itemize}
+Il diario del 09/11 ricorda che il penetration test è un attacco simulato autorizzato, con possibili
+conseguenze legali.
+
+\begin{integrazione}[TLPT e tester (artt.~26--27)]
+\begin{itemize}
+  \item \textbf{TLPT} (\emph{threat-led penetration testing}): test di penetrazione guidati dalla minaccia,
+    \textbf{almeno ogni tre anni}, per le entità individuate dalle autorità; su funzioni critiche o
+    importanti in produzione, anche con i fornitori ICT; quadro TIBER-EU; dettagli nel Reg.~delegato (UE)
+    2025/1190. Le slide li citano solo tra i test a cui i fornitori devono partecipare.
+  \item \textbf{Tester}: requisiti di idoneità, competenza, certificazioni e assicurazione; tester interni a
+    condizioni (esterni almeno ogni tre test), solo esterni per gli enti creditizi significativi.
 \end{itemize}
 \end{integrazione}
 
 % =====================================================================
-\section{Rischio ICT da terze parti e contratti}
+\section{Rischio ICT da terzi e contratti}
 \label{sec:dora-terze-parti}
 
-Secondo le slide sul perimetro (``si risponde anche per chi non si impiega''), il DORA agli
-\textbf{artt.~28--30} impone un \textbf{contenuto contrattuale obbligatorio}, un \textbf{registro degli
-accordi} con i fornitori ICT e la \textbf{sorveglianza diretta a livello UE dei fornitori ICT critici}.
-Le slide annunciano che più avanti nel corso si negozierà un \textbf{contratto ICT clausola per
-clausola} ai sensi del DORA: cosa chiede l'entità finanziaria, perché il fornitore non può accettarlo
-così com'è, quale versione è difendibile. ``La compliance, a quel punto, è redazione.''
+L'entità resta responsabile, i suoi contratti devono contenere clausole obbligatorie, i fornitori critici
+sono vigilati a livello UE. Per esperienza di Michele, quasi sempre il data breach nasce nei sistemi di un
+fornitore, ma a rispondere e notificare è il cliente.
 
-\paragraph{Appunti A.A.~2025/26: le clausole negoziate l'anno scorso.} Il DORA non regola direttamente
-i fornitori ma li vincola attraverso le clausole che l'entità finanziaria deve imporre. Clausole
-analizzate, con i rischi per il fornitore e le controproposte suggerite:
+\paragraph{Principi generali per le entità finanziarie.}
+\begin{enumerate}
+  \item \textbf{Piena responsabilità}: le entità restano pienamente responsabili del rispetto del DORA anche
+    quando esternalizzano servizi ICT. ``L'avevo esternalizzato, non ne sapevo niente'' non è una difesa.
+  \item \textbf{Strategia e policy} sul rischio ICT da terzi e sui servizi ICT che supportano funzioni
+    critiche o importanti, riviste regolarmente: non si esternalizza solo perché costa meno.
+  \item \textbf{Registro delle informazioni} su tutti gli accordi contrattuali per servizi ICT, con evidenza
+    di quelli per funzioni critiche o importanti, a disposizione dell'autorità. Come la mappatura dei
+    trattamenti nel GDPR.
+  \item \textbf{Prima di firmare}: valutare rischi e concentrazione; \textbf{due diligence} sul fornitore;
+    contrattare solo con fornitori con standard di sicurezza adeguati al proprio livello di rischio ICT.
+  \item \textbf{Diritti di recesso} per violazioni significative, rischi, carenze, o se l'autorità non può
+    più vigilare efficacemente.
+  \item \textbf{Strategie di uscita} documentate e testate per i servizi che supportano funzioni critiche o
+    importanti: i fornitori tendono a vincolare i clienti, e cambiare fornitore non deve fermare i servizi.
+\end{enumerate}
+
+\paragraph{Rischio di concentrazione.} Prima di contrattare l'entità valuta se l'accordo porta a un fornitore
+\textbf{difficilmente sostituibile}, se crea \textbf{più accordi} con lo stesso fornitore o con fornitori
+collegati, per il \textbf{subappalto} di funzioni critiche benefici e rischi di catene lunghe o complesse,
+per i fornitori di \textbf{Paesi terzi} il diritto fallimentare, la protezione dei dati e l'esecuzione delle
+leggi in quel Paese (per il GDPR, anche un trasferimento con le sue garanzie). Se centinaia di banche usano lo
+stesso cloud, il guasto di quel fornitore diventa un \textbf{evento sistemico}: il DORA chiede a ciascuna
+entità di guardare la propria dipendenza e dà alle autorità UE una visione dell'intero settore.
+
+\paragraph{Clausole obbligatorie in ogni contratto ICT.}
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{l X l X}
+\toprule
+a & \textbf{Descrizione dei servizi}: tutte le funzioni e i servizi; se il subappalto è ammesso e come &
+e & \textbf{Livelli di servizio}, con aggiornamenti e revisioni \\
+b & \textbf{Luoghi}: regioni o Paesi di prestazione e di trattamento dei dati; obbligo di comunicare i
+  cambiamenti &
+f & \textbf{Assistenza negli incidenti} ICT senza costi aggiuntivi o a costi concordati in anticipo \\
+c & \textbf{Sicurezza dei dati}: disponibilità, autenticità, integrità e riservatezza, anche dei dati
+  personali &
+g & \textbf{Cooperazione} piena con le autorità competenti e di risoluzione \\
+d & \textbf{Restituzione dei dati}: accesso, recupero e restituzione in formato accessibile in caso di
+  insolvenza, risoluzione o cessazione &
+h & \textbf{Recesso e formazione}: diritti di recesso e preavvisi; partecipazione alla formazione sulla
+  resilienza dell'entità \\
+\bottomrule
+\end{tabularx}
+\end{center}
+In senso stretto le clausole più incisive riguardano i fornitori di servizi per \textbf{funzioni critiche o
+importanti}, ma banche e assicurazioni, per prudenza, le inseriscono in \emph{ogni} contratto ICT: per il
+fornitore diventano comunque un obbligo contrattuale (lezione del 7/12).
+
+\paragraph{L'effetto domino sui fornitori non critici.} La maggior parte dei fornitori ICT non è vigilata
+direttamente, ma il DORA li raggiunge attraverso i contratti che i clienti finanziari devono firmare. Un
+fornitore del settore finanziario deve essere pronto a: \textbf{accettare le clausole DORA} (più severe per
+le funzioni critiche); \textbf{farsi sottoporre ad audit} dal cliente, dai suoi revisori e dall'autorità,
+anche in loco; \textbf{assistere negli incidenti}, dando al cliente ciò che serve per segnalare entro
+poche ore; \textbf{partecipare ai test} di continuità e, per alcuni clienti, ai TLPT; essere
+\textbf{trasparente} su luoghi dei dati, subfornitori e cambiamenti; \textbf{sostenere l'uscita}
+restituendo i dati e aiutando la transizione. Michele racconta di clienti che chiedono ``non sono una banca,
+perché devo rispettare il DORA?'': per questo, e accettano perché i contratti con la finanza rendono bene. È
+il vero scopo del regolamento: ``ripulire'' l'intera catena di fornitura.
+
+\begin{esame}
+Da ricordare (lezione del 7/12): il DORA si applica \textbf{direttamente} alle entità finanziarie e ai
+fornitori ICT terzi \textbf{critici}, e \textbf{indirettamente}, tramite i contratti, a tutta la catena dei
+fornitori ICT del settore finanziario.
+\end{esame}
+
+\paragraph{Appunti A.A.~2025/26: le clausole negoziate l'anno scorso.} Le slide introduttive annunciavano una
+negoziazione clausola per clausola di un contratto ICT (``la compliance, a quel punto, è redazione''); l'anno
+scorso le clausole analizzate, con le controproposte del fornitore, erano:
 \begin{itemize}
-  \item \textbf{requisiti di sicurezza} (``standard più aggiornati e di massima qualità''): formula
-    vaga, costi illimitati; meglio un riferimento fisso (es.\ ISO/IEC~27001), misure definite, riesame
-    periodico e adeguamento del prezzo;
-  \item \textbf{recesso dell'entità finanziaria} (violazioni ``significative'', carenze nella gestione
-    del rischio, impossibilità per l'autorità di vigilare): limitarlo a violazioni rilevanti e
-    dimostrabili, con un periodo di rimedio (30--90 giorni) ed escludendo eventi fuori dal controllo del
-    fornitore;
-  \item \textbf{audit e ispezioni}: limitarli (es.\ una volta l'anno salvo incidenti gravi), con
-    preavviso, possibilità di usare report di terza parte (ISO/IEC~27001, SOC~2) e tutela dei dati
-    degli altri clienti;
-  \item \textbf{subappalto}: lista di subfornitori pre-approvati, finestra di opposizione di 15--30
-    giorni invece del consenso preventivo, sostituzione d'urgenza;
-  \item \textbf{assistenza e cooperazione negli incidenti}: perimetro limitato ai sistemi del
-    fornitore, tempi di risposta allineati alle scadenze DORA, ripartizione dei costi per l'assistenza
-    straordinaria;
-  \item \textbf{responsabilità e manleva}: massimali, esclusione dei danni indiretti, manleva legata
-    solo alla colpa del fornitore.
+  \item \textbf{requisiti di sicurezza} (``standard più aggiornati e di massima qualità''): formula vaga,
+    costi illimitati; meglio un riferimento fisso (es.\ ISO/IEC~27001), misure definite, riesame periodico e
+    adeguamento del prezzo;
+  \item \textbf{recesso dell'entità finanziaria}: limitarlo a violazioni rilevanti e dimostrabili, con un
+    periodo di rimedio (30--90 giorni);
+  \item \textbf{audit e ispezioni}: limitarli (es.\ una volta l'anno salvo incidenti gravi), con preavviso,
+    report di terza parte (ISO/IEC~27001, SOC~2) e tutela dei dati degli altri clienti;
+  \item \textbf{subappalto}: lista di subfornitori pre-approvati, finestra di opposizione di 15--30 giorni
+    invece del consenso preventivo;
+  \item \textbf{assistenza negli incidenti}: perimetro limitato ai sistemi del fornitore, tempi allineati
+    alle scadenze DORA, costi per l'assistenza straordinaria;
+  \item \textbf{responsabilità e manleva}: massimali, esclusione dei danni indiretti.
 \end{itemize}
-Nella Simulazione~2 (Capitolo~\ref{cap:simulazioni}) le misure verso i fornitori comprendono registro
-delle informazioni, valutazione del rischio prima e durante il rapporto, strategia multi-vendor,
+Quest'anno la negoziazione non è stata fatta in aula. Nella Simulazione~2 (Capitolo~\ref{cap:simulazioni})
+le misure verso i fornitori comprendono registro, valutazione del rischio, strategia multi-vendor,
 \emph{exit strategy} e clausole obbligatorie.
 
 \begin{integrazione}[artt.~28--30]
-\begin{itemize}
-  \item \textbf{Art.~28}: l'entità finanziaria resta \textbf{pienamente responsabile} del rispetto
-    del DORA anche quando esternalizza. Deve adottare una strategia sul rischio da terzi, tenere un
-    \textbf{registro delle informazioni} su tutti gli accordi contrattuali con fornitori ICT
-    (modello nel Regolamento di esecuzione (UE) 2024/2956) e comunicarlo all'autorità, valutare il
-    fornitore prima del contratto, prevedere \textbf{strategie di uscita} per le funzioni critiche o
-    importanti e disporre di diritti di recesso in casi specifici (art.~28(7)).
-  \item \textbf{Art.~29}: valutazione del \textbf{rischio di concentrazione} e delle catene di
-    subappalto.
-  \item \textbf{Art.~30(2)}, contenuto minimo di ogni contratto: descrizione dei servizi, luoghi di
-    prestazione e di trattamento dei dati, tutela di disponibilità, autenticità, integrità e
-    riservatezza, accesso e restituzione dei dati anche in caso di insolvenza, livelli di servizio,
-    \textbf{assistenza in caso di incidente} senza costi aggiuntivi o a costi predeterminati,
-    cooperazione con le autorità, diritti di recesso, partecipazione ai programmi di formazione.
-  \item \textbf{Art.~30(3)}, in più per le \textbf{funzioni critiche o importanti}: SLA completi con
-    obiettivi quantitativi, obblighi di preavviso e di segnalazione, piani di emergenza, misure di
-    sicurezza, partecipazione ai TLPT, \textbf{diritti illimitati di accesso, ispezione e audit},
-    strategie di uscita con periodo di transizione obbligatorio.
-\end{itemize}
+Art.~28: piena responsabilità, strategia, registro delle informazioni (modello nel Reg.~di esecuzione (UE)
+2024/2956), valutazione preliminare, recesso (art.~28(7)), strategie di uscita (art.~28(8)). Art.~29: rischio
+di concentrazione. Art.~30(2): contenuto minimo di ogni contratto (le clausole a--h delle slide);
+art.~30(3): in più per le funzioni critiche o importanti SLA con obiettivi quantitativi, preavvisi, piani di
+emergenza, partecipazione ai TLPT, \textbf{diritti illimitati di accesso, ispezione e audit}, strategie di
+uscita con periodo di transizione. Gli appunti A.A.~2025/26 citavano come base delle clausole l'``art.~13'':
+è un refuso, l'art.~13 riguarda l'apprendimento dopo gli incidenti.
 \end{integrazione}
 
-\begin{verifica}
-Gli appunti A.A.~2025/26 indicano come basi delle clausole contrattuali l'``art.~13'' e l'art.~28. Nel
-testo del DORA l'art.~13 riguarda l'apprendimento dopo gli incidenti; il contenuto contrattuale
-obbligatorio è all'\textbf{art.~30}, come indicano anche le slide (artt.~28--30). Probabile refuso negli
-appunti; verificare sulle slide DORA. Anche la numerazione delle clausole (6, 7, 11, 13--16) si
-riferisce al modello di contratto usato l'anno scorso, non agli articoli del regolamento.
-\end{verifica}
-
 % =====================================================================
-\section{Sorveglianza sui fornitori ICT terzi critici}
+\section{Fornitori ICT terzi critici (CTPP)}
 \label{sec:dora-oversight}
 
-Dalle slide sulle istituzioni: nel settore finanziario operano \textbf{EBA, ESMA, EIOPA} e le autorità
-nazionali ai sensi del DORA, con la \textbf{sorveglianza dei fornitori ICT terzi critici}: ``il
-regolatore raggiunge direttamente il tuo fornitore''. Il glossario indica le ESA (EBA per le banche,
-ESMA per i mercati, EIOPA per le assicurazioni) come titolari di questa sorveglianza.
-
-\begin{integrazione}[artt.~31--44]
 \begin{itemize}
-  \item \textbf{Designazione} (art.~31): le ESA, tramite il comitato congiunto, designano come
-    \textbf{critici} i fornitori ICT in base all'impatto sistemico di un loro guasto, all'importanza
-    sistemica delle entità che ne dipendono, alla dipendenza per funzioni critiche e alla difficoltà di
-    sostituirli. Un fornitore critico di un Paese terzo deve costituire una società nell'Unione entro
-    dodici mesi dalla designazione.
-  \item \textbf{Lead Overseer}: per ciascun fornitore critico una delle tre ESA guida la sorveglianza,
-    con un forum congiunto di coordinamento.
-  \item \textbf{Poteri} (art.~35): richieste di informazioni, indagini generali, ispezioni,
-    raccomandazioni (anche su sicurezza, subappalto e qualità dei servizi); \textbf{penalità di mora}
-    giornaliere fino all'\textbf{1\% del fatturato medio giornaliero mondiale} del fornitore, per un
-    massimo di sei mesi.
-  \item Se il fornitore non segue le raccomandazioni, le autorità possono chiedere alle entità
-    finanziarie di sospendere o cessare l'uso del servizio (art.~42).
+  \item \textbf{Chi è critico}: lo designano le autorità europee di vigilanza (ESA: EBA, ESMA, EIOPA) in
+    base all'\textbf{impatto sistemico} di un loro guasto, all'importanza sistemica delle entità che ne
+    dipendono e alla dipendenza per funzioni critiche. \textbf{Primo elenco: 18 novembre 2025, 19
+    fornitori} (cloud, data center, reti, software finanziario; per esempio AWS, Google Cloud, Microsoft).
+  \item \textbf{Lead Overseer}: per ogni fornitore critico un'ESA guida la sorveglianza. Può
+    \textbf{chiedere informazioni}, condurre \textbf{indagini} e \textbf{ispezioni in loco}, emettere
+    \textbf{raccomandazioni} su sicurezza, subappalto e concentrazione.
+  \item \textbf{Penalità di mora}: fino all'\textbf{1\% del fatturato medio giornaliero mondiale} del
+    fornitore, per giorno, per un massimo di \textbf{6 mesi}, per costringerlo a rispondere o a sottoporsi
+    alle ispezioni.
+  \item \textbf{Effetti sul mercato}: i fornitori critici extra-UE devono costituire una \textbf{società
+    controllata nell'UE} entro 12 mesi; se un fornitore critico ignora le raccomandazioni, le autorità
+    possono chiedere alle entità finanziarie di \textbf{sospendere o cessare} l'uso dei suoi servizi.
+\end{itemize}
+Dalle slide sulle istituzioni (lezione del 21/09): con il DORA ``il regolatore raggiunge direttamente il tuo
+fornitore''. Non serve sapere quali sono le ESA (lezione del 7/12).
+
+\begin{integrazione}[riferimenti]
+Designazione all'art.~31, poteri all'art.~35, raccomandazioni non seguite all'art.~42.
+\end{integrazione}
+
+% =====================================================================
+\section{Gestione e segnalazione degli incidenti ICT}
+\label{sec:dora-incidenti}
+
+Ogni norma del corso ha una parte sugli incidenti, perché ``gli incidenti capitano'' e vanno gestiti e
+segnalati (lezione del 7/12). Nel DORA si segnalano \textbf{solo gli incidenti gravi}, all'autorità
+competente di settore, con un orologio che parte dalla \textbf{classificazione}.
+
+\subsection{Definizioni}
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.6cm} X}
+\toprule
+\textbf{Termine} & \textbf{Definizione (sintesi delle slide)} \\ \midrule
+Incidente connesso alle TIC (\emph{ICT-related incident}) & Un singolo evento o una serie di eventi
+  collegati, \textbf{non pianificati} dall'entità, che compromette la sicurezza dei sistemi informativi e di
+  rete e ha un \textbf{impatto negativo} su disponibilità, autenticità, integrità o riservatezza dei dati, o
+  sui servizi prestati \\
+Incidente grave (\emph{major}) & Un incidente ICT con un \textbf{impatto negativo elevato} sui sistemi che
+  supportano \textbf{funzioni critiche o importanti} \\
+Servizi ICT & Servizi digitali e di dati forniti tramite sistemi ICT \textbf{su base continuativa} \\
+Funzione critica o importante (CIF) & Una funzione la cui interruzione \textbf{comprometterebbe in modo
+  rilevante} i risultati finanziari dell'entità, la solidità o la continuità dei suoi servizi, o il
+  rispetto delle condizioni di autorizzazione \\
+Fornitore terzo di servizi ICT & Un'impresa che fornisce servizi ICT, compresi i fornitori
+  \textbf{infragruppo} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+Differenze dal GDPR sottolineate da Michele: il DORA riguarda solo incidenti \textbf{ICT} (un data breach
+può anche non esserlo, per esempio un faldone perso); compare l'\textbf{autenticità}; e c'è incidente anche
+\textbf{senza dati toccati}, se il servizio si ferma, perché il cuore del DORA è la continuità dei servizi
+finanziari. Le funzioni critiche o importanti le definisce e registra ogni entità: quelle di una banca non
+sono quelle di un'assicurazione o di un operatore di cripto-attività.
+
+\subsection{Il processo di gestione degli incidenti}
+Le entità definiscono, istituiscono e attuano un \textbf{processo di gestione degli incidenti ICT} per
+rilevarli, gestirli e notificarli. È parte del quadro di gestione del rischio. Il processo deve:
+\begin{enumerate}[label=(\alph*)]
+  \item prevedere \textbf{indicatori di allerta precoce};
+  \item \textbf{tracciare, registrare e classificare} tutti gli incidenti per priorità, gravità e
+    criticità;
+  \item \textbf{assegnare ruoli} e responsabilità per tipo di incidente e scenario (le tre linee di difesa,
+    con il consiglio sopra);
+  \item prevedere \textbf{piani di comunicazione} per personale, portatori di interesse esterni e media,
+    clienti, controparti;
+  \item \textbf{escalation}: almeno gli incidenti gravi sono riferiti all'alta direzione e all'organo di
+    gestione;
+  \item procedure di \textbf{risposta} per mitigare gli impatti e ripristinare i servizi in tempo.
+\end{enumerate}
+
+\subsection{Chi va informato}
+\begin{itemize}
+  \item \textbf{L'autorità}: gli incidenti ICT \textbf{gravi} si segnalano all'\textbf{autorità competente}
+    (in Italia Banca d'Italia, CONSOB, IVASS o COVIP secondo l'entità; per una banca la Banca d'Italia).
+  \item \textbf{I clienti}: se un incidente grave incide sui loro \textbf{interessi finanziari}, l'entità li
+    informa \textbf{senza ingiustificato ritardo} dell'incidente e delle misure per attenuarne gli effetti.
+    È il parallelo della comunicazione agli interessati nel GDPR quando il rischio è elevato.
+\end{itemize}
+
+\subsection{Quando un incidente è grave}
+Servono due condizioni:
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{X c X c X}
+\toprule
+\textbf{Condizione 1 (sempre)}: l'incidente ha colpito \textbf{servizi critici} &
+\textbf{E} &
+\textbf{Condizione 2a}: accesso \textbf{riuscito, malevolo e non autorizzato} ai sistemi, che può portare a
+  perdita di dati &
+\textbf{O} &
+\textbf{Condizione 2b}: sono superate \textbf{due o più} delle altre soglie di rilevanza \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\textbf{Servizi critici}: quelli che supportano funzioni critiche o importanti; servizi finanziari che
+richiedono autorizzazione o registrazione o sono vigilati (pagare, consultare il conto). Il diagramma delle ESA
+(consultazione pubblica di gennaio 2024): rilevazione $\to$ servizi critici colpiti? Se no, non è grave. Se
+sì e c'è un accesso malevolo riuscito, è grave. Altrimenti si controllano i sei criteri: nessuno o uno
+superato, non grave; due o più, grave.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.6cm} X}
+\toprule
+\textbf{Criterio} & \textbf{Soglia superata se, per esempio\ldots} \\ \midrule
+Clienti, controparti e transazioni & Clienti colpiti oltre il \textbf{10\%} di quelli che usano il servizio, o
+  oltre \textbf{100.000}; oltre il \textbf{30\%} delle controparti finanziarie; oltre il \textbf{10\%} del numero
+  o del valore medio giornaliero delle transazioni \\
+Impatto reputazionale & L'incidente finisce sui \textbf{media}; reclami ripetuti dei clienti; l'entità non
+  riesce a rispettare requisiti regolamentari; è probabile che perda clienti \\
+Durata e indisponibilità & L'incidente dura più di \textbf{24 ore}, o l'indisponibilità di servizi che
+  supportano funzioni critiche supera le \textbf{2 ore} \\
+Diffusione geografica & Impatto in \textbf{due o più Stati membri} \\
+Perdita di dati & Qualsiasi impatto su disponibilità, autenticità, integrità o riservatezza dei dati con
+  effetti negativi sugli obiettivi aziendali o sulla conformità \\
+Impatto economico & Costi e perdite di almeno \textbf{100.000 euro} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\paragraph{Esempio delle slide: è grave?} L'app di una banca, usata da 1,2 milioni di clienti in Italia e
+Austria, è ferma per 5 ore un lunedì per un aggiornamento difettoso del fornitore ICT; 160.000 clienti non
+possono pagare; i giornali ne parlano; nessun dato perso. Servizio critico: sì, i servizi di pagamento sono
+autorizzati e vigilati. Clienti: 160.000 $>$ 100.000. Indisponibilità: 5 ore $>$ 2 per un servizio critico.
+Geografia: Italia e Austria. Reputazione: copertura mediatica. \textbf{Incidente grave}: si segnala
+all'autorità e si informano i clienti colpiti. Manca l'accesso malevolo, ma basta la condizione~2b.
+
+\begin{esame}
+Non serve ricordare ogni cifra delle soglie: basta riconoscere dai dati del caso (tre Paesi, un milione di
+clienti) che almeno due soglie sono superate. Nessun calcolo complesso all'esame; conta mostrare di aver
+capito le due condizioni (lezione del 7/12).
+\end{esame}
+
+\subsection{Le tre scadenze}
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3cm} X}
+\toprule
+\textbf{Fase} & \textbf{Termine e contenuto} \\ \midrule
+1. Notifica iniziale & Il prima possibile e al più tardi \textbf{4 ore dalla classificazione} come grave e
+  \textbf{24 ore dalla conoscenza}. Se l'entità classifica l'incidente come grave solo dopo le 24 ore, ha
+  comunque \textbf{4 ore dalla classificazione}. Scopo: allertare subito l'autorità, anche con poche
+  informazioni. Contenuto: che cosa è successo, quando è stato rilevato, quali criteri lo rendono grave,
+  prima valutazione dell'impatto. \\
+2. Relazione intermedia & Entro \textbf{72 ore dalla notifica iniziale}, \textbf{anche se nulla è
+  cambiato}. Aggiornata ogni volta che lo stato dell'incidente cambia in modo significativo o nuove
+  informazioni ne cambiano la gestione, e comunque \textbf{quando le attività regolari sono ripristinate}.
+  Contenuto: descrizione più dettagliata, impatto, misure adottate, se colpisce altre entità o fornitori.
+  L'autorità può chiedere aggiornamenti in qualsiasi momento. \\
+3. Relazione finale & Entro \textbf{1 mese dalla relazione intermedia} (o dal suo ultimo aggiornamento).
+  Contenuto: causa di fondo, date e orari, risoluzione, costi e perdite per l'entità, che interessano a
+  un'autorità di settore, non solo di cybersicurezza. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+Linea del tempo: conoscenza $\to$ classificazione come grave $\to$ \textbf{+4 h} notifica iniziale $\to$
+\textbf{+72 h} relazione intermedia $\to$ \textbf{+1 mese} relazione finale.
+
+\begin{esame}
+\begin{itemize}
+  \item Le 72 ore del DORA decorrono dalla \textbf{notifica iniziale}, non dalla classificazione né dalla
+    conoscenza (``erano molto entusiasti di complicare la vita alle entità finanziarie''); quelle della NIS2
+    e del GDPR dalla consapevolezza. È una delle trappole del Capitolo~\ref{cap:scadenze}.
+  \item Il docente aveva già sottolineato le sole \textbf{4 ore} del DORA (lezione del 21/09).
+  \item Tre blocchi di scadenze da ricordare: AI Act, DORA (che esclude la NIS2) e GDPR (lezione del 7/12).
+\end{itemize}
+\end{esame}
+
+\subsection{Altre regole e percorso decisionale}
+\begin{itemize}
+  \item \textbf{Volontaria}: le entità \emph{possono} notificare all'autorità le \textbf{minacce informatiche
+    significative} (e gli incidenti non gravi) e informare i clienti potenzialmente colpiti delle misure di
+    protezione.
+  \item \textbf{Esternalizzazione}: la segnalazione si può affidare a un fornitore terzo, ma l'entità resta
+    \textbf{pienamente responsabile}.
+  \item \textbf{Inoltro}: l'autorità trasmette i dettagli all'ESA competente, alla BCE dove pertinente e ai
+    punti di contatto unici o CSIRT NIS2. \textbf{Italia}: banche e infrastrutture di mercato notificano anche
+    il \textbf{CSIRT Italia}, perché le autorità di settore non sono autorità di cybersicurezza. L'obbligo
+    europeo resta verso l'autorità competente.
+  \item \textbf{Pagamenti}: per enti creditizi, istituti di pagamento, prestatori di servizi di informazione
+    sui conti e di moneta elettronica le regole coprono anche gli \textbf{incidenti operativi o di sicurezza
+    legati ai pagamenti}, prima segnalati con la PSD2.
+\end{itemize}
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{l >{\raggedright\arraybackslash}p{3.6cm} X}
+\toprule
+1 & Si verifica un incidente ICT & Registrarlo nel processo di gestione degli incidenti \\
+2 & Classificarlo & Servizi critici colpiti? Più accesso malevolo con perdita di dati, o due soglie? \\
+3 & Non grave & Nessuna segnalazione obbligatoria; tenere traccia; valutare la notifica volontaria se è una
+  minaccia significativa \\
+4 & \textbf{Grave} & Notifica iniziale $\le$ 4 h dalla classificazione e $\le$ 24 h dalla conoscenza $\to$
+  intermedia $\le$ 72 h $\to$ finale $\le$ 1 mese \\
+5 & Clienti colpiti finanziariamente? & Informarli senza ingiustificato ritardo \\
+6 & Dati personali coinvolti? & Notifica GDPR separata al Garante entro 72 h \\
+\bottomrule
+\end{tabularx}
+\end{center}
+Tutto il percorso va \textbf{documentato per iscritto}, come la registrazione dei data breach nel GDPR:
+accountability. Michele aggiunge un settimo passo, ``collegando i puntini'': se il servizio è un sistema di
+IA, valutare se l'incidente è anche un incidente grave dell'AI Act. Senza un quadro di gestione del rischio
+con allerte e soglie già pronte, scadenze così strette non si rispettano.
+
+\paragraph{Nei casi del corso.} Nel laboratorio~2 (Capitolo~\ref{lab:02}) il fondo pensione francese
+classifica l'incidente come grave ai sensi del DORA e lo segnala all'ACPR, mentre la notifica GDPR va alla
+CNIL. Nel laboratorio~3 il responsabile del trattamento aveva notificato ``ai sensi del DORA'' a un'autorità
+di settore, ma ``diverse norme, diverse notifiche'' (lezione del 12/10). La Simulazione~2
+(Capitolo~\ref{cap:simulazioni}) calcola le scadenze DORA e GDPR per un istituto di pagamento.
+
+\paragraph{Piattaforma unica.} Michele attende la proposta del secondo Digital Omnibus: un'unica piattaforma
+UE su cui notificare, ciascuno con le proprie scadenze, che smisti le notifiche alle autorità competenti.
+
+\begin{integrazione}[artt.~17--23 e norme tecniche]
+\begin{itemize}
+  \item Art.~17 processo di gestione; art.~18 criteri di classificazione, con le soglie del Reg.~delegato
+    (UE) 2024/1772; art.~19 segnalazione, notifica volontaria delle minacce, informazione dei clienti,
+    inoltro alle altre autorità; art.~21 ipotesi di un \textbf{hub UE unico} per le segnalazioni.
+  \item Termini nel Reg.~delegato (UE) 2025/301, formulari e procedure nel Reg.~di esecuzione (UE) 2025/302.
 \end{itemize}
 \end{integrazione}
 
 \begin{verifica}
-Le ESA hanno pubblicato a fine 2025 il primo elenco dei fornitori ICT critici designati: numero e nomi
-non sono stati citati a lezione. Da verificare se il corso ne parla.
+\textbf{Fine settimana.} Le norme tecniche prevedono, per alcune entità, la possibilità di inviare le
+relazioni con scadenza nel fine settimana o in un giorno festivo entro mezzogiorno del primo giorno
+lavorativo successivo, con eccezioni per le entità più rilevanti. Le slide non ne parlano; il corso insegna
+che ``le scadenze corrono anche nel weekend'': all'esame conviene applicare la regola prudente.
 \end{verifica}
 
 % =====================================================================
-\section{Autorità e sanzioni}
+\section{Condivisione delle informazioni, vigilanza e sanzioni}
 \label{sec:dora-autorita}
 
-Il destinatario delle notifiche è l'\textbf{autorità competente} del singolo settore: gli appunti
-A.A.~2025/26 osservano che varia (banche, assicurazioni, investimenti) ma ogni entità conosce la propria.
-Nei materiali del corso compaiono l'\textbf{ACPR} francese (laboratorio~2) e, nella Simulazione~2, la
-Banca d'Italia per un istituto di pagamento italiano (punto già segnalato da verificare in quel
-capitolo).
-
-\begin{integrazione}[autorità e sanzioni]
 \begin{itemize}
-  \item \textbf{Autorità competenti} (art.~46): quelle già previste dalla normativa di settore di
-    ciascuna entità. In Italia, indicativamente, Banca d'Italia (banche, istituti di pagamento e di
-    moneta elettronica, intermediari), CONSOB (mercati e servizi di investimento), IVASS
-    (assicurazioni), COVIP (fondi pensione); per gli enti creditizi significativi anche la BCE.
-  \item \textbf{Sanzioni} (artt.~50--54): il DORA non fissa massimali europei per le entità
-    finanziarie; sono gli Stati a stabilire sanzioni e misure amministrative (ed eventualmente penali),
-    con pubblicazione delle sanzioni. Per i fornitori critici valgono le penalità di mora del Lead
+  \item \textbf{Condivisione}: le entità possono scambiarsi informazioni sulle minacce (indicatori di
+    compromissione, tattiche, allerte) in comunità fidate, informandone l'autorità. Anche le autorità si
+    scambiano informazioni a livello nazionale ed europeo, perché l'intero ecosistema migliori.
+  \item \textbf{Autorità competenti}: le autorità di vigilanza di settore. \textbf{Italia}: Banca d'Italia
+    (banche, istituti di pagamento e di moneta elettronica, intermediari finanziari), CONSOB (mercati e
+    investimenti), IVASS (assicurazioni), COVIP (fondi pensione). Non l'ACN, né il Garante.
+  \item \textbf{Sanzioni}: poteri di vigilanza e sanzioni amministrative fissati dagli Stati membri,
+    applicabili anche ai \textbf{membri dell'organo di gestione}. In Italia il decreto DORA prevede sanzioni
+    che possono essere calcolate sul fatturato. A voce Michele parla di sanzioni ``più alte del GDPR'', fino
+    al \textbf{10\% del fatturato annuo}. Per i fornitori critici valgono le penalità di mora del Lead
     Overseer (Sezione~\ref{sec:dora-oversight}).
-  \item \textbf{Condivisione delle informazioni} (art.~45): accordi volontari tra entità finanziarie
-    per scambiare informazioni su minacce, vulnerabilità e indicatori di compromissione.
 \end{itemize}
+
+\begin{esame}
+Si può scrivere semplicemente ``autorità competente DORA'' senza indicare quale; è invece un errore indicare
+l'ACN (lezione del 7/12).
+\end{esame}
+
+\begin{verifica}
+Il massimo del 10\% del fatturato è detto a voce e non compare nelle slide: verificare nel D.lgs.~23/2025.
+Nei materiali precedenti del corso la Simulazione~2 indica la Banca d'Italia per un istituto di pagamento
+italiano: è coerente con le slide.
+\end{verifica}
+
+\begin{integrazione}[riferimenti]
+Condivisione delle informazioni all'art.~45; autorità competenti all'art.~46 (per gli enti creditizi
+significativi anche la BCE); sanzioni agli artt.~50--54, con pubblicazione delle sanzioni.
 \end{integrazione}
-
-% =====================================================================
-\section{DORA come \emph{lex specialis} rispetto a NIS2}
-\label{sec:dora-lexspecialis}
-
-Il glossario del corso definisce la \textbf{lex specialis} come la regola speciale che prevale su quella
-generale, con l'esempio del \textbf{DORA rispetto alla NIS2 per le entità finanziarie} (e del
-regolamento sui dispositivi medici rispetto al CRA). Il settore bancario e le infrastrutture dei mercati
-finanziari sono nell'Allegato~I della NIS2, ma dove le norme si sovrappongono (gestione del rischio
-ICT, notifica degli incidenti) si applica il DORA (Simulazione~2). Gli appunti A.A.~2025/26 lo
-riassumono così: NIS2 e DORA condividono gestione del rischio e notifica degli incidenti, ma il DORA è
-specifico per la finanza e, dove si applicano entrambe, le entità finanziarie seguono il DORA; per la
-differenza di logica (prevenzione contro resilienza) si veda la nota nella Sezione~\ref{sec:nis2-misure}.
-
-\begin{integrazione}[come funziona la prevalenza]
-\begin{itemize}
-  \item Il DORA si qualifica come atto settoriale ai fini dell'art.~4 NIS2 (art.~1(2) DORA;
-    considerando~28 NIS2): per le entità finanziarie non si applicano le misure dell'art.~21, gli
-    obblighi di notifica dell'art.~23 e le relative norme di vigilanza della NIS2.
-  \item Restano i ponti informativi: le notifiche DORA arrivano anche al punto di contatto unico o al
-    CSIRT NIS2 (Sezione~\ref{sec:dora-incidenti}) e le entità finanziarie possono partecipare alla
-    cooperazione NIS2.
-  \item La prevalenza riguarda l'entità finanziaria, \textbf{non i suoi fornitori}: un cloud provider
-    resta soggetto NIS2 (infrastrutture digitali) per i propri obblighi, ed è al tempo stesso fornitore
-    terzo di servizi ICT ai sensi del DORA verso la banca.
-  \item Il DORA non tocca il GDPR: un incidente ICT grave con dati personali comporta anche gli
-    obblighi degli artt.~33--34 GDPR, con autorità e orologi propri.
-\end{itemize}
-\end{integrazione}
-
-\dacompletare{Da integrare dopo la lezione dedicata al DORA (data da comunicare) con slide e diario:
-ambito ed esclusioni, pilastri, quadro di gestione del rischio, criteri di classificazione e decorrenza
-della relazione finale, test e TLPT, esercitazione sul contratto ICT clausola per clausola, sorveglianza
-dei fornitori critici, autorità italiane.}

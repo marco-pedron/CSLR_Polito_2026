@@ -1,0 +1,245 @@
+% =====================================================================
+\lezione{07/12/2026}{Correzione del Lab 6 e DORA}
+  {Michele, avvocato ICT (in aula, con collegamento online)}
+  {numeri degli articoli non richiesti all'esame; correzione del caso Talent Assistant (Lumiera diventa
+   provider, resta titolare GDPR, clausola d'uso di Convera, incidente grave e data breach); DORA: atto,
+   date, atti di livello~2, D.lgs.~23/2025 e autorità di settore, problema e resilienza operativa digitale,
+   pilastri, mappa delle norme e lex specialis, ambito e proporzionalità, governance, quadro e ciclo di
+   gestione del rischio ICT, test, rischio da terzi, clausole contrattuali, effetto domino sui fornitori,
+   fornitori critici; incidenti: definizioni, funzioni critiche o importanti, processo, incidente grave
+   e soglie, esempio dell'app bancaria, tre scadenze, clienti, CSIRT Italia, percorso decisionale,
+   condivisione, vigilanza e sanzioni}
+\label{lez:2026-12-07}
+% =====================================================================
+
+\begin{nota}[Fonte]
+Trascrizione automatica della registrazione (lezione~23, 16:13--18:43; pausa 17:36--17:56). Il tratto
+dopo la pausa, che Whisper aveva reso a frammenti, è stato ritrascritto. Slide lette dai fotogrammi della
+registrazione: il testo del laboratorio (\emph{AI Act -- Lab\_4.12.pdf}) e la presentazione \emph{Lesson~1 --
+DORA -- Digital Operational Resilience Act} (42 slide; non visti alcuni divisori di sezione e le slide 6,
+10, 13 e 38). Le slide non sono ancora in \emph{materiale/slide}. Quadro completo nel
+Capitolo~\ref{cap:dora}; correzione del laboratorio nel Capitolo~\ref{lab:06}.
+\end{nota}
+
+\section{Sintesi}
+Ultima norma del corso. Nella prima mezz'ora Michele ripercorre il caso del laboratorio del 4/12: Lumiera,
+mettendo il proprio marchio sul chatbot e usandolo per selezionare il personale, \textbf{diventa provider}
+di un sistema ad alto rischio, mentre per il GDPR resta titolare; c'è un \textbf{incidente grave} (lettera
+(c), discriminazione) e un \textbf{data breach} da valutare con il metodo ENISA. Poi il \textbf{DORA}: un
+regolamento già pienamente applicabile (dal 17/1/2025) che dà regole uniche al settore finanziario. Il
+concetto chiave è la \textbf{resilienza operativa digitale}: gli incidenti capitano, i servizi finanziari
+devono continuare. L'organo di gestione risponde del rischio ICT, anche personalmente; l'entità risponde
+anche di ciò che esternalizza, e le clausole contrattuali obbligatorie trascinano nel DORA tutta la catena
+dei fornitori (``effetto domino''), mentre i fornitori critici sono vigilati direttamente dalle ESA. Si
+notificano solo gli \textbf{incidenti gravi}: servizi critici colpiti e, in più, accesso malevolo riuscito
+oppure almeno due soglie di rilevanza. Tre scadenze: \textbf{4 ore} dalla classificazione (massimo 24 dalla
+conoscenza), \textbf{72 ore} dalla notifica iniziale, \textbf{un mese} dalla relazione intermedia.
+
+\section{Avvisi}
+\begin{itemize}
+  \item \textbf{Numeri degli articoli}: non vanno ricordati né citati, nemmeno quelli dei paragrafi;
+    ``nemmeno noi avvocati li ricordiamo''. Contano i concetti. Michele lo precisa su richiesta di uno
+    studente, dopo averli citati spesso nelle lezioni sull'AI Act.
+  \item Molti hanno usato l'IA per il laboratorio: non era vietato, ma all'esame non ci sarà; era
+    l'occasione per esercitarsi a scrivere da soli. Riscontri individuali per e-mail nei giorni seguenti.
+  \item Nelle ultime lezioni ci sarà un \textbf{ripasso generale} con una \textbf{tabella degli obblighi di
+    notifica} delle diverse norme, ``perché sappiamo che le scadenze sono difficili da ricordare''
+    (forse lunedì 14/12).
+  \item Calendario: venerdì 11/12 una parte pratica (da definire), poi lunedì 14/12, venerdì 18/12 e
+    lunedì 21/12, prima della pausa natalizia.
+  \item Martedì 8/12 festivo.
+\end{itemize}
+
+\begin{esame}
+\begin{itemize}
+  \item Il DORA è ``l'ultima legge che potremmo chiedere all'esame''.
+  \item \textbf{Domande chiuse}: più facili, servono a ``scaldarsi''. Possono chiedere, per esempio, quale
+    opzione \emph{non} è un pilastro del DORA (``protezione dei dati personali'' non lo è), ma non di
+    elencare i cinque pilastri o le fasi del ciclo di gestione del rischio. La domanda aperta è quella che
+    pesa di più sul voto.
+  \item Per un'entità finanziaria la norma da applicare agli incidenti ICT è il \textbf{DORA, non la NIS2}:
+    termini, autorità e obblighi sono diversi, e confonderli è un errore.
+  \item L'autorità competente si può chiamare semplicemente ``autorità competente DORA''; non serve sapere
+    quale per ogni settore, ma è un errore indicare l'ACN.
+  \item Soglie di rilevanza: non serve ricordare ogni cifra, ma riconoscere dai dati del caso (tre Paesi, un
+    milione di clienti) che almeno due soglie sono superate. Niente calcoli complessi.
+  \item Le esclusioni dall'ambito non saranno usate per rendere l'esame più difficile.
+  \item Nel caso del laboratorio: individuare le due norme, le due autorità, se notificare e
+    \textbf{perché}. Il ragionamento conta più della conclusione.
+\end{itemize}
+\end{esame}
+
+\section{Contenuti}
+
+\subsection{Correzione del laboratorio del 4/12}
+Michele rilegge i sei documenti: la licenza di HelpMate (finalità, divieto di usi ad alto rischio alla
+clausola~2.3, Convera responsabile del trattamento), la nota interna sul progetto, la lettera del sindacato
+(che i rappresentanti dei lavoratori vadano informati è uno degli obblighi dell'IA in ambito lavorativo),
+il riepilogo dell'HR con la causa probabile (qualità dei dati di addestramento), l'e-mail di Convera, la
+chat sul file inviato per errore. Il memo al CEO va scritto in \textbf{linguaggio semplice}: sembra
+banale, ma nella realtà il consiglio non capisce i termini tecnici.
+\begin{itemize}
+  \item \textbf{Ruolo AI Act}: Lumiera era deployer, ma ha messo il proprio marchio sul chatbot e ne ha
+    cambiato la finalità facendolo diventare ad alto rischio (selezione dei candidati): è la
+    ``trappola'' dell'art.~25, ed è \textbf{provider}.
+  \item \textbf{Ruolo GDPR}: resta \textbf{titolare}, perché la finalità, assistenza clienti o selezione, è
+    comunque sua: informativa, privacy by design e by default restano a suo carico.
+  \item \textbf{L'e-mail di Convera} è corretta: il provider originario che nel contratto ha vietato l'uso ad
+    alto rischio non ha nemmeno l'obbligo di assistere chi viola il divieto. Senza la clausola~2.3 Convera
+    non sarebbe comunque più provider, ma dovrebbe cooperare e fornire la documentazione tecnica. Per
+    questo è ``molto, molto importante'' che i provider inseriscano questa clausola. Michele la presenta
+    come una modifica recente dell'AI Act.
+  \item \textbf{Conseguenze}: sanzioni GDPR (fino a 20 milioni o 4\%) e AI Act, su due binari paralleli.
+  \item \textbf{Comunicazioni}: c'è un \textbf{incidente grave} (lettera~(c), diritto antidiscriminatorio),
+    da segnalare; tutti lo hanno colto. C'è anche un \textbf{data breach}: violazione della riservatezza.
+    Si valuta la severità con il metodo ENISA. Per Michele la notifica era dovuta (candidati vulnerabili,
+    dati sanitari), ma è difendibile anche la tesi opposta: dati comunicati a una sola persona, nota, che
+    ha cancellato il file. Conta motivare.
+\end{itemize}
+
+\subsection{Che cos'è il DORA}
+Un'altra sigla da Bruxelles, dove ``prima pensano all'acronimo e poi alla legge''. \textbf{Regolamento
+(UE) 2022/2554}, direttamente applicabile, accompagnato dalla Direttiva (UE) 2022/2556 che adegua le
+direttive di settore. In vigore dal \textbf{16/1/2023}, applicabile dal \textbf{17/1/2025}: a differenza
+dell'AI Act è tutto già applicabile. Molte regole tecniche, comprese quelle sugli incidenti, stanno negli
+\textbf{atti di livello~2} (RTS e ITS) preparati dalle autorità europee di settore (EBA, ESMA, EIOPA) e
+adottati dalla Commissione: diritto derivato, che nasce da una delega del regolamento senza ripassare dal
+procedimento legislativo (excursus su diritto primario e derivato ``non importante''). In Italia il
+\textbf{D.lgs.~10 marzo 2025, n.~23} designa le autorità competenti, una per sottosettore:
+\textbf{Banca d'Italia} (banche), \textbf{CONSOB}, \textbf{IVASS} (assicurazioni), \textbf{COVIP}, e fissa
+le sanzioni nazionali.
+
+\subsection{Il problema e il concetto}
+Tre problemi: regole frammentate in 27 Stati; finanza che ``gira'' sull'ICT (pagamenti elettronici: un
+guasto blocca la spesa e le bollette); dipendenza da pochi fornitori, invisibili ai supervisori. La
+risposta: un'unica disciplina per tutto il settore e, per la prima volta, la vigilanza UE diretta sui
+fornitori ICT critici. La \textbf{resilienza operativa digitale} è la capacità di un'entità finanziaria di
+mantenere i servizi, da sola o tramite i fornitori, costruendo, testando e rivedendo la propria sicurezza
+ICT, \emph{anche mentre le cose vanno male}. Il DORA dà per scontato che gli incidenti capiteranno: Michele
+racconta di non aver mai visto tanti attacchi ai suoi clienti come tra settembre e novembre, con un picco a
+metà novembre, e definisce il DORA anche una strategia di difesa. L'entità risponde anche di ciò che
+esternalizza.
+
+\subsection{Pilastri e mappa delle norme}
+Cinque pilastri più uno: gestione del rischio ICT (il cerchio più grande, che contiene gli altri), gestione
+e segnalazione degli incidenti, test di resilienza, rischio da terzi, sorveglianza dei fornitori critici, e
+la condivisione volontaria delle informazioni (``meno importante per il corso''). Una slide colloca il DORA
+tra NIS2, GDPR, direttiva CER (resilienza fisica; non studiata nel corso), Cybersecurity Act, CRA e AI Act.
+Con la NIS2: norma orizzontale contro norma verticale; dove il DORA ha regole equivalenti su rischio ICT e
+incidenti, si applica il DORA (\textbf{lex specialis}, la specie contro il genere). Il GDPR invece corre in
+parallelo: i data breach si notificano comunque al Garante.
+
+\subsection{Ambito, proporzionalità, governance}
+Tutto il settore finanziario: banche e pagamenti, investimenti e mercati, gestione del risparmio,
+assicurazioni e fondi pensione, cripto-attività (i CASP del MiCA hanno obblighi propri e anche DORA),
+agenzie di rating; più i fornitori ICT. Le esclusioni dipendono da dimensione e tipo di entità. Vale la
+\textbf{proporzionalità}: non si chiedono a una startup le misure di una banca. Il \textbf{rischio ICT}
+riguarda la sicurezza dei sistemi \emph{o dei servizi che supportano}: non solo perdita di dati, ma
+continuità del servizio. È una responsabilità del \textbf{consiglio}, che non può delegarla all'IT: approva
+strategia e tolleranza al rischio, deve formarsi, e i suoi membri possono rispondere
+\textbf{personalmente}, con sanzioni pecuniarie o interdittive.
+
+\subsection{Quadro e ciclo di gestione del rischio ICT}
+Strategie, policy, procedure e strumenti; una \textbf{funzione di controllo indipendente} (per esempio il
+CISO, ``molto sottolineato'' dal DORA); tre linee di difesa (IT, CISO, audit interno, con il consiglio sopra)
+perché l'IT non può scrivere, rivedere e controllare da solo la propria strategia ``parlando con se
+stessa''. Riesame periodico e \textbf{imparare dagli errori}, documentando correzioni e prove. Il ciclo in
+otto passi: sistemi, identificazione, protezione, rilevazione, risposta e ripristino, backup, apprendimento,
+comunicazione (piani di comunicazione di crisi). RTO e RPO ``li conoscete meglio di me''.
+
+\subsection{Test di resilienza}
+Programma di test basato sul rischio, eseguito da parti indipendenti: i terzi danno più garanzie di
+indipendenza, ma accedono ai dati e servono contratti e tutele GDPR. Le debolezze trovate vanno corrette e
+documentate, non nascoste: i test servono a quello.
+
+\subsection{Rischio da terzi e contratti}
+Per esperienza di Michele, quasi sempre il data breach nasce nei sistemi di un fornitore, ma a notificare
+è il cliente. Il DORA fissa la \textbf{piena responsabilità} dell'entità (``l'avevo esternalizzato, non ne
+sapevo niente'' non è una difesa), una strategia sui fornitori, un \textbf{registro} di tutti gli accordi
+ICT, con quelli critici o importanti evidenziati, da dare all'autorità; la valutazione del fornitore prima
+di firmare; diritti di recesso; \textbf{strategie di uscita} contro il vincolo commerciale (cambiare
+fornitore non può fermare i servizi). Il \textbf{rischio di concentrazione}: se centinaia di banche usano lo
+stesso cloud, un guasto diventa sistemico. Ogni contratto contiene clausole obbligatorie (servizi e
+subappalto, luoghi, sicurezza dei dati, restituzione dei dati, livelli di servizio, assistenza negli
+incidenti, cooperazione con le autorità, recesso e formazione). In senso stretto riguardano i fornitori di
+funzioni critiche o importanti, ma banche e assicurazioni le mettono in tutti i contratti ICT per
+prudenza.
+
+\subsection{L'effetto domino e i fornitori critici}
+I fornitori ICT non critici non sono soggetti al DORA, ma lo subiscono attraverso i contratti: accettano
+clausole, audit anche in loco, assistenza negli incidenti, test, trasparenza e uscita. Michele racconta di
+clienti che chiedono ``perché devo rispettare il DORA se non sono una banca?'': per questo. È il vero scopo
+del regolamento: ripulire tutta la catena. I \textbf{fornitori ICT terzi critici} (CTPP) invece sono
+designati dalle ESA (primo elenco del 18/11/2025, 19 fornitori: cloud come AWS, Google, Microsoft e grandi
+fornitori di software finanziario) e vigilati direttamente da una ESA capofila, con penalità di mora. Da
+ricordare: \textbf{diretto} su entità finanziarie e fornitori critici, \textbf{indiretto} su tutta la
+catena.
+
+\subsection{Incidenti: definizioni e processo}
+Dopo la pausa: ogni norma studiata ha una parte sugli incidenti, perché ``gli incidenti capitano'' e vanno
+gestiti e segnalati. Il DORA riguarda solo incidenti \textbf{ICT} (un data breach GDPR può anche non
+esserlo). L'incidente ICT colpisce disponibilità, \textbf{autenticità}, integrità o riservatezza dei dati,
+\textbf{o i servizi}: può esserci incidente senza dati toccati, se il servizio si ferma. L'incidente
+\textbf{grave} ha un impatto elevato sui sistemi che supportano \textbf{funzioni critiche o importanti}
+(CIF), cioè funzioni la cui interruzione comprometterebbe in modo rilevante risultati, solidità o
+continuità dei servizi, o il rispetto delle condizioni di autorizzazione. Ogni entità definisce e registra
+le proprie. Il processo di gestione degli incidenti fa parte del quadro di gestione del rischio:
+indicatori di allerta, registrazione e classificazione per priorità e gravità, ruoli, comunicazione,
+escalation al vertice almeno per gli incidenti gravi, risposta.
+
+\subsection{Quando un incidente è grave}
+Si notificano \textbf{solo gli incidenti gravi}, all'autorità competente (per una banca, la Banca d'Italia).
+Due condizioni: (1) sono stati colpiti \textbf{servizi critici}, quelli che supportano funzioni critiche o
+importanti o servizi finanziari autorizzati o vigilati; \textbf{e} (2a) c'è stato un accesso malevolo
+riuscito e non autorizzato ai sistemi che può portare a perdita di dati, \textbf{oppure} (2b) sono superate
+almeno \textbf{due} soglie tra clienti e transazioni, reputazione, durata e indisponibilità, diffusione
+geografica, perdita di dati, impatto economico (diagramma delle ESA, consultazione di gennaio 2024).
+Esempio: l'app di una banca usata da 1,2 milioni di clienti in Italia e Austria si ferma per 5 ore di lunedì
+per un aggiornamento difettoso del fornitore; 160.000 clienti non possono pagare, i giornali ne parlano,
+nessun dato perso. Servizio critico (pagamenti autorizzati e vigilati) e quattro soglie superate (clienti,
+durata, geografia, reputazione): incidente grave, da notificare, e i clienti vanno informati.
+
+\subsection{Scadenze e destinatari}
+\begin{enumerate}
+  \item \textbf{Notifica iniziale}: il prima possibile, entro \textbf{4 ore dalla classificazione} come grave
+    e non oltre \textbf{24 ore dalla conoscenza}. Se la classificazione arriva dopo le 24 ore, restano 4 ore
+    da quel momento (risposta a una domanda). Contenuto minimo: che cosa è successo, quando è stato
+    rilevato, quali criteri lo rendono grave, prima stima dell'impatto.
+  \item \textbf{Relazione intermedia}: entro \textbf{72 ore dalla notifica iniziale}, non dalla
+    classificazione né dalla conoscenza (``erano molto entusiasti di complicare la vita alle entità''),
+    anche se nulla è cambiato; aggiornata quando la situazione cambia e comunque al ripristino; l'autorità
+    può chiedere aggiornamenti in qualsiasi momento.
+  \item \textbf{Relazione finale}: entro \textbf{un mese dalla relazione intermedia} (o dal suo ultimo
+    aggiornamento): causa, tempi, risoluzione, costi e perdite, che interessano a un'autorità di settore.
+\end{enumerate}
+I clienti i cui interessi finanziari sono colpiti vanno informati \textbf{senza ingiustificato ritardo},
+come gli interessati nel GDPR quando il rischio è elevato. Notifica \textbf{volontaria} di incidenti non
+gravi e di minacce significative; la segnalazione si può affidare a un terzo, ma la responsabilità resta.
+In Italia il D.lgs.~23/2025 obbliga banche e infrastrutture di mercato a notificare anche il \textbf{CSIRT
+Italia}, perché le autorità di settore non sono autorità di cybersicurezza. Le autorità poi condividono a
+livello nazionale ed europeo (``non dovete saperlo''). Tutto il percorso va \textbf{documentato per
+iscritto}, come la registrazione dei data breach nel GDPR: accountability. E se il servizio è un sistema di
+IA, va valutato anche come incidente grave dell'AI Act. Michele attende la piattaforma unica di notifica
+UE proposta con il Digital Omnibus.
+
+\subsection{Condivisione, vigilanza, sanzioni}
+Condivisione di informazioni sulle minacce tra entità e tra autorità. Sanzioni ``molto alte, più alte del
+GDPR'': a voce Michele dice fino al \textbf{10\% del fatturato annuo}; le slide dicono che sono gli Stati a
+fissarle, applicabili anche ai membri dell'organo di gestione, e che in Italia il decreto prevede sanzioni
+calcolate sul fatturato. In chiusura: nelle prossime lezioni un ripasso di tutte le norme; all'esame
+servono i concetti e le connessioni tra le norme, non gli articoli.
+
+\section{Domande aperte e punti da verificare}
+\begin{verifica}
+\begin{itemize}
+  \item Sanzioni DORA ``fino al 10\% del fatturato'': detto a voce, non nelle slide. Da verificare nel
+    D.lgs.~23/2025 (sanzioni per settore).
+  \item Sanzioni AI Act nel caso del laboratorio: a voce ``35 milioni o 3\%''; per gli obblighi del provider
+    il massimo è \textbf{15 milioni o 3\%} (Sezione~\ref{sec:aiact-sanzioni}), i 35 milioni o 7\% sono per le
+    pratiche vietate.
+  \item La regola per cui il provider originario non deve cooperare se ha escluso per contratto l'uso ad
+    alto rischio è presentata come novità dell'ultima modifica; era già nel testo originario
+    dell'art.~25(2).
+  \item Slide DORA 6, 10, 13 e 38 non viste nei fotogrammi; da recuperare dal portale.
+\end{itemize}
+\end{verifica}

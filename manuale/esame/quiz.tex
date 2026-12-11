@@ -470,8 +470,8 @@ About the relationship between CSA and CRA. \textbf{Select the WRONG statement.}
 \section{NIS2 e DORA}
 
 \begin{nota}
-NIS2 trattata a lezione il 13/11 e il 16/11/2026; DORA non ancora (al 25/11/2026): per DORA le domande si
-basano sull'appello precedente e sull'inquadramento del Capitolo~\ref{cap:dora}.
+NIS2 trattata a lezione il 13/11 e il 16/11/2026, DORA il 7/12/2026. Le prime due domande DORA ricostruiscono
+l'appello precedente; le altre si basano sulle slide e sulla lezione del 7/12 (Capitolo~\ref{cap:dora}).
 \end{nota}
 
 \begin{domanda}[NIS2 -- \rif{2026-11-13}{13/11}]\label{q:nis2-incidente}
@@ -591,6 +591,61 @@ A cloud provider suffers a global outage with no evidence of malicious activity.
   \item it can be a significant incident under Implementing Regulation (EU) 2024/2690, and each NIS2
     customer must assess its own incident against its own expected service levels;
   \item it must be notified to the CSIRT of every Member State where customers are located.
+\end{opzioni}
+\end{domanda}
+
+\begin{domanda}[DORA, pilastri -- \rif{2026-12-07}{07/12}]\label{q:dora-pilastri}
+Which of the following is \textbf{not} one of the pillars of DORA?
+\begin{opzioni}
+  \item ICT risk management;
+  \item digital operational resilience testing;
+  \item personal data protection impact assessment;
+  \item management of ICT third-party risk.
+\end{opzioni}
+\end{domanda}
+
+\begin{domanda}[DORA, incidente grave -- \rif{2026-12-07}{07/12}]\label{q:dora-major}
+An ICT-related incident at a bank affects a service supporting a critical function. There was no malicious
+access. The incident is \emph{major} under DORA if:
+\begin{opzioni}
+  \item personal data were involved, regardless of anything else;
+  \item at least two of the other materiality thresholds (clients, reputation, duration, geography, data
+    losses, economic impact) are met;
+  \item the bank's ICT provider caused it;
+  \item it lasted more than one hour.
+\end{opzioni}
+\end{domanda}
+
+\begin{domanda}[DORA, scadenze -- \rif{2026-12-07}{07/12}]\label{q:dora-finale}
+Under DORA, the final report on a major ICT-related incident is due:
+\begin{opzioni}
+  \item within 72 hours of awareness;
+  \item within one month of the incident;
+  \item within one month of the intermediate report (or of its latest update);
+  \item only if the authority requests it.
+\end{opzioni}
+\end{domanda}
+
+\begin{domanda}[DORA, fornitori -- \rif{2026-12-07}{07/12}]\label{q:dora-fornitori}
+A software house that is not a critical ICT third-party provider supplies an Italian insurance company.
+\textbf{Select the WRONG statement.}
+\begin{opzioni}
+  \item The insurer remains fully responsible for DORA compliance even if it outsources ICT services.
+  \item The software house is reached by DORA indirectly, through the mandatory clauses in its contract.
+  \item The software house is directly overseen by a Lead Overseer among the ESAs.
+  \item The insurer must keep a register of information on its ICT contractual arrangements.
+\end{opzioni}
+\end{domanda}
+
+\begin{domanda}[DORA, autorità -- \rif{2026-12-07}{07/12}]\label{q:dora-autorita}
+An Italian bank suffers a major ICT-related incident that also exposes customers' personal data. Which
+statement is correct?
+\begin{opzioni}
+  \item It reports only to the ACN under NIS2, which covers DORA as well.
+  \item It reports to its DORA competent authority (Banca d'Italia), also notifies CSIRT Italia as required
+    by the Italian DORA decree, and separately notifies the Garante under the GDPR within 72 hours.
+  \item The DORA report to Banca d'Italia also discharges the GDPR notification.
+  \item It reports to IVASS, the authority for all financial entities.
 \end{opzioni}
 \end{domanda}
 
@@ -842,6 +897,17 @@ After reporting a serious incident, the provider \textbf{must not}:
 \end{opzioni}
 \end{domanda}
 
+\begin{domanda}[AI Act, Lab~6 -- \rif{2026-12-04}{04/12}]\label{q:ai-lab6}
+A retailer licenses a customer-service chatbot whose licence forbids high-risk uses, puts its own brand on it
+and uses it to screen job applicants. \textbf{Select the WRONG statement.}
+\begin{opzioni}
+  \item Under the AI Act the retailer becomes the provider of a high-risk AI system.
+  \item Under the GDPR the retailer remains the controller of the candidates' data.
+  \item The original provider must hand over the technical documentation the retailer needs as new provider.
+  \item A serious incident caused by discriminatory scoring must be reported by the retailer.
+\end{opzioni}
+\end{domanda}
+
 % =====================================================================
 \section{Tempistiche trasversali}
 
@@ -962,6 +1028,16 @@ About ``72 hours'' in EU law. \textbf{Select the WRONG statement.}
   \sol{q:nis2-cloud}{c} L'incidente non richiede un atto malevolo; il fornitore notifica nello Stato
     dello stabilimento principale (art.~26); il cliente fa la propria valutazione e, se significativo,
     la propria notifica.
+  \sol{q:dora-pilastri}{c} La protezione dei dati è materia del GDPR; i pilastri DORA sono rischio ICT,
+    incidenti, test, rischio da terzi, sorveglianza dei fornitori critici (più la condivisione).
+  \sol{q:dora-major}{b} Servizi critici colpiti \emph{e}, in alternativa all'accesso malevolo riuscito, almeno
+    due soglie di rilevanza. I dati personali da soli non bastano (e attivano il GDPR, non il DORA).
+  \sol{q:dora-finale}{c} Notifica iniziale 4~h/24~h, intermedia 72~h dalla notifica iniziale, finale un mese
+    dalla relazione intermedia (slide del 7/12).
+  \sol{q:dora-fornitori}{c} La vigilanza diretta di un'ESA capofila riguarda solo i fornitori ICT terzi
+    \emph{critici} designati; gli altri sono raggiunti tramite i contratti (``effetto domino'').
+  \sol{q:dora-autorita}{b} Per un'entità finanziaria vale il DORA (lex specialis), non la NIS2; autorità di
+    settore (per le banche Banca d'Italia) più CSIRT Italia per il D.lgs.~23/2025; il GDPR corre in parallelo.
   \sol{q:ai-ruoli}{d} La start-up USA sviluppa e dà il proprio marchio: è provider e, non essendo
     stabilita nell'UE, deve nominare un rappresentante autorizzato (art.~22). Il rivenditore italiano è il
     primo a immettere sul mercato UE un sistema con marchio extra-UE: importatore. Il negozio lo usa sotto
@@ -1024,5 +1100,8 @@ About ``72 hours'' in EU law. \textbf{Select the WRONG statement.}
   \sol{q:ai-lexspecialis}{b} Per i sistemi dell'Allegato~III in settori con obblighi equivalenti (DORA, NIS2) l'AI
     Act chiede solo la lettera~(c): lex specialis.
   \sol{q:ai-prove}{c} Regola delle prove dell'art.~73(6): prima si informa l'autorità, poi si modifica il sistema.
+  \sol{q:ai-lab6}{c} Marchio e nuova finalità ad alto rischio rendono il dettagliante provider (art.~25); per il
+    GDPR resta titolare. Il provider originario che ha vietato l'uso ad alto rischio non ha l'obbligo di
+    cooperare (caso Convera, Lab~6).
   \sol{q:72h}{c} Le 72 ore di DORA decorrono dalla notifica iniziale, non dalla consapevolezza.
 \end{description}

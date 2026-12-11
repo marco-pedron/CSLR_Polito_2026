@@ -66,7 +66,7 @@ CSLR_Polito_2026/
 
 ## Copertura attuale
 
-21 lezioni, dal 21/09 al 30/11/2026, tutte nel diario, inclusi i 5 laboratori.
+23 lezioni, dal 21/09 al 07/12/2026, tutte nel diario, inclusi i 6 laboratori.
 
 | Data | Argomento |
 |---|---|
@@ -89,14 +89,17 @@ CSLR_Polito_2026/
 | 23/11 | AI Act (I): il regolamento in sintesi; avvisi su calendario ed esame |
 | 27/11 | AI Act (II): art. 25, autorità e calendario; obblighi di provider e deployer nell'alto rischio, FRIA e DPIA |
 | 30/11 | AI Act (III): correzione di Banca Aurora; cybersicurezza (art. 15, presunzioni di conformità); incidenti gravi (art. 73), termini, regimi di settore, dovere di allarme del deployer |
+| 04/12 | Lab 6: AI Act e GDPR (caso Talent Assistant), individuale; correzione dell'esercizio TalentScore |
+| 07/12 | Correzione del Lab 6; DORA: resilienza operativa digitale, governance e rischio ICT, test, terze parti e fornitori critici, incidenti gravi e tre scadenze |
 
 Il capitolo NIS2 integra le due lezioni (13/11 e 16/11) e le slide NIS2 ufficiali, compreso il caso del disservizio Microsoft 365 e la tassonomia ACN degli incidenti (IS-1…IS-4); il capitolo CSA è rivisto
 sulle slide ufficiali e include il caso dell'ospedale. Il capitolo AI Act segue le slide delle lezioni 1, 2 e 3 (testo
 modificato dal Reg. 2026/1744) e le lezioni del 23/11, del 27/11 e del 30/11: regime dell'alto rischio (obblighi di
 provider e deployer, FRIA), cybersicurezza (art. 15) e incidenti gravi (art. 73), con l'esercizio TalentScore per il
-laboratorio del 4/12. Il Lab 5
-ha uno svolgimento dei redattori, in attesa della soluzione ufficiale. DORA non è ancora stato trattato a lezione: il
-suo capitolo contiene per ora un inquadramento, quasi tutto in riquadri `integrazione`.
+laboratorio del 4/12. Il capitolo DORA segue le slide e la lezione del 7/12 (incidente grave, soglie di rilevanza,
+scadenze 4 h/24 h, 72 h, 1 mese; clausole contrattuali; fornitori critici). Il Lab 6 (Talent Assistant) riporta la
+correzione in aula e uno svolgimento dei redattori; il Lab 5 ha uno svolgimento dei redattori, in attesa della
+soluzione ufficiale.
 
 ## Come compilare
 

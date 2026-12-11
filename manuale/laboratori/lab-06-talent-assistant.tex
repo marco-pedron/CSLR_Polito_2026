@@ -1,0 +1,190 @@
+% =====================================================================
+\chapter{Lab 6 -- AI Act e GDPR: il caso Talent Assistant}
+\label{lab:06}
+% =====================================================================
+
+\begin{nota}[Fonte]
+Laboratorio di venerdì 4/12/2026, individuale, in aula e online (Capitolo~\ref{lez:2026-12-04}); correzione
+in aula all'inizio della lezione del 7/12 (Capitolo~\ref{lez:2026-12-07}). Testo del caso: \emph{AI Act Lab
+-- The ``Talent Assistant'' case} (tre pagine), letto dai fotogrammi della registrazione del 7/12. Il caso è
+inventato; le norme sono reali. Non c'è una soluzione ufficiale scritta: la correzione riporta ciò che
+Michele ha detto in aula, lo svolgimento completo dei redattori è nel riquadro viola.
+\end{nota}
+
+% ---------------------------------------------------------------------
+\section{Istruzioni}
+\begin{itemize}
+  \item Leggere il fascicolo (fatti e sei estratti di documenti).
+  \item Si è il \textbf{compliance officer di Lumiera Retail S.p.A.}; è \textbf{giovedì 4 maggio 2029, ore
+    9:00}.
+  \item Preparare i due elaborati descritti in fondo; lavoro \textbf{individuale}, con il testo consolidato
+    dell'AI Act, il GDPR e i materiali del corso.
+  \item Un unico file Word a Michele, per e-mail, entro la fine del laboratorio (circa un'ora).
+\end{itemize}
+
+% ---------------------------------------------------------------------
+\section{I fatti}
+\textbf{Lumiera Retail S.p.A.} è un'azienda di abbigliamento con sede a Milano, 180 negozi in Italia e circa
+6.000 dipendenti; ogni anno assume circa 2.000 commessi stagionali. A \textbf{gennaio 2028} compra una
+licenza di \textbf{HelpMate}, chatbot di assistenza clienti di \textbf{Convera Ltd} (Dublino), e lo usa sul
+sito per rispondere su ordini, resi e orari dei negozi. A fine 2028, a corto di selezionatori per la
+stagione primaverile, il team HR Innovation decide di \textbf{riusare HelpMate per le assunzioni}.
+
+\section{I documenti}
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.6cm} X}
+\toprule
+\textbf{Documento} & \textbf{Contenuto} \\ \midrule
+1. Licenza HelpMate (15/1/2028) & 2.1 finalità: risposte automatiche ai \emph{clienti} su sito e app.
+  \textbf{2.3 uso consentito}: vietato usare HelpMate o i suoi output per decisioni su lavoro, merito
+  creditizio, istruzione, servizi pubblici o altri usi ad alto rischio ai sensi dell'AI Act. 9.1: per i dati
+  trattati con HelpMate Convera è \textbf{responsabile del trattamento}. \\
+2. Nota interna HR (12/12/2028) & Progetto ``Lumiera Talent Assistant'', avvio 10/1/2029: HelpMate
+  \textbf{riaddestrato} dalla console su 40.000 candidature 2019--2028 etichettate assunto/non assunto; il
+  chatbot dialoga con i candidati nella pagina ``Lavora con noi'', raccoglie CV e risposte e dà un
+  \textbf{punteggio da 1 a 100}; sotto 40 \textbf{scarto automatico} con e-mail standard in pochi minuti,
+  senza revisione HR; presentato come ``Lumiera Talent Assistant'' \textbf{con il logo Lumiera};
+  nell'informativa una frase: ``potremmo usare strumenti automatizzati a supporto della selezione''. \\
+3. Sindacato (mar.~2/5/2029, 10:12) & Decine di donne candidate come commesse a Milano, Torino e Napoli
+  scartate in pochi minuti; quasi tutte avevano scritto in chat di avere figli piccoli o di essere
+  rientrate dalla maternità. Dodici esempi con screenshot; chiesti spiegazioni urgenti e un incontro. \\
+4. Riepilogo HR Analytics (gio.~4/5/2029, 8:30) & 10/1--3/5/2029: 9.800 candidature, 2.700 scartate in
+  automatico, tutte per lavori in Italia. Chi cita figli, esigenze di cura o maternità: punteggio medio
+  31, scarto 82\%; gli altri: 58 e 21\%. Causa probabile: nei dati storici i responsabili dei negozi
+  assumevano di rado chi aveva poca disponibilità serale o nel weekend o interruzioni di carriera; il
+  modello ha imparato a penalizzarle, e riguardano soprattutto \textbf{donne con figli piccoli}. Le chat
+  contengono spesso dettagli su figli e talvolta su \textbf{gravidanza o salute}; dati sul cloud UE di
+  Convera, nessuna intrusione rilevata. Il sistema è \textbf{ancora attivo} (circa 80 candidature al
+  giorno). \\
+5. Ufficio legale Convera (4/5/2029, 8:50) & È una \textbf{configurazione di Lumiera}; la clausola~2.3
+  vieta l'uso per l'impiego; Convera non ne risponde e \textbf{non fornirà documentazione né
+  assistenza}; chiede conferma che l'uso HR cesserà. \\
+6. Chat interna HR (3/5, 18:05 -- 4/5, 8:20) & Alle 17:40 del 3/5 l'assistente HR ha mandato l'export
+  Excel dei candidati scartati all'indirizzo sbagliato: Marco Ferri di TempWork, agenzia con cui Lumiera
+  non lavora più. Il file: \textbf{140 candidati}, nome, e-mail, telefono, negozio, punteggio e note delle
+  chat; \textbf{9 note} citano gravidanza o salute; \textbf{nessuna password}. Alle 8:05 del 4/5 Ferri
+  risponde di averlo aperto, di non averlo inoltrato e di averlo cancellato da posta e cestino; la
+  risposta è girata all'ufficio legale. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Gli elaborati}
+\begin{description}
+  \item[Elaborato 1 -- Memo al CEO (massimo una pagina).] In \textbf{linguaggio semplice}: la posizione di
+    Lumiera rispetto ad AI Act e GDPR e che cosa va fatto, con conclusioni motivate e le norme pertinenti. Il
+    CEO è preoccupato soprattutto dei \textbf{ruoli} di Lumiera. Punti minimi: che cosa è successo; ruolo di
+    Lumiera per AI Act e GDPR, e perché; possibili conseguenze legali e azioni.
+  \item[Elaborato 2 -- Comunicazioni alle autorità.] Scrivere ogni comunicazione che si ritiene
+    \textbf{giuridicamente dovuta}, pronta da inviare, spiegando perché e con il termine. Se si conclude che
+    una comunicazione non è dovuta, spiegarlo nel memo. Contenuto obbligatorio: dalle slide e dagli articoli.
+\end{description}
+
+% ---------------------------------------------------------------------
+\section{La correzione in aula (7/12)}
+\label{sec:lab06-correzione}
+
+\paragraph{Ruoli.} Per l'AI Act Lumiera era \textbf{deployer} di un sistema non ad alto rischio (assistenza
+clienti). Facendo due cose, il proprio marchio sul chatbot e una nuova finalità che lo rende ad alto rischio
+(selezione dei candidati, Allegato~III, punto~4(a)), è diventata \textbf{provider} (art.~25; Sezione~\ref{sec:aiact-ruoli}).
+Per il GDPR il ruolo \textbf{non cambia}: Lumiera era ed è \textbf{titolare}, perché la finalità, quale che
+sia, è sua; restano suoi informativa, privacy by design e by default.
+
+\paragraph{Convera.} La sua e-mail è corretta: avendo vietato per contratto l'uso ad alto rischio, Convera non
+è più provider e non deve nemmeno assistere Lumiera. Senza la clausola~2.3 non sarebbe comunque provider, ma
+dovrebbe cooperare e fornire la documentazione tecnica per gli obblighi del nuovo provider. Lezione pratica
+per chi fornisce IA: inserire sempre il divieto di usi ad alto rischio se il prodotto non lo è.
+
+\paragraph{Conseguenze.} Sanzioni GDPR (fino a 20 milioni o 4\% del fatturato mondiale) e AI Act, su due
+binari paralleli: la sanzione del Garante non esclude quella dell'autorità AI Act.
+
+\paragraph{Comunicazioni.} Tutti hanno riconosciuto l'\textbf{incidente grave} dell'AI Act: violazione di
+obblighi a tutela dei diritti fondamentali (diritto antidiscriminatorio), da segnalare. Il file inviato a
+TempWork è un \textbf{data breach} GDPR (violazione della riservatezza). Poi si valuta la severità con il
+metodo ENISA: per Michele la notifica era dovuta (candidati, interessati vulnerabili nel contesto lavorativo;
+dati sanitari), ma una tesi difensiva è accettabile (un solo destinatario, noto, che ha cancellato il file),
+purché motivata. Per una risposta ``perfetta'': le due norme, le due autorità, se notificare e perché.
+Citare gli articoli non serve.
+
+\begin{esame}
+Il caso è il modello della domanda aperta: norme applicabili, ruoli, conseguenze, comunicazioni con
+destinatari e termini, e soprattutto il \textbf{perché}. Le date del caso servono a calcolare le scadenze di
+AI Act e GDPR.
+\end{esame}
+
+% ---------------------------------------------------------------------
+\section{Svolgimento dei redattori}
+\label{sec:lab06-svolgimento}
+
+\begin{integrazione}[memo al CEO: traccia]
+\begin{enumerate}
+  \item \textbf{Che cosa è successo.} Abbiamo trasformato il chatbot clienti in uno strumento che scarta da
+    solo i candidati. Ha imparato dalle nostre assunzioni passate a penalizzare chi ha figli piccoli o
+    interruzioni di carriera, cioè soprattutto donne: 2.700 scarti automatici, molti probabilmente
+    discriminatori. Il sistema è ancora attivo. In più un file con i dati di 140 candidati scartati, alcuni
+    con informazioni su gravidanza e salute, è finito per errore a un'agenzia esterna.
+  \item \textbf{AI Act: siamo diventati il ``fabbricante''.} Un sistema che seleziona il personale è ad alto
+    rischio. Mettendoci il nostro marchio e cambiandone l'uso, per la legge ne siamo il \emph{provider}, con
+    tutti gli obblighi: gestione dei rischi, qualità dei dati, supervisione umana, documentazione,
+    valutazione della conformità, marcatura CE, registrazione nella banca dati UE. Non ne abbiamo rispettato
+    nessuno. Convera non ci deve assistenza, perché la licenza vietava questo uso. Anche come datori di
+    lavoro (\emph{deployer}) dovevamo informare i lavoratori e i loro rappresentanti prima di usare il
+    sistema (art.~26(7)), e i candidati devono sapere che parlano con un'IA (art.~50(1)).
+  \item \textbf{GDPR: siamo titolari}, come prima. Problemi: decisioni interamente automatizzate con effetti
+    significativi senza intervento umano (art.~22), informativa insufficiente (artt.~13--14), dati sanitari
+    raccolti in chat (art.~9), probabile DPIA mancante (art.~35), principio di minimizzazione.
+  \item \textbf{Rischi.} Sanzioni AI Act fino a 15 milioni o 3\% per gli obblighi dell'alto rischio; GDPR
+    fino a 20 milioni o 4\%; azioni dei candidati e del sindacato per discriminazione; danno reputazionale.
+  \item \textbf{Azioni immediate.} Sospendere lo scarto automatico oggi (o tutto il sistema); revisione
+    umana delle 2.700 candidature scartate; segnalazione dell'incidente grave all'autorità; valutazione e
+    notifica del data breach al Garante; registro delle violazioni (art.~33(5)); conferma scritta di
+    cancellazione da TempWork; risposta e incontro con il sindacato; conferma a Convera della cessazione
+    dell'uso; scegliere se rifare il progetto da provider in regola o comprare un sistema già conforme.
+\end{enumerate}
+\end{integrazione}
+
+\begin{integrazione}[le due comunicazioni]
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.4cm} X X}
+\toprule
+ & \textbf{AI Act, art.~73} & \textbf{GDPR, art.~33} \\ \midrule
+Evento & Incidente grave: malfunzionamento (output distorti appresi dai dati), nesso diretto (scarto
+  automatico), danno lettera~(c): discriminazione indiretta per sesso e genitorialità (Dir.~2006/54/CE;
+  Carta, artt.~21 e~23) &
+  Violazione della riservatezza: file non cifrato a un destinatario non autorizzato \\
+Chi segnala & Lumiera come provider (non Convera) & Lumiera come titolare \\
+A chi & Autorità di vigilanza del mercato italiana (ACN); l'autorità informa gli organismi per i diritti
+  fondamentali & Garante per la protezione dei dati personali \\
+Da quando & Conoscenza: \textbf{2/5, 10:12} (lettera del sindacato con esempi); nesso ragionevolmente
+  probabile già allora, confermato il \textbf{4/5, 8:30}. Segnalare \textbf{subito}, quindi il 4/5, e
+  comunque entro 15 giorni dalla conoscenza (\textbf{17/5}). Non è violazione diffusa (solo Italia) &
+  Consapevolezza: \textbf{3/5, 18:12--18:15} (l'assistente si accorge dell'errore e verifica il
+  contenuto). Termine: \textbf{6/5, circa 18:15}, 72 ore che corrono anche nel fine settimana \\
+Severità & Non serve: basta la definizione, non ci sono soglie &
+  ENISA: dati sanitari e di candidati, identificabilità piena (nome, e-mail, telefono); attenuanti: un
+  solo destinatario noto, file cancellato. Rischio non improbabile $\to$ notifica (tesi di Michele);
+  comunicazione agli interessati (art.~34) solo se il rischio è elevato, qui difficile da sostenere \\
+Contenuto & Chi segnala; sistema; evento, danno e lettera; nesso; misure già adottate (sospensione,
+  revisione umana); informazioni ai deployer (qui coincidono); segnalazione anche incompleta, poi
+  indagine senza alterare il sistema prima di aver informato l'autorità &
+  Natura della violazione, categorie e numero approssimativo di interessati e registrazioni (140; 9 con
+  dati sanitari), DPO, conseguenze probabili, misure adottate e proposte; notifica anche per fasi \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\end{integrazione}
+
+\begin{integrazione}[trappole]
+\begin{itemize}
+  \item Lo scarto discriminatorio in sé \textbf{non è un data breach}: non c'è violazione della sicurezza.
+    È un problema GDPR di liceità (artt.~5, 9, 22), ma la notifica dell'art.~33 riguarda solo il file.
+  \item Non è un caso NIS2 né DORA: Lumiera è un dettagliante di abbigliamento.
+  \item Convera non segnala nulla: non è più provider di questo sistema. Resta responsabile del trattamento
+    per i dati che ospita, ma non c'è stata alcuna intrusione nei suoi sistemi.
+  \item Il deployer non va ``avvisato'': Lumiera è provider e deployer insieme.
+  \item Non tutti i sistemi di selezione automatica sono pratiche vietate: questo è alto rischio, non
+    social scoring.
+\end{itemize}
+\end{integrazione}

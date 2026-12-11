@@ -33,12 +33,18 @@ CER & Direttiva (UE) 2022/2557 sulla resilienza dei soggetti critici: definisce 
   critica} richiamata dall'art.~3(62) AI Act (incidente grave, lettera (b), termine di 2 giorni). \\
 CIA & \emph{Confidentiality, Integrity, Availability}: le tre proprietà di sicurezza; i tipi di
   violazione le rispecchiano. \\
+CIF & \emph{Critical or Important Function} (DORA): funzione la cui interruzione comprometterebbe
+  in modo rilevante risultati, solidità o continuità dei servizi o le condizioni di autorizzazione. \\
 CJEU & Corte di giustizia dell'UE (Lussemburgo): interpretazione vincolante del diritto UE. Da non
   confondere con la CEDU. \\
+CONSOB, IVASS, COVIP & Autorità di settore italiane: mercati e investimenti, assicurazioni, fondi
+  pensione; con la Banca d'Italia (banche, pagamenti) sono le autorità competenti DORA (D.lgs.~23/2025). \\
 CRA & \emph{Cyber Resilience Act}, Reg.~(UE) 2024/2847. \\
 CSA & \emph{Cybersecurity Act}, Reg.~(UE) 2019/881. \\
 CSIRT & \emph{Computer Security Incident Response Team}: riceve le segnalazioni NIS2 e CRA (in Italia
   CSIRT Italia, presso l'ACN). \\
+CTPP & \emph{Critical ICT Third-Party Provider}: fornitore ICT terzo critico designato dalle ESA
+  (primo elenco 18/11/2025, 19 fornitori), vigilato da un Lead Overseer (DORA). \\
 CVD & \emph{Coordinated Vulnerability Disclosure}: divulgazione coordinata delle vulnerabilità tramite un
   CSIRT coordinatore (NIS2, art.~12). \\
 DORA & \emph{Digital Operational Resilience Act}, Reg.~(UE) 2022/2554 (settore finanziario). \\
@@ -72,6 +78,8 @@ IS-1\ldots IS-4 & Tipologie ACN di incidente significativo NIS2; IS-3 = superame
   servizio attesi definiti dal soggetto (slide del 16/11). \\
 IoC & \emph{Indicators of Compromise}: indicatori di compromissione da comunicare al CSIRT (NIS2). \\
 ISMS & Sistema di gestione della sicurezza delle informazioni (ISO/IEC~27001). \\
+Lead Overseer & L'ESA capofila che sorveglia un fornitore ICT critico: informazioni, indagini,
+  ispezioni, raccomandazioni, penalità di mora fino all'1\% del fatturato medio giornaliero (DORA). \\
 LED & Direttiva (UE) 2016/680 sul trattamento dei dati in ambito penale e di polizia: fuori dal GDPR. \\
 MDR / IVDR & Regolamenti (UE) 2017/745 e 2017/746 sui dispositivi medici e diagnostici in vitro: per
   l'IA che è (o è componente di sicurezza di) un dispositivo, gli incidenti su salute e sicurezza seguono
@@ -87,6 +95,8 @@ PDCA & \emph{Plan--Do--Check--Act}: ciclo di miglioramento continuo dei sistemi 
 PDE & \emph{Product with Digital Elements}: prodotto con elementi digitali, ambito del CRA. \\
 QMS & \emph{Quality Management System}: sistema di gestione della qualità del provider di un sistema di
   IA ad alto rischio (art.~17 AI Act); semplificato per PMI e SMC. \\
+RTS / ITS & Norme tecniche di regolamentazione e di attuazione: atti di livello~2 preparati dalle
+  ESA e adottati dalla Commissione (DORA: classificazione degli incidenti, modelli, registro). \\
 RTO / RPO & \emph{Recovery Time / Recovery Point Objective}: obiettivi di ripristino e di perdita
   massima di dati. \\
 SRP & \emph{Single Reporting Platform} di ENISA per le segnalazioni del CRA (art.~14). \\
@@ -98,6 +108,8 @@ SMC & \emph{Small mid-cap}: impresa a media capitalizzazione, con alleggerimenti
 SoA & \emph{Statement of Applicability}: elenco dei controlli dell'Annex~A ISO/IEC~27001 applicati
   o esclusi, con giustificazione. \\
 TIA & \emph{Transfer Impact Assessment}: valutazione richiesta con SCC e BCR dopo Schrems~II. \\
+TLPT & \emph{Threat-Led Penetration Testing}: test di penetrazione guidati dalla minaccia su
+  sistemi in produzione, per le entità finanziarie individuate dalle autorità (DORA). \\
 TOE & \emph{Target of Evaluation}: il prodotto esatto (versione e configurazione) valutato in una
   certificazione Common Criteria/EUCC. \\
 TOMs & Misure tecniche e organizzative (artt.~24, 25, 32 GDPR). \\
@@ -119,7 +131,9 @@ GDPR, Reg.~(UE) 2016/679 & Protezione dei dati personali; applicabile dal 25~mag
 NIS2, Dir.~(UE) 2022/2555 & Soggetti essenziali e importanti, misure di gestione del rischio,
   notifica degli incidenti significativi. \\
 DORA, Reg.~(UE) 2022/2554 & Resilienza operativa digitale del settore finanziario; \emph{lex
-  specialis} rispetto alla NIS2. \\
+  specialis} rispetto alla NIS2. Con la Dir.~(UE) 2022/2556 che adegua le direttive di settore. \\
+MiCA, Reg.~(UE) 2023/1114 & Mercati delle cripto-attività: obblighi dei prestatori di servizi (CASP),
+  soggetti anche al DORA. \\
 CSA, Reg.~(UE) 2019/881 & Mandato permanente di ENISA; quadro europeo di certificazione. \\
 CRA, Reg.~(UE) 2024/2847 & Requisiti di cybersicurezza dei prodotti con elementi digitali;
   marcatura CE. \\
@@ -140,6 +154,8 @@ Convenzione 108 & Primo trattato internazionale vincolante sulla protezione dei 
   d'Europa, 1981). \\
 Convenzione di Budapest & Convenzione sul cybercrime (2001): reati informatici armonizzati e
   cooperazione. \\
+D.lgs.~23/2025 & Attuazione italiana del DORA: autorità competenti (Banca d'Italia, CONSOB, IVASS,
+  COVIP), notifica anche al CSIRT Italia per banche e infrastrutture di mercato, sanzioni. \\
 D.lgs.~196/2003 & Codice privacy italiano, adeguato al GDPR dal D.lgs.~101/2018. \\
 D.lgs.~138/2024 & Recepimento italiano della NIS2; autorità competente l'ACN. \\
 ISO/IEC~27001:2022 & Requisiti dell'ISMS; certificabile; Annex~A con 93 controlli. \\
