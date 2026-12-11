@@ -1,7 +1,7 @@
 # CSLR Polito 2026: manuale di Cybersecurity Laws and Regulations
 
 Manuale in LaTeX, scritto da studenti, del corso **Cybersecurity Laws and Regulations** (Politecnico di Torino,
-A.A. 2026/27, Prof. Giuseppe Vaciago; laboratori con Gianluca Gilardi). Copre GDPR e data breach, ISO/IEC 27001 e
+A.A. 2026/27, Prof. Giuseppe Vaciago; laboratori con Gianluca Gilardi; AI Act e DORA con Michele Pellerzi). Copre GDPR e data breach, ISO/IEC 27001 e
 risk management, Cyber Resilience Act, Cybersecurity Act, NIS2, DORA e AI Act. Si aggiorna lezione per lezione.
 
 ## 📄 Scarica il PDF
