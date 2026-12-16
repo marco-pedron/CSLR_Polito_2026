@@ -66,7 +66,7 @@ CSLR_Polito_2026/
 
 ## Copertura attuale
 
-23 lezioni, dal 21/09 al 07/12/2026, tutte nel diario, inclusi i 6 laboratori.
+24 lezioni, dal 21/09 all'11/12/2026, tutte nel diario, inclusi i 7 laboratori.
 
 | Data | Argomento |
 |---|---|
@@ -91,6 +91,7 @@ CSLR_Polito_2026/
 | 30/11 | AI Act (III): correzione di Banca Aurora; cybersicurezza (art. 15, presunzioni di conformità); incidenti gravi (art. 73), termini, regimi di settore, dovere di allarme del deployer |
 | 04/12 | Lab 6: AI Act e GDPR (caso Talent Assistant), individuale; correzione dell'esercizio TalentScore |
 | 07/12 | Correzione del Lab 6; DORA: resilienza operativa digitale, governance e rischio ICT, test, terze parti e fornitori critici, incidenti gravi e tre scadenze |
+| 11/12 | Lab 7: DORA e GDPR (caso Banca Aurora, esercitazione a 10 inject), a gruppi; soluzioni il 14/12 |
 
 Il capitolo NIS2 integra le due lezioni (13/11 e 16/11) e le slide NIS2 ufficiali, compreso il caso del disservizio Microsoft 365 e la tassonomia ACN degli incidenti (IS-1…IS-4); il capitolo CSA è rivisto
 sulle slide ufficiali e include il caso dell'ospedale. Il capitolo AI Act segue le slide delle lezioni 1, 2 e 3 (testo
@@ -98,8 +99,10 @@ modificato dal Reg. 2026/1744) e le lezioni del 23/11, del 27/11 e del 30/11: re
 provider e deployer, FRIA), cybersicurezza (art. 15) e incidenti gravi (art. 73), con l'esercizio TalentScore per il
 laboratorio del 4/12. Il capitolo DORA segue le slide e la lezione del 7/12 (incidente grave, soglie di rilevanza,
 scadenze 4 h/24 h, 72 h, 1 mese; clausole contrattuali; fornitori critici). Il Lab 6 (Talent Assistant) riporta la
-correzione in aula e uno svolgimento dei redattori; il Lab 5 ha uno svolgimento dei redattori, in attesa della
-soluzione ufficiale.
+correzione in aula e uno svolgimento dei redattori; il Lab 5 e il Lab 7 (Banca Aurora, DORA e GDPR) hanno uno
+svolgimento dei redattori, in attesa della soluzione ufficiale. Le slide DORA, il testo del Lab 6 e le linee guida
+della Commissione sull'AI Act (definizione, pratiche vietate, bozze sull'alto rischio) sono stati confrontati con
+il manuale il 16/12.
 
 ## Come compilare
 

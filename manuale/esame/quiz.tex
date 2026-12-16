@@ -649,6 +649,42 @@ statement is correct?
 \end{opzioni}
 \end{domanda}
 
+\begin{domanda}[DORA, scadenze -- \rif{2026-12-11}{11/12}]\label{q:dora-intermedia}
+A bank sends the initial notification of a major ICT-related incident on Tuesday at 15:50; the service is back
+online the same day at 19:30. Under DORA, the intermediate report is due:
+\begin{opzioni}
+  \item within 72 hours of the bank becoming aware of the incident;
+  \item within 72 hours of the initial notification (Friday 15:50), and an update is due once regular
+    activities are recovered;
+  \item only if the service is still down after 72 hours;
+  \item within one month of the initial notification.
+\end{opzioni}
+\end{domanda}
+
+\begin{domanda}[DORA e GDPR -- \rif{2026-12-11}{11/12}]\label{q:dora-ceo}
+During a ransomware incident at its cloud provider, a bank's CEO wants to skip the 4-hour DORA initial
+notification and wait for forensics before notifying the Garante. \textbf{Select the WRONG statement.}
+\begin{opzioni}
+  \item The DORA initial notification is due even with limited information.
+  \item The GDPR 72 hours run from awareness of the breach, and the notification may be completed in phases.
+  \item The bank may send Banca d'Italia a single complete report once the incident is over.
+  \item The management body is responsible for ICT risk and can be sanctioned.
+\end{opzioni}
+\end{domanda}
+
+\begin{domanda}[DORA, contratti -- \rif{2026-12-11}{11/12}]\label{q:dora-contratto}
+A bank's cloud contract, signed in 2023 and never amended, has no clause on incident assistance and no audit
+right. Which statement is correct?
+\begin{opzioni}
+  \item It is fine: the provider is not a critical ICT third-party provider, so DORA does not apply to the
+    contract.
+  \item The bank should have updated it: DORA requires, among others, incident assistance at no extra cost
+    or at a cost agreed in advance, and the GDPR processor agreement must allow audits.
+  \item Only the provider bears regulatory responsibility for the incident.
+  \item DORA's mandatory clauses apply only to contracts signed after 17 January 2025.
+\end{opzioni}
+\end{domanda}
+
 % =====================================================================
 \section{AI Act}
 
@@ -691,7 +727,7 @@ consumers get credit. What is the bank now?
 \end{domanda}
 
 \begin{domanda}[AI Act, definizione -- \rif{2026-11-23}{23/11}]\label{q:ai-definizione}
-According to Art.~3(1) and the Commission guidelines (February 2025), what separates an AI system from
+According to Art.~3(1) and the Commission guidelines (C(2025) 5053), what separates an AI system from
 traditional software?
 \begin{opzioni}
   \item the use of a neural network;
@@ -1038,6 +1074,13 @@ About ``72 hours'' in EU law. \textbf{Select the WRONG statement.}
     \emph{critici} designati; gli altri sono raggiunti tramite i contratti (``effetto domino'').
   \sol{q:dora-autorita}{b} Per un'entità finanziaria vale il DORA (lex specialis), non la NIS2; autorità di
     settore (per le banche Banca d'Italia) più CSIRT Italia per il D.lgs.~23/2025; il GDPR corre in parallelo.
+  \sol{q:dora-intermedia}{b} Le 72 ore decorrono dalla notifica iniziale, anche se nulla è cambiato; il
+    ripristino delle attività regolari richiede un aggiornamento, non sposta i termini (Lab~7, inject~7).
+  \sol{q:dora-ceo}{c} Il DORA prevede tre passaggi (iniziale, intermedia, finale), non un'unica relazione
+    finale; la compliance deve ricordarlo all'AD, che può sedere nell'organo di gestione (Lab~7, inject~5).
+  \sol{q:dora-contratto}{b} Il DORA si applica dal 17/1/2025 a tutti gli accordi ICT dell'entità, anche
+    quelli già in corso; la banca resta responsabile. Il divieto di audit viola anche l'art.~28(3) GDPR
+    (Lab~7, inject~8).
   \sol{q:ai-ruoli}{d} La start-up USA sviluppa e dà il proprio marchio: è provider e, non essendo
     stabilita nell'UE, deve nominare un rappresentante autorizzato (art.~22). Il rivenditore italiano è il
     primo a immettere sul mercato UE un sistema con marchio extra-UE: importatore. Il negozio lo usa sotto

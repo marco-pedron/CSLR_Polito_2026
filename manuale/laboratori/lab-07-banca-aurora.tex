@@ -1,0 +1,281 @@
+% =====================================================================
+\chapter{Lab 7 -- DORA e GDPR: il caso Banca Aurora (\emph{Incident Bridge})}
+\label{lab:07}
+% =====================================================================
+
+\begin{nota}[Fonte]
+Laboratorio di venerdì 11/12/2026, a gruppi, condotto online da Michele Pellerzi
+(Capitolo~\ref{lez:2026-12-11}). Fonti: le 14 slide \emph{DORA \& GDPR Lab -- Incident Bridge}, lette dai
+fotogrammi della registrazione (non sono in \emph{materiale/slide}), e il modulo di risposta
+(\emph{Lab 11.12.26 -- Answer file}, dieci riquadri I1--I10 con i tempi). Il caso è inventato; le norme sono
+reali. Michele la presenta come la Banca Aurora ``già incontrata'' nell'esercizio AI Act del 27/11
+(Sezione~\ref{sec:aiact-aurora}), ma i fatti del laboratorio non dipendono da quell'esercizio.
+\textbf{La correzione non c'è ancora}: le soluzioni (``piuttosto generali'', nelle slide stesse) saranno
+presentate lunedì 14/12, i voti arriveranno per e-mail. Lo svolgimento in fondo al capitolo è dei
+redattori.
+\end{nota}
+
+% ---------------------------------------------------------------------
+\section{Come funziona}
+\begin{enumerate}
+  \item \textbf{Formare i gruppi} e scegliere un nome.
+  \item \textbf{Dieci aggiornamenti} (\emph{inject}): la crisi si sviluppa in dieci passaggi; ognuno
+    aggiunge fatti e pone una domanda.
+  \item \textbf{Scrivere}: entro il tempo indicato nella slide il gruppo scrive la risposta nel riquadro
+    dell'inject (I1\ldots I10) del modulo: \textbf{decisione + motivazione}.
+  \item \textbf{Inviare}: dopo l'inject~10 ci sono 5 minuti per mandare il file a Michele (oggetto ``DORA
+    Lab -- [nome del gruppo]'', un file per gruppo con i nomi di tutti i membri). Dopo l'invio non si cambia
+    più nulla: seguono le soluzioni.
+\end{enumerate}
+È il formato di un'esercitazione di crisi (\emph{tabletop}): ``un attacco, due regimi, dieci decisioni sotto
+pressione''.
+
+% ---------------------------------------------------------------------
+\section{Il caso}
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.2cm} X}
+\toprule
+Chi & \textbf{Banca Aurora S.p.A.}, Milano: \textbf{ente creditizio} vigilato dalla \textbf{Banca
+  d'Italia}; 1,2 milioni di clienti al dettaglio, tutti in Italia \\
+Servizio & \textbf{App di mobile banking} (900.000 utenti) per consultare il saldo e \textbf{fare
+  pagamenti} \\
+Fornitore & Back end dell'app e \textbf{database dei clienti, backup compresi}, su \textbf{NimbusCloud
+  B.V.} (Amsterdam), fornitore cloud \textbf{non designato come critico} a livello UE \\
+Contratto & Firmato nel \textbf{2023} e \textbf{mai modificato} da allora \\
+Quando & \textbf{Martedì 9 marzo 2027}. Il gruppo è il team compliance; il comitato di crisi è riunito in
+  call \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+% ---------------------------------------------------------------------
+\section{I dieci inject}
+\label{sec:lab07-inject}
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{1.9cm} X >{\raggedright\arraybackslash}p{4.6cm}}
+\toprule
+\textbf{Inject} & \textbf{Aggiornamento} & \textbf{Domanda (tempo)} \\ \midrule
+1 -- mar.~9/3, 9:10 & \emph{Qualcosa non va nell'app.} Dalle 9:00 circa il \textbf{20\% degli accessi}
+  all'app fallisce. La pagina di stato di NimbusCloud: ``prestazioni degradate, in corso di verifica''. &
+  È un incidente connesso alle TIC per il DORA? Che cosa deve fare subito la banca? (5 min) \\
+2 -- mar.~9/3, 10:30 & \emph{L'app è ferma.} Dalle \textbf{9:40} l'app è \textbf{completamente ferma};
+  \textbf{310.000 clienti} hanno provato ad accedere o a pagare senza riuscirci. L'home banking via web
+  funziona. & Quali criteri di classificazione sono soddisfatti? L'incidente è grave? (4 min) \\
+3 -- mar.~9/3, 12:00 & \emph{Ne parla la stampa.} L'app è ancora ferma. Il sito del Corriere della Sera:
+  ``App di Banca Aurora ferma, i clienti non riescono a pagare l'affitto''. & Ora è grave? Se sì, che
+  cosa va inviato, a chi ed entro quando? Chi altro va informato? (5 min) \\
+4 -- mar.~9/3, 13:15 & \emph{Era un ransomware.} NimbusCloud chiama: il disservizio è un \textbf{attacco
+  ransomware} al suo storage. Gli attaccanti hanno avuto accesso per circa \textbf{48 ore}, anche al
+  cluster con i \textbf{backup del database clienti}: nomi, IBAN, saldi, \textbf{scansioni dei documenti
+  d'identità}. L'esfiltrazione ``non si può escludere''. & Cambia qualcosa per il DORA? Sono coinvolte altre
+  norme? Quali? Servono altre notifiche? Chi notifica a chi ed entro quando? (5 min) \\
+5 -- mar.~9/3, 14:30 & \emph{L'amministratore delegato vuole aspettare.} ``Non sappiamo ancora se i dati
+  sono stati rubati. Niente Garante e niente clienti finché la forense non ha finito, forse la settimana
+  prossima. E lasciate perdere la scadenza delle 16:00: manderemo alla Banca d'Italia un'unica relazione
+  completa quando sarà tutto finito.'' & Rispondere all'AD (5 min) \\
+6 -- mar.~9/3, 15:40 & \emph{La notifica iniziale.} Il team sta scrivendo la notifica iniziale alla Banca
+  d'Italia e il comitato chiede che cosa deve contenere. & Indicare almeno quattro informazioni che la
+  notifica iniziale deve contenere (3 min) \\
+7 -- mer.~10/3, 9:30 & \emph{Di nuovo online.} La notifica iniziale è partita \textbf{ieri alle 15:50}.
+  L'app è tornata online \textbf{ieri alle 19:30} e funziona normalmente. & Qual è la prossima scadenza
+  DORA? Il ripristino cambia qualcosa? (3 min) \\
+8 -- mer.~10/3, 11:00 & \emph{Il fornitore manda la fattura.} La forense conferma il furto: dati di
+  \textbf{42.000 clienti}, comprese le scansioni dei documenti. NimbusCloud: ``Il contratto non ha una
+  clausola sull'assistenza negli incidenti: la relazione forense vi costa \textbf{80.000 euro}. E il
+  contratto non vi consente di sottoporci ad audit.'' & Chi porta la responsabilità regolamentare? Che
+  cosa non va nel contratto? (5 min) \\
+9 -- gio.~11/3, 10:00 & \emph{Garante e clienti.} L'ufficio legale prepara la \textbf{notifica al
+  Garante} e il \textbf{messaggio ai 42.000 clienti}. & Che cosa deve contenere la notifica al Garante?
+  Che cosa va detto ai clienti? (5 min) \\
+10 -- lun.~5/4/2027 & \emph{La causa di fondo.} L'analisi è conclusa: una \textbf{vulnerabilità non
+  corretta} presso NimbusCloud. I \textbf{backup stavano sullo stesso storage} della produzione. Costi
+  totali: \textbf{1,4 milioni di euro}. La relazione intermedia è stata inviata \textbf{venerdì 12 marzo
+  alle 14:00}, senza aggiornamenti successivi. & Quando scade la relazione finale? Che cosa contiene? Che
+  cosa deve cambiare la banca al suo interno? (5 min) \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+% ---------------------------------------------------------------------
+\section{Valutazione e indicazioni di Michele}
+\label{sec:lab07-indicazioni}
+
+\paragraph{Voto e bonus.} Lavoro di gruppo \textbf{valutato}, come i laboratori di Vaciago e Gilardi: chi
+prende almeno \textbf{20/30} ha \textbf{0,25 punti} in più sul voto finale, che si sommano a quelli dei lab
+precedenti; chi supera \textbf{25/30} può presentare le risposte lunedì 14/12. Michele corregge nel fine
+settimana e manda voti e motivazioni per e-mail; il totale dei punti aggiuntivi sarà comunicato a fine corso.
+
+\paragraph{Come rispondere.} Conta soprattutto il \textbf{ragionamento}: bastano da una a cinque righe,
+decisione e motivo. Se mancano informazioni lo si dice, ma si risponde comunque: ``è esattamente ciò che
+succede nella realtà''. Ogni riquadro si compila con le informazioni disponibili \textbf{in quel momento}:
+è un errore comune riempire i riquadri precedenti con fatti arrivati dopo. Si possono invece correggere le
+risposte precedenti se un inject successivo rivela un errore di ragionamento.
+
+\paragraph{Suggerimenti durante gli inject.}
+\begin{itemize}
+  \item \textbf{I4}: la domanda ``cambia qualcosa per il DORA?'' è volutamente ampia, per vedere il
+    ragionamento.
+  \item \textbf{I5}: la risposta deve essere strettamente giuridica e di compliance; ricordare all'AD che
+    cosa serve e perché. È il ruolo della compliance ricordare gli obblighi ai vertici, che possono non
+    conoscerli. Suggerimento: ``l'AD potrebbe sedere nel consiglio'', cioè nell'organo di gestione che
+    risponde del rischio ICT.
+  \item \textbf{I7}: sul ripristino non c'è una sola risposta corretta: si scrivono le considerazioni.
+  \item \textbf{I8}: nel contratto può esserci qualcosa che non va \textbf{non solo per il DORA}: il lab
+    riguarda due norme, DORA e GDPR. Se più soggetti hanno una responsabilità regolamentare, spiegare
+    perché e in base a quale norma.
+  \item \textbf{I9}: spiegare anche \textbf{perché} la notifica al Garante è necessaria, e perché l'ufficio
+    legale comunica ai 42.000 clienti e non a tutti gli utenti dell'app; qui conta solo il ragionamento.
+\end{itemize}
+
+\begin{esame}
+Il formato a inject riproduce la domanda aperta d'esame: norma applicabile, chi notifica a chi, entro
+quando e perché, con informazioni che arrivano a pezzi.
+\end{esame}
+
+% ---------------------------------------------------------------------
+\section{Svolgimento dei redattori}
+\label{sec:lab07-svolgimento}
+
+Le risposte applicano il Capitolo~\ref{cap:dora} (DORA) e il Capitolo~\ref{cap:data-breach} (GDPR); gli
+orari sono quelli del caso.
+
+\begin{integrazione}[inject 1--3: dall'anomalia all'incidente grave]
+\begin{description}
+  \item[I1.] \textbf{Sì, è un incidente connesso alle TIC}: un evento non pianificato che compromette la
+    sicurezza dei sistemi e ha un impatto negativo sulla \textbf{disponibilità} di un servizio. Non serve un
+    attacco né la perdita di dati, e non conta che il guasto sia presso il fornitore: la banca resta
+    pienamente responsabile. \textbf{Subito}: attivare il processo di gestione degli incidenti (registrare,
+    assegnare ruoli, escalation al vertice); chiedere informazioni a NimbusCloud; avviare la
+    \textbf{classificazione}. L'orologio delle \textbf{24 ore dalla conoscenza} parte ora (9:00--9:10):
+    anche se la classificazione tarda, la notifica iniziale non può andare oltre mercoledì 10/3 alle 9:10
+    circa. Ancora nessuna notifica.
+  \item[I2.] \textbf{Condizione~1}: sì, il servizio colpito è critico (pagamenti, servizio autorizzato e
+    vigilato). \textbf{Soglie}: clienti \textbf{sì} (310.000 $>$ 100.000, e oltre il 10\% di 1,2 milioni);
+    indisponibilità \textbf{non ancora} (dalle 9:40 sono 50 minuti, la soglia è 2 ore per un servizio
+    critico: scatta alle 11:40); geografia no (solo Italia); reputazione, perdita di dati e impatto
+    economico non ancora. Nessun indizio di accesso malevolo (condizione~2a). Con \textbf{una sola soglia}
+    l'incidente \textbf{non è ancora grave}: si documenta la valutazione e la si ripete, perché alle 11:40
+    scatta la seconda soglia. L'home banking via web attenua ma non elimina l'indisponibilità dell'app.
+  \item[I3.] \textbf{Sì, è grave}: condizione~1 e almeno tre soglie (clienti; indisponibilità oltre le 2
+    ore; reputazione: la notizia sul Corriere). Classificazione alle 12:00 al più tardi, quindi
+    \textbf{notifica iniziale alla Banca d'Italia entro le 16:00} (4 ore dalla classificazione, dentro le
+    24 ore dalla conoscenza). In Italia la banca manda la notifica anche al \textbf{CSIRT Italia}
+    (D.lgs.~23/2025). Vanno informati: l'\textbf{organo di gestione} (escalation obbligatoria per gli
+    incidenti gravi) e i \textbf{clienti}, perché l'incidente tocca i loro interessi finanziari (non possono
+    pagare): senza ingiustificato ritardo, con le misure adottate. Si decide anche la comunicazione al
+    pubblico (piano di comunicazione di crisi). Non NIS2: per la banca prevale il DORA.
+\end{description}
+\end{integrazione}
+
+\begin{integrazione}[inject 4--6: entra il GDPR]
+\begin{description}
+  \item[I4.] \textbf{DORA}: l'incidente era già grave; ora c'è anche la condizione~2a (accesso
+    \textbf{riuscito, malevolo e non autorizzato} che può portare a perdita di dati) e la soglia della
+    perdita di dati. La scadenza delle 16:00 \textbf{non cambia}; la notifica iniziale indicherà la natura
+    dell'attacco. \textbf{GDPR}: è un \textbf{data breach} (riservatezza, e forse disponibilità, dei dati di
+    clienti identificabili, con IBAN, saldi e documenti d'identità). La banca è \textbf{titolare},
+    NimbusCloud \textbf{responsabile del trattamento}, che doveva avvisare la banca senza ingiustificato
+    ritardo (art.~33(2)). Il titolare notifica al \textbf{Garante entro 72 ore dalla consapevolezza}: da
+    martedì 9/3 alle 13:15 a \textbf{venerdì 12/3 alle 13:15}; ``l'esfiltrazione non si può escludere'' basta,
+    la notifica può essere a fasi. Il rischio è \textbf{elevato} (furto d'identità, frodi, phishing mirato):
+    va informato anche ogni \textbf{cliente coinvolto}, senza ingiustificato ritardo (art.~34).
+    \textbf{Chi altro}: NimbusCloud, fornitore cloud, è soggetto NIS2 e notifica il proprio incidente al
+    CSIRT olandese (24 ore, 72 ore, un mese); la denuncia penale è opportuna ma non è una notifica
+    regolamentare. Due norme, due autorità, due notifiche: quella alla Banca d'Italia non vale per il
+    Garante.
+  \item[I5.] \textbf{No}, con le ragioni. (1) DORA: la notifica iniziale delle \textbf{16:00 è
+    obbligatoria} e serve proprio ad avvisare presto, anche con poche informazioni; il DORA prevede tre
+    passaggi (iniziale, intermedia entro 72 ore, finale entro un mese), non un'unica relazione finale.
+    (2) GDPR: le 72 ore decorrono dalla consapevolezza, \textbf{non} dalla fine della forense; si notifica
+    ciò che si sa e si integra dopo (art.~33(4)); le ragioni di un ritardo vanno motivate e ``aspettare la
+    forense'' non lo giustifica. (3) I clienti vanno avvisati presto, perché possano proteggersi da frodi e
+    furti d'identità. (4) La responsabilità del rischio ICT è dell'\textbf{organo di gestione}: in Italia le
+    sanzioni DORA possono colpire anche i suoi membri. La decisione e il parere della compliance vanno
+    messi per iscritto.
+  \item[I6.] Almeno quattro tra: identità dell'entità e referente; \textbf{che cosa è successo} (indisponibilità
+    dell'app di mobile banking, attacco ransomware presso il fornitore); \textbf{quando} è stato rilevato e
+    quando è stato classificato grave; \textbf{quali criteri} lo rendono grave (servizio critico, clienti,
+    durata, reputazione, accesso malevolo con possibile perdita di dati); \textbf{prima valutazione
+    dell'impatto} (clienti e transazioni colpiti, servizi, solo Italia); coinvolgimento del
+    \textbf{fornitore terzo} NimbusCloud; misure già adottate; altre autorità informate o da informare
+    (CSIRT Italia, Garante).
+\end{description}
+\end{integrazione}
+
+\begin{integrazione}[inject 7--10: dopo il ripristino]
+\begin{description}
+  \item[I7.] Prossima scadenza: \textbf{relazione intermedia entro 72 ore dalla notifica iniziale}, cioè
+    entro \textbf{venerdì 12/3 alle 15:50}, anche se nulla cambia. Il ripristino non chiude l'incidente né
+    sposta i termini: anzi, la relazione intermedia va aggiornata (o inviata) \textbf{quando le attività
+    regolari sono ripristinate}, quindi la banca può e dovrebbe mandarla subito. Restano aperti il data
+    breach (Garante entro venerdì 13:15; clienti) e l'indagine.
+  \item[I8.] \textbf{Responsabilità}: della \textbf{banca}, verso la Banca d'Italia (piena responsabilità anche
+    per i servizi esternalizzati) e verso il Garante (titolare). NimbusCloud risponde dei propri obblighi
+    (responsabile GDPR, soggetto NIS2) e contrattualmente verso la banca. \textbf{Il contratto}: firmato nel
+    2023 e mai aggiornato, non è conforme al DORA, applicabile dal 17/1/2025. Mancano almeno le clausole
+    obbligatorie sull'\textbf{assistenza negli incidenti} senza costi aggiuntivi o a costi concordati prima
+    (clausola~f), sulla sicurezza dei dati, sulla cooperazione con le autorità e, per una funzione critica, i
+    \textbf{diritti di accesso, ispezione e audit}, i livelli di servizio, il recesso e la strategia di uscita.
+    È anche un problema GDPR: l'accordo ex art.~28(3) deve prevedere l'assistenza al titolare per i data
+    breach e la possibilità di audit. Il contratto andava censito nel \textbf{registro delle informazioni}
+    e rinegoziato. Gli 80.000 euro contano per la soglia dell'impatto economico (100.000 euro).
+  \item[I9.] \textbf{Garante} (art.~33(3)): natura della violazione, categorie e numero approssimativo di
+    interessati (42.000) e di registrazioni; dati del DPO; conseguenze probabili (furto d'identità, frodi,
+    phishing); misure adottate o proposte; se notificato oltre le 72 ore, i motivi del ritardo. È ancora in
+    tempo (scadenza venerdì 13:15). \textbf{Clienti} (art.~34): comunicazione diretta a ciascuno, in
+    linguaggio semplice: che cosa è successo e quali dati, conseguenze probabili, misure prese dalla banca,
+    contatto del DPO; in più consigli pratici (attenzione a phishing e telefonate, controllo dei movimenti,
+    denuncia e sostituzione del documento d'identità). \textbf{Perché notificare}: il rischio per i diritti
+    degli interessati non è improbabile, anzi è elevato (documenti d'identità e IBAN servono per furti
+    d'identità e frodi). \textbf{Perché solo i 42.000}: l'art.~34 riguarda gli interessati i cui dati sono
+    stati violati, che la forense ha individuato; avvisare tutti i 900.000 utenti creerebbe allarme senza
+    utilità. Chi non ha potuto pagare per il disservizio andava informato prima, a titolo DORA
+    (I3); la comunicazione pubblica sostituisce quella individuale solo se questa richiede sforzi
+    sproporzionati (art.~34(3)(c)).
+  \item[I10.] \textbf{Relazione finale} entro \textbf{un mese dalla relazione intermedia} (o dal suo ultimo
+    aggiornamento): dal 12/3 alle 14:00, entro il \textbf{12/4/2027}. Contenuto: \textbf{cause di fondo}
+    (vulnerabilità non corretta presso il fornitore; backup sullo stesso storage della produzione); date e
+    orari di risoluzione e di eliminazione delle cause; come è stato risolto; \textbf{costi e perdite} diretti
+    e indiretti (1,4 milioni di euro) ed eventuali recuperi; incidenti ricorrenti. \textbf{Cambiamenti
+    interni}: backup \textbf{fisicamente e logicamente separati} dai sistemi di origine e test di ripristino;
+    rinegoziare il contratto con le clausole DORA (o uscire, con la strategia di uscita); aggiornare
+    registro delle informazioni e valutazione del rischio da terzi e di concentrazione; patching e verifiche
+    sui fornitori; analisi post-incidente e lezioni apprese nel quadro di gestione del rischio; formazione
+    del consiglio; per il GDPR, registro dei data breach (art.~33(5)) e revisione delle misure dell'art.~32.
+\end{description}
+\end{integrazione}
+
+\begin{integrazione}[le scadenze del caso]
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.3cm} >{\raggedright\arraybackslash}p{3.4cm} X}
+\toprule
+\textbf{Obbligo} & \textbf{Scadenza} & \textbf{Da dove si conta} \\ \midrule
+DORA, notifica iniziale & mar.~9/3, \textbf{16:00} & 4 ore dalla classificazione come grave (12:00); tetto:
+  24 ore dalla conoscenza (mer.~10/3, 9:00--9:10) \\
+DORA, relazione intermedia & ven.~12/3, \textbf{15:50} & 72 ore dalla notifica iniziale (9/3, 15:50); da
+  aggiornare al ripristino (9/3, 19:30) \\
+DORA, relazione finale & lun.~\textbf{12/4/2027} & 1 mese dalla relazione intermedia (12/3, 14:00) \\
+DORA, clienti & senza ingiustificato ritardo & incidente grave che tocca i loro interessi finanziari \\
+GDPR, Garante & ven.~12/3, \textbf{13:15} & 72 ore dalla consapevolezza (9/3, 13:15) \\
+GDPR, interessati & senza ingiustificato ritardo & rischio elevato (documenti d'identità, IBAN) \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\end{integrazione}
+
+\begin{integrazione}[trappole]
+\begin{itemize}
+  \item Contare le 72 ore DORA dalla conoscenza o dalla classificazione: decorrono dalla \textbf{notifica
+    iniziale}.
+  \item Notificare al CSIRT come soggetto NIS2: per la banca vale il DORA (lex specialis); la notifica al
+    CSIRT Italia è un'aggiunta italiana, non sostituisce quella alla Banca d'Italia.
+  \item Pensare che la notifica alla Banca d'Italia copra il Garante, o viceversa.
+  \item Aspettare la certezza dell'esfiltrazione per il GDPR: basta la ragionevole certezza della violazione.
+  \item Scaricare la responsabilità su NimbusCloud: la banca resta responsabile verso entrambe le autorità.
+  \item Trattare NimbusCloud come fornitore critico (CTPP): non è designato, quindi la vigilanza UE diretta
+    non c'entra; il DORA lo raggiunge solo attraverso il contratto.
+\end{itemize}
+\end{integrazione}

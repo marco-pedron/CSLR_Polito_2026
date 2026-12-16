@@ -94,9 +94,19 @@ raccomandazioni o decisioni che possono influenzare ambienti fisici o virtuali.'
 in sette elementi: (1) basato su macchina; (2) autonomia variabile; (3) può adattarsi dopo la
 diffusione; (4) obiettivi espliciti o impliciti; (5) \textbf{deduce dall'input}; (6) genera output;
 (7) influenza ambienti. \textbf{L'elemento~5 è decisivo}: la capacità di inferenza separa i sistemi di IA
-dal software tradizionale (linee guida della Commissione sulla definizione, febbraio 2025, circa 13
-pagine, caricate sulla piattaforma). La definizione era stata criticata perché quasi ogni software
+dal software tradizionale (linee guida della Commissione sulla definizione, C(2025)~5053 del 29/7/2025,
+13 pagine, caricate sulla piattaforma). La definizione era stata criticata perché quasi ogni software
 sembrava rientrarvi (lezione del 23/11).
+
+\begin{integrazione}[che cosa resta fuori secondo le linee guida]
+Le linee guida (adottate in parallelo a quelle sulle pratiche vietate, C(2025)~5052, 134 pagine) escludono
+dalla definizione, perché non vanno oltre l'elaborazione di base: i sistemi per migliorare
+l'\textbf{ottimizzazione matematica}; l'\textbf{elaborazione di base dei dati} (regole predefinite ed
+esplicite scritte da persone, interrogazioni di database, statistiche descrittive); i sistemi basati su
+\textbf{euristiche classiche}; i \textbf{sistemi di previsione semplici} (stime statiche, per esempio il tempo
+medio di risposta dell'assistenza clienti o la domanda giornaliera di un negozio). Le linee guida non sono
+vincolanti: l'interpretazione autentica spetta alla Corte di giustizia.
+\end{integrazione}
 
 \begin{esame}
 Alla domanda ``che cosa distingue un sistema di IA da un comune sistema automatizzato?'' si risponde con
@@ -391,6 +401,27 @@ Le deroghe dell'art.~6(3) non sono ancora applicabili e la loro interpretazione 
 \textbf{non valuterà} se un sistema rientra in un'eccezione. Vanno conosciuti gli ambiti dell'Allegato~III,
 soprattutto 1--5, e la regola della profilazione (lezione del 23/11).
 \end{esame}
+
+\begin{integrazione}[le bozze di linee guida sulla classificazione (art.~6(5))]
+Le bozze del 19/5/2026, in consultazione e non vincolanti, sono in tre parti: principi generali (6~pagine,
+la parte consigliata da Michele il 30/11), Allegato~I (13~pagine) e Allegato~III (148~pagine). In sintesi:
+\begin{itemize}
+  \item prima di tutto il sistema deve essere un \textbf{sistema di IA} (art.~3(1)); poi conta la
+    \textbf{finalità prevista} indicata dal provider in istruzioni, contratti, materiale promozionale e
+    documentazione tecnica, distinta dall'uso improprio ragionevolmente prevedibile;
+  \item se il provider presenta il sistema come utilizzabile in generale e non esclude in modo coerente gli
+    usi ad alto rischio, la finalità prevista \textbf{li comprende}; \textbf{non basta} escluderli nei termini
+    di servizio se presentazione, esempi e posizionamento del prodotto li promuovono;
+  \item il filtro dell'art.~6(3) è un'eccezione e va interpretato \textbf{restrittivamente}; i sistemi che
+    profilano non ne beneficiano mai;
+  \item punto~4(a) dell'Allegato~III: rientrano annunci di lavoro mirati, screening dei CV, punteggi,
+    graduatorie e selezione automatica (``shortlisting''); un sistema che si limita a scrivere la
+    descrizione di un posto con mansioni e requisiti fissati da un selezionatore svolge un compito
+    procedurale limitato, mentre se fissa da sé i requisiti o valuta i CV è ad alto rischio;
+  \item le date confermano il calendario modificato: Allegato~III dal \textbf{2/12/2027}, Allegato~I dal
+    \textbf{2/8/2028} (Sezione~\ref{sec:aiact-calendario}).
+\end{itemize}
+\end{integrazione}
 
 Che cosa devono fare provider e deployer di un sistema classificato ad alto rischio è nella
 Sezione~\ref{sec:aiact-obblighi}.
@@ -987,7 +1018,10 @@ deployer difficilmente ha già in piedi, con il rischio di sanzioni. Il ruolo de
     \textbf{cooperare} e fornire le informazioni e l'accesso tecnico necessari (art.~25(2)). L'obbligo
     non vale se ha specificato chiaramente che il sistema non va trasformato in un sistema ad alto rischio:
     è il caso di Convera nel laboratorio del 4/12 (Capitolo~\ref{lab:06}), dove Michele raccomanda ai
-    provider di inserire sempre questo divieto nei contratti.
+    provider di inserire sempre questo divieto nei contratti. Secondo le bozze di linee guida sulla
+    classificazione il divieto deve essere \textbf{coerente} con tutta la presentazione del prodotto: regge
+    se, come HelpMate, il sistema è venduto solo per l'assistenza clienti; non basta se il materiale
+    promozionale suggerisce proprio l'uso ad alto rischio.
   \item Il \textbf{fabbricante del prodotto} dell'Allegato~I che immette sul mercato con il proprio nome
     un prodotto con un sistema di IA ad alto rischio come componente di sicurezza è considerato provider
     (art.~25(3)).

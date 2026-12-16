@@ -1,0 +1,90 @@
+% =====================================================================
+\lezione{11/12/2026}{Laboratorio 7: DORA e GDPR (caso Banca Aurora, \emph{Incident Bridge})}
+  {Michele Pellerzi, avvocato ICT (online)}
+  {esercitazione di crisi a gruppi con dieci aggiornamenti (\emph{inject}) a tempo: disservizio dell'app di
+   una banca presso il fornitore cloud, classificazione dell'incidente grave DORA, ransomware e data breach
+   GDPR, risposta all'amministratore delegato, contenuti delle notifiche, contratto con il fornitore,
+   relazione finale; voti e punti aggiuntivi}
+\label{lez:2026-12-11}
+% =====================================================================
+
+\begin{nota}[Fonte]
+Trascrizione automatica della registrazione (lezione~24, 11:35--12:51, circa 75 minuti; i primi 3,5 minuti
+sono silenzio e prove del microfono, esclusi). Si sente quasi tutto: Michele legge ogni inject e scandisce il
+tempo. Slide \emph{DORA \& GDPR Lab -- Incident Bridge} (14 slide) lette dai fotogrammi; il modulo di
+risposta (\emph{Lab 11.12.26 -- Answer file}) è stato caricato sulla piattaforma la sera prima. Caso,
+inject e svolgimento nel Capitolo~\ref{lab:07}.
+\end{nota}
+
+\section{Sintesi}
+Settimo laboratorio, il primo sul DORA, in un formato nuovo: un'esercitazione di crisi ``interattiva''. I
+gruppi fanno il team compliance di \textbf{Banca Aurora}, banca italiana vigilata dalla Banca d'Italia, la cui
+app di mobile banking gira sul cloud di \textbf{NimbusCloud} (Amsterdam), fornitore non critico con un
+contratto del 2023 mai aggiornato. In dieci passaggi, ognuno con 3--5 minuti per rispondere, un calo degli
+accessi diventa un incidente grave DORA, poi un ransomware con furto dei dati di 42.000 clienti, quindi
+anche un data breach GDPR. ``Un attacco, due regimi, dieci decisioni sotto pressione.'' Le soluzioni saranno
+presentate lunedì 14/12.
+
+\section{Organizzazione e valutazione}
+\begin{itemize}
+  \item Lavoro \textbf{di gruppo}, gruppi già formati in autonomia; un modulo per gruppo con nome del gruppo
+    e nomi e cognomi dei membri (fondamentali per il voto).
+  \item \textbf{Valutato}: con almeno \textbf{20/30} si ottengono \textbf{0,25 punti} in più sul voto finale,
+    che si sommano a quelli dei laboratori precedenti; il totale sarà comunicato a fine corso. Con più di
+    \textbf{25/30} si può presentare lunedì 14/12, se si vuole. Michele dice che non sarà severo.
+  \item Le risposte vanno brevi (da una a cinque righe): \textbf{decisione e motivazione}, perché il
+    ragionamento conta più della risposta. Se mancano informazioni lo si dice, ma si risponde comunque.
+  \item Ogni riquadro va compilato con le informazioni disponibili \textbf{in quel momento}, senza usare fatti
+    arrivati dopo: ``è un errore comune''.
+  \item Invio del file per e-mail a Michele dopo l'ultimo inject: oggetto ``DORA Lab -- [nome del gruppo]'',
+    Word o PDF, entro le 12:50 (i file arrivati dopo non contano).
+  \item Correzione nel fine settimana; voti e motivazioni per e-mail; soluzioni in aula lunedì 14/12.
+\end{itemize}
+
+\section{Il caso e gli inject}
+Il caso e il testo dei dieci inject sono nel Capitolo~\ref{lab:07}
+(Sezione~\ref{sec:lab07-inject}). In breve: martedì 9/3/2027 alle 9:00 il 20\% degli accessi fallisce (I1);
+dalle 9:40 l'app è ferma per 310.000 clienti (I2); alle 12:00 ne scrive il Corriere della Sera (I3); alle
+13:15 NimbusCloud rivela un ransomware con accesso per 48 ore ai backup del database clienti (I4); alle
+14:30 l'amministratore delegato vuole rinviare tutto (I5); alle 15:40 si scrive la notifica iniziale (I6);
+il giorno dopo l'app è di nuovo online (I7) e la forense conferma il furto dei dati di 42.000 clienti, mentre
+NimbusCloud chiede 80.000 euro per la relazione forense e nega l'audit (I8); giovedì si prepara la notifica
+al Garante (I9); il 5/4 emerge la causa: una vulnerabilità non corretta e backup sullo stesso storage della
+produzione (I10).
+
+\section{Indicazioni durante l'esercitazione}
+\begin{itemize}
+  \item ``Come nella realtà'': quando succede un incidente non si hanno subito tutte le informazioni, ma
+    bisogna comunque agire.
+  \item I4: la domanda ``cambia qualcosa per il DORA?'' è volutamente ampia.
+  \item I5: rispondere all'AD in termini strettamente giuridici e di compliance, ricordandogli gli obblighi e
+    perché vanno rispettati; i vertici possono non conoscerli ed è compito della compliance ricordarli.
+    ``L'AD potrebbe sedere nel consiglio'': è un indizio sulla responsabilità dell'organo di gestione.
+  \item I7: sul ripristino ci sono più risposte corrette.
+  \item I8: nel contratto può esserci qualcosa che non va ``non solo rispetto al DORA''; se la responsabilità
+    regolamentare è di più soggetti, spiegare perché e in base a quale norma.
+  \item I9: spiegare perché la notifica al Garante è necessaria e perché l'ufficio legale comunica solo ai
+    42.000 clienti e non a tutti gli utenti dell'app.
+\end{itemize}
+
+\begin{esame}
+Il laboratorio è costruito come una domanda aperta d'esame su DORA e GDPR insieme: riconoscere l'incidente,
+classificarlo, calcolare le scadenze delle due norme, indicare autorità e contenuti delle notifiche, e
+motivare ogni passaggio. Le trappole principali sono riassunte nella Sezione~\ref{sec:lab07-svolgimento}.
+\end{esame}
+
+\section{Avvisi}
+\begin{itemize}
+  \item Lunedì 14/12: presentazioni facoltative dei gruppi oltre 25/30 e soluzioni del laboratorio.
+  \item Per ora \textbf{nessun altro laboratorio}: le ultime due lezioni dell'anno saranno un ripasso
+    generale. Michele ne parlerà con Vaciago, su richiesta di uno studente.
+\end{itemize}
+
+\section{Domande aperte e punti da verificare}
+\begin{verifica}
+\begin{itemize}
+  \item Soluzioni ufficiali e voti: attesi lunedì 14/12; confrontarli con lo svolgimento dei redattori.
+  \item Le slide del laboratorio non sono in \emph{materiale/slide}: lette dai fotogrammi (tutte le 14
+    slide sono visibili).
+\end{itemize}
+\end{verifica}
