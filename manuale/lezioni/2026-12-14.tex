@@ -1,0 +1,142 @@
+% =====================================================================
+\lezione{14/12/2026}{Correzione del Lab 7; protezione dei dati sul luogo di lavoro}
+  {Michele Pellerzi, avvocato ICT}
+  {punti aggiuntivi dei laboratori; soluzioni del Lab 7 (DORA e GDPR, Banca Aurora) e domande sui contratti
+   con i fornitori; dati dei lavoratori: basi giuridiche e consenso, Niemietz, Statuto dei lavoratori
+   (artt.~4 e~8) e art.~88 GDPR, linee guida del Garante su posta e internet, caso Selectra, strumenti di
+   sicurezza, GPS, IA al lavoro e caso Myndoor; esercizio finale}
+\label{lez:2026-12-14}
+% =====================================================================
+
+\begin{nota}[Fonte]
+Trascrizione automatica della registrazione (lezione~25, 16:15--18:45; pausa 17:30--17:50, ricostruita
+come loop di Whisper). Slide: per la correzione, le slide 16--26 di \emph{DORA \& GDPR Lab -- Incident
+Bridge}, lette dai fotogrammi (non sono in \emph{materiale/slide}); per la seconda parte \emph{14.\ Data
+Protection in the Workplace} (42 slide, tutte mostrate). Contenuti nel Capitolo~\ref{lab:07}
+(Sezione~\ref{sec:lab07-soluzione}) e nel nuovo Capitolo~\ref{cap:lavoro}.
+\end{nota}
+
+\section{Sintesi}
+Prima ora: Michele corregge il Lab 7 dell'11/12. Tutti i gruppi hanno preso i 0,25 punti; nessuno presenta.
+La soluzione ufficiale coincide nella sostanza con lo svolgimento dei redattori; le osservazioni più utili
+riguardano il metodo (citare il processo di gestione degli incidenti, motivare anche le risposte negative,
+quantificare le sanzioni) e il contratto con il fornitore, non conforme né al DORA né al GDPR. Seconda
+parte: una lezione ``senza nuove norme'' sul trattamento dei dati dei lavoratori, dove GDPR, diritto del
+lavoro italiano e AI Act si incrociano. Messaggi chiave: al lavoro il consenso quasi mai è valido; uno
+strumento che \emph{può} controllare i lavoratori richiede la procedura dell'art.~4 dello Statuto; la
+casella di posta non è un archivio (Selectra); con l'IA anche le inferenze sono dati personali (Myndoor).
+
+\section{Avvisi: i punti aggiuntivi dei laboratori}
+\begin{itemize}
+  \item Michele ne ha parlato con Vaciago. Il massimo è \textbf{+2 punti} con i laboratori; finora si è
+    arrivati a \textbf{1,5} punti.
+  \item Due ipotesi, da decidere nei prossimi giorni: se Vaciago fa \textbf{un altro laboratorio} in una delle
+    lezioni rimaste, per il +2 serviranno 1,75 punti; altrimenti chi ha 1,5 punti avrà il +2. In ogni caso
+    il +2 sarà conteggiato, ``a seconda del voto dell'esame finale''.
+  \item Lezioni rimaste: \textbf{venerdì 18/12, lunedì 21/12 e l'8 gennaio}: ripasso di quanto visto nei mesi
+    scorsi; si saprà se ci sarà un altro laboratorio.
+\end{itemize}
+
+\section{Correzione del Lab 7}
+Testo delle soluzioni, commenti per inject e domande degli studenti nel Capitolo~\ref{lab:07},
+Sezione~\ref{sec:lab07-soluzione}. In breve:
+\begin{itemize}
+  \item \textbf{I1}: incidente TIC, non grave; registrarlo e gestirlo con il processo di gestione degli
+    incidenti; consapevolezza alle 9:10, parte il tetto delle 24 ore.
+  \item \textbf{I2}: non ancora grave: servizio critico e soglia dei clienti, ma 50 minuti di
+    indisponibilità contro le 2 ore della soglia. L'home banking funzionante esclude un data breach per
+    perdita di disponibilità.
+  \item \textbf{I3}: grave (clienti, oltre 2 ore, stampa); notifica iniziale alla Banca d'Italia (e al CSIRT
+    Italia) entro le 16:00; informare i clienti che non possono pagare.
+  \item \textbf{I4}: data breach anche senza esfiltrazione provata; Garante entro venerdì 12/3 alle 13:15.
+  \item \textbf{I5}: no all'AD; entrambi gli orologi corrono già.
+  \item \textbf{I6}: chi, quando, che cosa, perché è grave.
+  \item \textbf{I7}: relazione intermedia entro venerdì 12/3 alle 15:50; il ripristino la fa scattare.
+  \item \textbf{I8}: la banca resta pienamente responsabile; il contratto non è conforme né al DORA né al
+    GDPR (art.~28: audit e assistenza).
+  \item \textbf{I9}: i contenuti della notifica al Garante; ai clienti linguaggio semplice e consigli pratici.
+  \item \textbf{I10}: relazione finale entro lunedì 12/4/2027 alle 14:00; sistemare backup e contratto;
+    sanzioni della Banca d'Italia da 30.000 euro al 10\% del fatturato.
+\end{itemize}
+
+\begin{esame}
+Indicazioni di metodo dalla correzione:
+\begin{itemize}
+  \item all'esame si passa circa il \textbf{70\% del tempo} sulla domanda aperta: c'è molto più tempo che
+    nel laboratorio, quindi niente va dato per scontato;
+  \item anche le risposte \textbf{negative} vanno motivate: ``non è grave perché i criteri di
+    classificazione \ldots{} non sono soddisfatti'', elencandoli;
+  \item citare il \textbf{processo di gestione degli incidenti} e le sue fasi;
+  \item calcolare la \textbf{gravità} del data breach con il metodo ENISA è valutato positivamente;
+  \item ricordare ai vertici le sanzioni è bene, \textbf{quantificarle} è meglio;
+  \item scadenze con giorno e ora.
+\end{itemize}
+\end{esame}
+
+\section{Protezione dei dati sul luogo di lavoro}
+Contenuti completi nel Capitolo~\ref{cap:lavoro}. Michele la presenta come un focus su temi già studiati,
+con un approfondimento italiano: utile all'esame per le basi giuridiche e per l'IA in ambito HR, ma una
+domanda specifica è rara.
+
+\subsection{Perché il lavoro è diverso}
+Squilibrio di potere tra datore e lavoratore; il lavoro fa parte della vita privata (\emph{Niemietz
+c.~Germania}); l'IT configura gli strumenti che permettono il controllo; oltre alle sanzioni GDPR, in Italia
+ci può essere un reato. Cinque insiemi di regole: GDPR (art.~88), AI Act, Codice privacy (artt.~113--114,
+171), Statuto dei lavoratori (artt.~4 e~8), L.~132/2025 (art.~11).
+
+\subsection{Basi giuridiche}
+Contratto (la principale) e obbligo di legge. Il consenso al lavoro quasi mai è libero: vale solo se dire di
+no non ha conseguenze (es.\ la foto per i social dell'azienda).
+
+\begin{esame}
+``Ricordo molti esami degli anni scorsi'' in cui, per il trattamento dei dati dei dipendenti, si indicava il
+consenso invece dell'esecuzione del contratto: è un errore.
+\end{esame}
+
+\subsection{Statuto dei lavoratori e art.~88 GDPR}
+Art.~4: gli strumenti da cui deriva anche solo la \emph{possibilità} di controllo a distanza sono ammessi solo
+per esigenze organizzative e produttive, sicurezza del lavoro e tutela del patrimonio, con accordo sindacale
+o autorizzazione dell'Ispettorato; esclusi gli strumenti di lavoro (casella di posta, portatile) e il badge.
+Esempi: telecamere in banca, GPS sulle auto aziendali, e un diffuso assistente di IA che nei piani aziendali
+registra le chat dei dipendenti. Art.~8: niente indagini sulle opinioni o su fatti irrilevanti per il lavoro.
+Tramite l'art.~88 GDPR e gli artt.~113--114 del Codice privacy, violare lo Statuto rende illecito il
+trattamento anche per il GDPR. ``Lo Statuto non sarà chiesto in modo specifico all'esame'', ma ``vi servirà
+in futuro, fidatevi''.
+
+\subsection{Posta elettronica e caso Selectra}
+Linee guida del Garante del 2007: il luogo di lavoro è una comunità; la casella di lavoro ha un uso promiscuo
+e la sua riservatezza tutela il lavoratore. Un indirizzo nominativo è un dato personale, uno condiviso no. Il
+caso Selectra (Garante, 17/7/2024): la casella di un agente tenuta attiva dopo la fine del rapporto, copiata
+da un backup di 3 anni e analizzata da una società forense per una causa contro di lui. Violati trasparenza,
+minimizzazione, conservazione, limitazione della finalità e art.~4 Statuto; 80.000 euro e divieto di usare i
+dati. ``Almeno sei mesi'' non è un periodo di conservazione; la casella non è un archivio.
+
+\subsection{Strumenti di sicurezza}
+Antivirus e firewall guardano i sistemi; DLP e log dei siti visitati sono una zona grigia e possono far
+scattare l'art.~4; usare dati di sicurezza per valutare le persone non è ammesso. Il modo in cui si
+configura lo strumento è privacy by design: GPS spento fuori dall'orario, niente ``scatole nere''.
+
+\subsection{IA al lavoro e caso Myndoor}
+Riconoscimento delle emozioni sul lavoro vietato (art.~5(1)(f)); IA per selezione, promozioni,
+licenziamenti, monitoraggio: alto rischio. Il caso Myndoor (Garante, provv.~342 del 14/5/2026): un plug-in
+per Slack e Teams che stima lo stress dalle chat; il datore riceveva solo un report aggregato. Il Garante,
+pur non competente per l'AI Act, ne richiama il divieto come argomento; il titolare è Myndoor, non il datore;
+avvertimento, non sanzione. Per Michele il divieto dell'AI Act qui non poteva applicarsi (nessun dato
+biometrico), ma il principio è chiaro: \textbf{le inferenze sono dati personali}.
+
+\subsection{Esercizio finale}
+Quattro casi (DLP sulle e-mail in uscita, GPS 24/7, analisi dell'umore nelle videochiamate, casella
+inoltrata al responsabile per un anno), risolti a voce da Michele: Sezione~\ref{sec:lavoro-esercizio}.
+
+\section{Domande aperte e punti da verificare}
+\begin{verifica}
+\begin{itemize}
+  \item Punti aggiuntivi: se ci sarà un altro laboratorio (soglia 1,75 invece di 1,5 per il +2) sarà
+    comunicato nelle prossime lezioni.
+  \item Sanzioni DORA ``da 30.000 euro fino al 10\% del fatturato'': ora nella slide della soluzione I10,
+    ma da riscontrare nel D.lgs.~23/2025.
+  \item Esercizio C3 (umore dei team nelle videochiamate): le slide citano il caso tra quelli vietati dalle
+    linee guida della Commissione; a voce Michele lo dice ``probabilmente illecito'' se passa per dati
+    biometrici del volto. Le due letture coincidono se l'analisi usa volto o voce.
+\end{itemize}
+\end{verifica}

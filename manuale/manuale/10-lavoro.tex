@@ -1,0 +1,662 @@
+\chapter{Protezione dei dati sul luogo di lavoro}
+\label{cap:lavoro}
+
+\begin{nota}[Fonti]
+Lezione del 14/12/2026 (Capitolo~\ref{lez:2026-12-14}). Slide di riferimento: \emph{14.\ Data Protection
+in the Workplace} (\emph{Monitoring, e-mail, security tools and AI: what an employer may do with workers'
+data --- and where the line is}, 42 slide). Il capitolo riprende il GDPR (Capitolo~\ref{cap:gdpr}) e l'AI
+Act (Capitolo~\ref{cap:aiact}) dal punto di vista del rapporto di lavoro, e il controllo 8.16 della ISO
+27001 (Capitolo~\ref{cap:iso}, Sezione~\ref{sec:iso-privacy}).
+Lezione di Michele Pellerzi, che la presenta come un approfondimento senza nuove norme ``da studiare'',
+utile soprattutto dopo l'università.
+\end{nota}
+
+\begin{esame}
+Secondo Michele una domanda specifica su questo tema è \textbf{rara}, e lo Statuto dei lavoratori
+(art.~4) ``non sarà chiesto in modo specifico''; numeri degli articoli da non ricordare (nemmeno
+l'art.~88). Serve però nelle domande aperte con un trattamento di dati di dipendenti, soprattutto per la
+\textbf{base giuridica}: negli appelli passati molti hanno indicato il consenso invece dell'esecuzione del
+contratto (Sezione~\ref{sec:lavoro-basi}). E un sistema di IA con finalità HR va sempre controllato:
+vietato, ad alto rischio o nessuno dei due (Sezione~\ref{sec:lavoro-ia}).
+\end{esame}
+
+% =====================================================================
+\section{Perché il tema è critico}
+\label{sec:lavoro-perche}
+
+Le slide danno quattro ragioni:
+\begin{enumerate}
+  \item \textbf{un rapporto di potere}: il datore di lavoro decide assunzione, retribuzione, promozioni e
+    licenziamento, e il lavoratore raramente può dire di no. Questo squilibrio spiega tutte le regole del
+    capitolo;
+  \item \textbf{il lavoro fa parte della vita privata}: al lavoro si costruisce gran parte delle relazioni, e
+    il lavoratore conserva una \textbf{ragionevole aspettativa di riservatezza} anche alla scrivania, nella
+    casella di posta e sui dispositivi aziendali;
+  \item \textbf{l'IT è in prima linea}: server di posta, log, sicurezza degli endpoint, strumenti cloud,
+    plug-in di IA. Sono i team IT e di sicurezza a configurare i sistemi che rendono possibile il controllo,
+    spesso senza accorgersene;
+  \item \textbf{sanzioni e diritto penale}: il controllo illecito viola il GDPR (fino a \textbf{20 milioni di
+    euro o al 4\%} del fatturato) e in Italia può essere \textbf{reato}.
+\end{enumerate}
+
+% =====================================================================
+\section{La mappa delle norme e gli attori}
+\label{sec:lavoro-mappa}
+
+\paragraph{Cinque insiemi di regole valgono insieme.}
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.6cm} X}
+\toprule
+\textbf{Norma} & \textbf{Che cosa dice per il lavoro} \\ \midrule
+\textbf{GDPR} (Reg.~UE 2016/679) & Regole generali, uguali in tutti gli Stati: basi giuridiche, principi,
+  diritti. L'\textbf{art.~88} consente a ogni Stato norme più specifiche per i trattamenti nel rapporto di
+  lavoro \\
+\textbf{AI Act} (Reg.~UE 2024/1689) & Vieta l'IA che deduce le emozioni dei lavoratori (dal 2/2/2025) e
+  tratta come \textbf{ad alto rischio} l'IA usata per assumere, valutare o gestire i lavoratori \\
+\textbf{Codice privacy} (D.lgs.~196/2003) & Completa il GDPR. \textbf{Artt.~113--114}: il datore di lavoro
+  deve rispettare lo Statuto dei lavoratori. \textbf{Art.~171}: violarli è \textbf{reato} \\
+\textbf{Statuto dei lavoratori} (L.~300/1970) & \textbf{Art.~4}: gli strumenti che consentono il controllo a
+  distanza richiedono uno scopo legittimo e un \textbf{accordo sindacale} o un'\textbf{autorizzazione
+  pubblica}. \textbf{Art.~8}: nessuna indagine sulle opinioni dei lavoratori \\
+\textbf{Legge italiana sull'IA} (L.~132/2025) & \textbf{Art.~11}: l'IA al lavoro deve essere sicura,
+  affidabile e trasparente, rispettare dignità e riservatezza; i lavoratori vanno \textbf{informati} del
+  suo uso \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\paragraph{Gli attori.}
+\begin{itemize}
+  \item \textbf{Il datore di lavoro}: decide perché e come trattare i dati dei lavoratori, quindi è il
+    \textbf{titolare} e risponde della conformità, anche degli strumenti che compra.
+  \item \textbf{I fornitori di IT e di IA}: di solito \textbf{responsabili del trattamento}, che agiscono su
+    istruzione del datore (es.\ un servizio di posta in cloud). Se decidono le finalità sono titolari (caso
+    Myndoor, Sezione~\ref{sec:lavoro-myndoor}).
+  \item \textbf{Le rappresentanze sindacali} aziendali: l'accordo con loro è la prima via per ammettere
+    strumenti che possono controllare i lavoratori.
+  \item \textbf{L'Ispettorato nazionale del lavoro} (INL): in mancanza di accordo sindacale può
+    autorizzare gli strumenti di controllo.
+  \item \textbf{Il Garante}: indaga (anche d'ufficio), emana linee guida e sanziona secondo il GDPR.
+  \item \textbf{I giudici}: la Corte europea dei diritti dell'uomo (vita privata, art.~8 CEDU) e la Corte di
+    cassazione orientano l'interpretazione.
+\end{itemize}
+
+% =====================================================================
+\section{Basi giuridiche e consenso}
+\label{sec:lavoro-basi}
+
+Su quale base il datore tratta i dati dei lavoratori?
+\begin{itemize}
+  \item \textbf{Contratto} (art.~6(1)(b)): trattamenti necessari per eseguire il contratto di lavoro. Es.\
+    coordinate bancarie per lo stipendio, orario, mansioni, strumenti assegnati.
+  \item \textbf{Obbligo di legge} (art.~6(1)(c)): es.\ adempimenti fiscali e previdenziali, registri di salute
+    e sicurezza. Per i dati sanitari, art.~9(2)(b).
+\end{itemize}
+
+\paragraph{E il consenso?} Al lavoro non è quasi mai valido, perché il lavoratore non può rifiutare
+liberamente: il consenso vale solo se dire di no non ha \textbf{alcuna conseguenza}.
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.6cm} X}
+\toprule
+\textbf{Esito} & \textbf{Esempio} \\ \midrule
+Non valido & ``Firmi qui per accettare che controlliamo la sua posta'': rifiutare non è una vera
+  possibilità \\
+Non valido & Consenso inserito nel contratto di lavoro o nel pacchetto di \emph{onboarding} \\
+Forse valido & Un servizio facoltativo che il lavoratore può attivare o no, senza effetti sul lavoro se
+  rifiuta (es.\ un benefit) \\
+Regola pratica & Cercare prima contratto, obbligo di legge o \textbf{legittimo interesse}, non il consenso \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\paragraph{Dalla lezione.} Il contratto è la base principale (stipendio, coordinate bancarie, ore lavorate);
+l'obbligo di legge copre i registri fiscali, previdenziali e di sicurezza. Esempio di consenso possibile: la
+foto del dipendente da pubblicare sui social dell'azienda, che non è dovuta per contratto e che il dipendente
+può rifiutare senza conseguenze. Un DLP che controlla le e-mail invece non si basa sul consenso: non si
+chiede il permesso ai dipendenti, lo si fa per finalità proprie.
+
+\begin{esame}
+Consenso del lavoratore = quasi sempre \textbf{non libero}, quindi non valido (artt.~4(11) e 7 GDPR,
+Sezione~\ref{sec:gdpr-basi}). Le basi da cercare sono contratto, obbligo di legge, legittimo interesse.
+\end{esame}
+
+% =====================================================================
+\section{Vita privata e lavoro: Niemietz c.~Germania}
+\label{sec:lavoro-niemietz}
+
+Corte EDU, \emph{Niemietz c.~Germania} (ricorso n.~13710/88): le autorità tedesche avevano perquisito lo
+studio di un avvocato. È un'ingerenza nella vita privata ai sensi dell'art.~8 CEDU? \textbf{Sì}: sarebbe
+``troppo restrittivo'' limitare la vita privata a una ``cerchia intima''; il rispetto della vita privata
+comprende il diritto di stabilire e sviluppare relazioni con altri esseri umani, e non c'è ragione di
+principio per escluderne le attività professionali o commerciali. Perché:
+\begin{itemize}
+  \item è al lavoro che la maggior parte delle persone costruisce le relazioni con il mondo esterno;
+  \item spesso è impossibile separare ciò che è professionale da ciò che è personale.
+\end{itemize}
+Conseguenza: il lavoratore conserva una sfera privata protetta anche al lavoro, e ogni controllo deve essere
+\textbf{giustificato e limitato}. È anche la ragione per cui il GDPR lascia spazio agli Stati membri nel
+rapporto di lavoro. In Italia, ricorda Michele, il contenuto della posta personale è protetto dalla
+\textbf{Costituzione}; il caso ha posto la domanda se lo sia anche quello della casella di lavoro.
+
+% =====================================================================
+\section{Statuto dei lavoratori e GDPR}
+\label{sec:lavoro-statuto}
+
+In Italia è il diritto del lavoro a stabilire quando il controllo è ammesso, e il GDPR fa di quella regola
+una \textbf{condizione di liceità} del trattamento.
+
+\subsection{Art.~4: il controllo a distanza}
+\label{sec:lavoro-art4}
+Gli impianti audiovisivi e gli altri strumenti \textbf{dai quali derivi anche la possibilità} di controllo a
+distanza dell'attività dei lavoratori possono essere usati \textbf{esclusivamente} per esigenze
+organizzative e produttive, per la sicurezza del lavoro e per la tutela del patrimonio aziendale, e possono
+essere installati solo previo \textbf{accordo con le rappresentanze sindacali} o, in mancanza,
+\textbf{autorizzazione dell'Ispettorato nazionale del lavoro}. La regola non si applica agli strumenti usati
+dal lavoratore per rendere la prestazione e a quelli di registrazione degli accessi e delle presenze. Le
+informazioni raccolte sono utilizzabili a tutti i fini connessi al rapporto di lavoro, purché il
+lavoratore abbia ricevuto un'\textbf{adeguata informazione} sulle modalità d'uso degli strumenti e di
+effettuazione dei controlli, nel rispetto della normativa sulla protezione dei dati.
+
+In pratica:
+\begin{itemize}
+  \item \textbf{mai} per controllare la produttività in quanto tale: solo organizzazione e produzione,
+    sicurezza, tutela del patrimonio;
+  \item \textbf{procedura}: accordo sindacale o autorizzazione dell'INL, \textbf{prima} dell'installazione;
+  \item \textbf{eccezione}: strumenti necessari per lavorare (portatile, telefono, e-mail) e sistemi di
+    rilevazione delle presenze;
+  \item \textbf{sempre}: informazione chiara ai lavoratori e piena conformità al GDPR;
+  \item senza queste condizioni i dati \textbf{non sono utilizzabili}, nemmeno a fini disciplinari.
+\end{itemize}
+
+\paragraph{Esempi dalla lezione.}
+\begin{itemize}
+  \item Le \textbf{telecamere} di una banca proteggono il patrimonio, ma potenzialmente permettono di vedere
+    se i dipendenti lavorano: servono accordo o autorizzazione.
+  \item Il \textbf{GPS} sulle auto aziendali (per sicurezza o per rimborsare i chilometri) mostra anche dove
+    il dipendente si è fermato: il ristorante, un appuntamento personale.
+  \item L'art.~4 vale anche per \textbf{software e plug-in di IA} che registrano l'attività: un diffuso
+    assistente di IA, in certi piani aziendali, registra le chat di ogni dipendente, per sicurezza. Se il
+    datore può leggerle (e non dovrebbe), la sola possibilità può far scattare l'art.~4. Non ci sono ancora
+    decisioni su questi strumenti, ma conteranno sempre di più.
+  \item La \textbf{casella di posta} in sé e il \textbf{badge} sono fuori dall'art.~4: strumenti di lavoro e
+    di presenza, che il datore deve conoscere anche per pagare il dipendente.
+\end{itemize}
+
+\paragraph{Due tipi di strumenti, due regimi.} Il gruppo dello strumento decide se serve l'accordo prima di
+accenderlo.
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{1 -- Strumenti che possono controllare} & \textbf{2 -- Strumenti di lavoro e di rilevazione
+  presenze} \\ \midrule
+\emph{Che cosa}: strumenti che rendono possibile il controllo a distanza: videosorveglianza, GPS sulle auto
+  aziendali, registrazione sistematica dell'attività &
+\emph{Che cosa}: ciò che serve per lavorare (portatile, telefono, account di posta) e badge o sistemi di
+  presenza \\
+\emph{Perché ammessi}: solo esigenze organizzative e produttive, sicurezza, tutela del patrimonio &
+\emph{Nessun accordo preventivo} \\
+\emph{Prima di installarli}: accordo sindacale o, in mancanza, autorizzazione dell'INL &
+\emph{Limite}: solo le funzioni necessarie al lavoro. Funzioni di controllo in più (es.\ registrare ogni
+  schermata) spostano lo strumento nel gruppo~1 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+In entrambi i gruppi i lavoratori vanno informati chiaramente su come funzionano gli strumenti e su come si
+fanno i controlli, e il GDPR si applica per intero: minimizzazione, conservazione limitata, trasparenza.
+
+\subsection{Art.~8 Statuto e art.~113 Codice privacy: niente indagini sulle opinioni}
+Il datore di lavoro non può svolgere indagini, \textbf{nemmeno tramite terzi}, sulle opinioni
+\textbf{politiche, religiose o sindacali} del lavoratore, né su fatti \textbf{non rilevanti} ai fini della
+valutazione della sua attitudine professionale. Vale \textbf{dalla selezione} in poi.
+\begin{itemize}
+  \item \textbf{Nella selezione}: niente domande o profilazione su convinzioni, vita privata, progetti
+    familiari o salute non pertinenti al lavoro.
+  \item \textbf{Durante il rapporto}: nessuna raccolta di informazioni sulla sfera personale che non abbia a
+    che fare con il lavoro.
+  \item \textbf{Oggi}: analisi dei dati e IA possono \textbf{dedurre} opinioni, emozioni o salute da dati
+    ordinari. Un'inferenza è comunque un'indagine (caso Myndoor).
+\end{itemize}
+
+\subsection{Come il diritto del lavoro diventa una regola del GDPR}
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{XXXX}
+\toprule
+\textbf{Art.~88 GDPR} & \textbf{Artt.~113--114 Codice privacy} & \textbf{Conseguenza} & \textbf{Sanzioni} \\
+\midrule
+Ogni Stato può adottare norme più specifiche per i trattamenti nel rapporto di lavoro &
+L'Italia lo ha fatto: il datore deve rispettare gli artt.~4 e~8 dello Statuto &
+Violare lo Statuto non è ``solo'' diritto del lavoro: il trattamento diventa \textbf{illecito per il GDPR} &
+Il Garante può sanzionare il datore; la condotta può anche essere \textbf{reato} (art.~171 Codice
+  privacy) \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Perché l'art.~88? Perché gli Stati membri sono 27 e il diritto del lavoro è legato alla storia e alla cultura
+di ciascuno: il GDPR lascia spazio alle regole nazionali. In Italia, installare un GPS senza accordo o
+autorizzazione, o indagare sulle opinioni dei lavoratori (anche ``sul calcio''), viola lo Statuto e insieme
+il GDPR, e il Garante può intervenire.
+
+\begin{esame}
+Una funzione di controllo \textbf{tecnicamente perfetta} può essere comunque \textbf{illecita} perché è stata
+saltata una procedura di diritto del lavoro. Catena da ricordare: art.~88 GDPR $\to$ artt.~113--114 Codice
+privacy $\to$ artt.~4 e~8 Statuto $\to$ illiceità GDPR e reato (art.~171).
+\end{esame}
+
+% =====================================================================
+\section{Posta elettronica e internet: le linee guida del Garante}
+\label{sec:lavoro-email}
+
+\paragraph{Il punto di partenza.} Le linee guida del Garante su posta elettronica e internet
+(\textbf{1 marzo 2007}): ``il luogo di lavoro è una formazione sociale nella quale deve essere assicurata la
+tutela dei diritti, delle libertà fondamentali e della dignità degli interessati''; i lavoratori devono poter
+esprimere la propria personalità e hanno diritto a una ragionevole tutela della riservatezza nelle relazioni
+personali e professionali. Tre conseguenze:
+\begin{itemize}
+  \item \textbf{l'uso promiscuo è normale}: la casella di lavoro contiene messaggi di lavoro e personali, e
+    non sempre è chiaro quali siano gli uni e gli altri;
+  \item \textbf{aspettative legittime}: senza una policy chiara, lavoratori e terzi possono legittimamente
+    aspettarsi che alcuni messaggi restino riservati;
+  \item \textbf{prima la prevenzione}: organizzare i sistemi in modo che l'accesso ai contenuti serva
+    raramente, invece di leggere la posta a posteriori.
+\end{itemize}
+
+\paragraph{Sei misure per non aprire la casella di un lavoratore.}
+\begin{enumerate}
+  \item \textbf{Indirizzi condivisi} per funzione (es.\ \emph{ufficiovendite@azienda.it}), così la posta di
+    lavoro non dipende da una persona.
+  \item \textbf{Un account privato}: valutare un indirizzo separato per l'uso personale.
+  \item \textbf{Risposta automatica} durante le assenze, che rimanda a un collega: non serve aprire la
+    casella.
+  \item \textbf{Assenza improvvisa}: se il lavoratore non può attivare la risposta automatica, può farlo il
+    datore, tramite personale incaricato e informando il lavoratore.
+  \item \textbf{Un collega fiduciario}: per esigenze urgenti il lavoratore può delegare un collega a
+    controllare la posta e inoltrare ciò che è di lavoro; si tiene traccia e si informa il lavoratore.
+  \item \textbf{Avvertenze} nei messaggi: indicare che non sono personali e che le risposte possono essere
+    lette da altri nell'organizzazione.
+\end{enumerate}
+
+\paragraph{Dalla lezione.} La tutela è del \textbf{lavoratore}, non del datore: ciò che sta nella casella di
+lavoro resta coperto dalla riservatezza. Un indirizzo con nome e cognome (anche quello di lavoro) è un
+\textbf{dato personale}; un indirizzo condiviso come \emph{ufficiovendite@\ldots} non lo è e ha
+un'aspettativa di riservatezza più bassa. Il problema nasce quando un dipendente se ne va o si ammala. La
+difesa ``la casella è dell'azienda, è mia proprietà, ci entro quando mi serve'' è sbagliata ed è stata
+sanzionata molte volte dal Garante.
+
+% =====================================================================
+\section{Il caso Selectra (Garante, 17 luglio 2024)}
+\label{sec:lavoro-selectra}
+
+\paragraph{I fatti.} Il reclamante lavorava con Selectra S.p.A.\ come \textbf{agente di commercio}, con un
+account di posta aziendale nominativo. Finito il rapporto (\textbf{24 febbraio 2021}), la società ha
+\textbf{tenuto attivo l'account}, ha avuto accesso a tutte le comunicazioni e le ha poi usate in un
+\textbf{giudizio contro di lui}. Il punto chiave: la società sosteneva che nessuno avesse ``letto'' la
+casella; un backup automatico l'aveva copiata e una società di informatica forense l'aveva analizzata. Per il
+GDPR copiare, conservare e analizzare e-mail sono \textbf{tutti trattamenti}.
+
+\paragraph{La difesa della società: ``era solo un backup''.}
+\begin{itemize}
+  \item \emph{Non un dipendente}: il reclamante era un agente.
+  \item \emph{Backup di sicurezza}: le caselle erano copiate automaticamente con \textbf{MailStore} come misura
+    di sicurezza; nessuno vi accedeva; backup conservati \textbf{3 anni} dopo la fine di ogni collaborazione.
+  \item \emph{Tutela in giudizio}: sospetta sottrazione di segreti commerciali; la società forense aveva
+    preso una copia del backup per verificare l'esfiltrazione.
+  \item \emph{Continuità operativa}: gli agenti lavorano solo via e-mail, senza CRM né ERP.
+  \item \emph{Informativa}: a marzo 2019 l'agente aveva ricevuto l'informativa e un documento sull'uso degli
+    strumenti di lavoro.
+\end{itemize}
+
+\paragraph{Che cosa diceva la policy interna, e che cosa mancava.}
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{XX}
+\toprule
+\textbf{Il documento sugli strumenti di lavoro diceva} & \textbf{Mancava} \\ \midrule
+Alla cessazione o in caso di assenza la società può accedere all'account per la continuità operativa &
+  Qualsiasi cenno al \textbf{backup} di tutte le caselle \\
+Log della posta e degli accessi conservati ``\textbf{almeno}'' sei mesi & Qualsiasi cenno alla
+  conservazione per \textbf{3 anni} dopo la fine del rapporto \\
+Gli strumenti sono tutti potenzialmente idonei al controllo a distanza & Qualsiasi finalità di accesso
+  diversa dalla continuità (es.\ difesa in giudizio) \\
+Controlli a campione su prestazione e uso corretto degli strumenti, con possibile uso disciplinare & Un
+  \textbf{termine massimo} di conservazione dei log \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\paragraph{La decisione.}
+\begin{itemize}
+  \item \textbf{Trasparenza} (artt.~5(1)(a) e~13): agente o dipendente non conta, è un interessato.
+    L'informativa non parlava del backup, della sua conservazione né dell'accesso per finalità diverse dalla
+    continuità; ``almeno 6 mesi'' \textbf{non è un periodo di conservazione}.
+  \item \textbf{Minimizzazione e limitazione della conservazione} (art.~5(1)(c) ed~(e)): backup sistematico
+    di tutte le caselle per 3 anni e 6 mesi di log, senza mai spiegare perché quei periodi fossero
+    necessari alla sicurezza.
+  \item \textbf{Limitazione della finalità}: MailStore è stato usato per altro che la sicurezza, per
+    costruire una causa.
+  \item \textbf{La posta non è un archivio}: la casella di posta non può essere trattata come un sistema di
+    gestione documentale, perché contiene corrispondenza personale.
+  \item \textbf{Proporzionalità e Statuto}: al lavoro si trattano solo i dati necessari a gestire il rapporto
+    o ad adempiere obblighi di legge, adeguati, pertinenti e limitati, per il tempo necessario. Conservare
+    sistematicamente tutte le e-mail e i log per lunghi periodi non è necessario per la sicurezza né per la
+    continuità, e consente il \textbf{controllo a distanza} senza la procedura dell'art.~4: violati quindi
+    l'\textbf{art.~88 GDPR} e l'\textbf{art.~114 Codice privacy}.
+\end{itemize}
+
+\paragraph{Dalla lezione.} L'agente aveva partita IVA, ma per il Garante resta un \textbf{interessato},
+quindi valgono tutti gli obblighi di trasparenza. ``Almeno sei mesi'' può voler dire cento anni: non è un
+periodo. Il Garante non ha detto solo che 3 anni sono troppi, ma che la società non ha mai spiegato
+\textbf{perché}: ``sicurezza'' o ``continuità'' da sole vogliono dire tutto e niente, e conta il
+ragionamento dietro la scelta. Il punto più importante è che la casella non è un archivio: molte aziende la
+usano come tale perché manca un archivio strutturato, e la difesa della continuità operativa è quella che
+tutte usano davanti al Garante, che sanziona sempre questi comportamenti.
+
+\paragraph{Sanzione.} \textbf{80.000 euro} di sanzione amministrativa e \textbf{divieto} di ogni ulteriore
+trattamento dei dati estratti con MailStore.
+
+\begin{esame}
+Le lezioni di Selectra per IT e sicurezza:
+\begin{itemize}
+  \item chiudere gli account alla fine del rapporto (risposta automatica, poi disattivazione), non tenerli
+    vivi;
+  \item ogni periodo di conservazione richiede una ragione scritta: ``almeno'' non è un periodo;
+  \item un backup è un trattamento: va nell'informativa, con finalità e durata;
+  \item i dati raccolti per la sicurezza non possono diventare in silenzio prove per altri scopi;
+  \item prima di attivare uno strumento che può controllare, verificare l'art.~4: accordo o autorizzazione.
+\end{itemize}
+\end{esame}
+
+% =====================================================================
+\section{Strumenti di controllo e di sicurezza}
+\label{sec:lavoro-sicurezza}
+
+La sicurezza è una finalità legittima, ma gli stessi strumenti possono trasformarsi in controllo a
+distanza dei lavoratori.
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.4cm} X}
+\toprule
+\textbf{Di solito lecito} & Protezioni di base che tengono in funzione i sistemi (antivirus, antispam,
+  firewall) e i log tecnici necessari al servizio: guardano \textbf{i sistemi, non le persone} \\
+\textbf{Zona grigia} & Strumenti che possono registrare ciò che fa ogni lavoratore: es.\ uno strumento che
+  legge le e-mail in uscita per bloccare fughe di dati (\emph{DLP}), o i log di ogni sito visitato. Poiché
+  possono controllare le persone, può applicarsi l'art.~4 \\
+\textbf{Non ammesso} & Usare i dati di sicurezza per giudicare prestazioni o comportamento di un lavoratore
+  senza la procedura dell'art.~4 e senza informare: dati raccolti per uno scopo e usati per un altro, come
+  in Selectra \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\textbf{Il test}: lo strumento serve a proteggere i sistemi, ed è configurato per guardare i sistemi e non
+le persone? Se può osservare le persone, si segue la procedura dell'art.~4 e si informano i lavoratori.
+
+\paragraph{Controlli per gradi: prima i sistemi, per ultime le persone.} Dalle linee guida del Garante:
+\begin{enumerate}
+  \item \textbf{Prevenire}: filtri, blocklist, limiti tecnici, che fermano il problema senza guardare nessuno;
+  \item \textbf{Aggregare}: controlli anonimi sul traffico per area o reparto, con un avviso generale se si
+    trovano abusi;
+  \item \textbf{Individuale}: controlli sul singolo solo se l'anomalia continua, mirati, documentati,
+    proporzionati.
+\end{enumerate}
+Sono esclusi i controlli \textbf{generalizzati, prolungati e indiscriminati}. Privacy by design
+(art.~25 GDPR): i gradi vanno costruiti nello strumento, con conservazione breve e dati minimi.
+
+\paragraph{Dalla lezione.} I DLP sono spesso nella zona grigia: a seconda di come sono usati fanno scattare o
+no l'art.~4. Il modo in cui si costruiscono gli strumenti decide se le garanzie si applicano: è la privacy by
+design in concreto. Un GPS che segue solo l'orario di lavoro è privacy by design; uno strumento ``scatola
+nera'' per cui il datore non sa dire al dipendente che cosa raccoglie viola la privacy by design e la
+trasparenza.
+
+\paragraph{Videosorveglianza.} Ammessa per sicurezza o tutela del patrimonio, previo accordo sindacale o
+autorizzazione dell'INL; cartelli e informativa chiari, conservazione breve, mai per misurare il lavoro.
+
+\paragraph{Controlli difensivi.} Controlli per proteggere l'azienda da un illecito specifico (furto,
+frode). Secondo la Cassazione (n.~25732/2021) i controlli mirati su un lavoratore possono restare fuori
+dall'art.~4, ma solo dopo un \textbf{fondato sospetto} e solo sui dati raccolti \textbf{dopo} che è sorto.
+
+\paragraph{Geolocalizzazione e lavoro agile.}
+\begin{itemize}
+  \item \textbf{GPS sui veicoli aziendali}: di regola \textbf{non} è uno strumento di lavoro. Per l'INL
+    (circolare 2/2016) il GPS è un elemento aggiunto, quindi si applica la procedura dell'art.~4; diventa
+    strumento di lavoro solo se serve a rendere la prestazione o è imposto dalla legge.
+  \item \textbf{Minimizzazione}: localizzare il veicolo, non la vita. Niente tracciamento continuo delle
+    persone; disattivazione fuori dall'orario di lavoro; dati limitati allo scopo; conservazione breve.
+  \item \textbf{Trasparenza}: una policy su che cosa si raccoglie, perché, per quanto e chi lo vede, prima
+    di accendere lo strumento.
+\end{itemize}
+
+% =====================================================================
+\section{L'IA al lavoro}
+\label{sec:lavoro-ia}
+
+\paragraph{Tre livelli per l'IA usata sui lavoratori.}
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.2cm} X}
+\toprule
+\textbf{Vietata} & AI Act, \textbf{art.~5(1)(f)}: sistemi che deducono le emozioni delle persone sul luogo di
+  lavoro o nell'istruzione, salvo motivi medici o di sicurezza. In vigore dal \textbf{2/2/2025} \\
+\textbf{Alto rischio} & AI Act, \textbf{Allegato~III, punto~4}: IA per assunzione e selezione e per decisioni
+  su promozione, licenziamento, assegnazione dei compiti, monitoraggio e valutazione dei lavoratori.
+  Ammessa ma fortemente regolata; obblighi dal \textbf{2/12/2027} \\
+\textbf{Sempre} & GDPR (liceità, art.~9, art.~22 sulle decisioni automatizzate, DPIA); artt.~4 e~8 dello
+  Statuto; L.~132/2025, art.~11 (informare i lavoratori dell'uso dell'IA) \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Il divieto del riconoscimento delle emozioni al lavoro}
+Art.~5(1)(f): sono vietati l'immissione sul mercato, la messa in servizio per questo scopo specifico e l'uso
+di sistemi di IA per \textbf{dedurre le emozioni} di una persona fisica nei luoghi di lavoro e negli istituti
+di istruzione, salvo che il sistema sia destinato a motivi \textbf{medici o di sicurezza}
+(Sezione~\ref{sec:aiact-vietate}). Secondo le slide:
+\begin{itemize}
+  \item vale per \textbf{fornitori e deployer}: il venditore e il datore di lavoro;
+  \item il \textbf{luogo di lavoro} va inteso in senso ampio: uffici, negozi, veicoli, lavoro da remoto, e i
+    \textbf{candidati} nella selezione;
+  \item le \textbf{emozioni} comprendono stress, ansia, noia, soddisfazione; gli stati fisici come la
+    \textbf{stanchezza} non sono emozioni;
+  \item motivi medici o di sicurezza vanno letti in modo \textbf{restrittivo}: il benessere generale o la
+    rilevazione del burnout non rientrano;
+  \item sanzioni fino a \textbf{35 milioni di euro o al 7\%} del fatturato mondiale.
+\end{itemize}
+Dalla lezione: per i sistemi ad alto rischio si applica anche il GDPR; una pratica vietata è vietata e basta,
+senza bisogno di esaminarla con il GDPR. Il fornitore viola il divieto già immettendo il sistema sul mercato:
+non può difendersi dicendo che la violazione è nell'uso. Come in Selectra, il lavoratore va inteso in senso
+ampio: dipendenti, agenti, collaboratori, candidati.
+
+\paragraph{Vietato o no? Esempi dalle linee guida della Commissione sulle pratiche vietate.}
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{X >{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}p{4.4cm}}
+\toprule
+\textbf{Caso} & \textbf{Esito} & \textbf{Perché} \\ \midrule
+Call center che con webcam e analisi della voce rileva la rabbia dei dipendenti & Vietato & Deduce le
+  emozioni dei lavoratori sul lavoro \\
+Call center che analizza la voce dei clienti per rilevarne l'impazienza & Non vietato & Le emozioni sono
+  quelle dei clienti, non dei lavoratori \\
+Strumento che legge il tono emotivo delle videochiamate di un team ibrido & Vietato & L'umore del team sono
+  le emozioni dei lavoratori \\
+Analisi delle emozioni nei colloqui di lavoro o durante il periodo di prova & Vietato & Anche i candidati
+  sono coperti \\
+Dispositivo che misura lo stress o la noia dei dipendenti & Vietato & Il benessere non è un motivo medico
+  o di sicurezza \\
+Rilevazione della stanchezza di autisti professionali o piloti & Non vietato & La stanchezza è uno stato
+  fisico, usato per la sicurezza \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{IA ad alto rischio e L.~132/2025: che cosa deve fare il datore}
+\begin{itemize}
+  \item \textbf{AI Act, deployer}: usare il sistema secondo le istruzioni, con sorveglianza umana affidata a
+    persone formate; monitorarlo; conservare i log.
+  \item \textbf{AI Act, informazione}: prima di usare un sistema ad alto rischio sul lavoro, informare le
+    \textbf{rappresentanze dei lavoratori} e i \textbf{lavoratori interessati} (art.~26(7),
+    Sezione~\ref{sec:aiact-deployer}).
+  \item \textbf{GDPR}: niente decisioni basate unicamente su un trattamento automatizzato con effetti
+    significativi senza garanzie (art.~22); \textbf{DPIA} necessaria per la valutazione sistematica dei
+    lavoratori.
+  \item \textbf{L.~132/2025}: l'IA al lavoro deve migliorare le condizioni di lavoro, essere sicura,
+    affidabile, trasparente, rispettare dignità e riservatezza, evitare discriminazioni; i lavoratori vanno
+    informati del suo uso.
+\end{itemize}
+
+% =====================================================================
+\section{Il caso Myndoor (Garante, provvedimento n.~342 del 14 maggio 2026)}
+\label{sec:lavoro-myndoor}
+
+\paragraph{Il prodotto.} Un \textbf{plug-in per Slack e Microsoft Teams} che, con IA e analisi semantica dei
+messaggi in chat dell'utente, \textbf{stima il suo livello di stress psicologico} e dà suggerimenti
+personalizzati.
+\begin{itemize}
+  \item \emph{Chi lo compra}: aziende ed enti pubblici, come servizio per il personale.
+  \item \emph{Chi lo usa}: ogni lavoratore decide se attivarlo.
+  \item \emph{Che cosa riceveva il datore}: un \textbf{report settimanale aggregato} sullo stress, solo se
+    almeno \textbf{10 lavoratori} erano attivi.
+  \item \emph{Come è iniziato}: articoli di stampa sull'uso nella pubblica amministrazione; il Garante ha
+    aperto un'istruttoria \textbf{d'ufficio}.
+\end{itemize}
+
+\paragraph{Cronologia.} Articoli di stampa $\to$ \textbf{3--4/6/2025} ispezioni presso Myndoor $\to$
+\textbf{2/7/2025} primi documenti, in cui Myndoor si dichiara titolare $\to$ \textbf{24/12/2025} nuova
+architettura, senza dati direttamente identificativi $\to$ \textbf{14/5/2026} provvedimento n.~342:
+\textbf{avvertimento} $\to$ \textbf{28/5/2026} comunicato stampa.
+
+\paragraph{I ruoli: il titolare non è il datore.}
+\begin{itemize}
+  \item \textbf{Myndoor è titolare} (artt.~4(7) e~24 GDPR): decide finalità e mezzi e ha un rapporto diretto
+    con il lavoratore.
+  \item \textbf{Come un'assicurazione sanitaria}: il Garante lo paragona ai benefit come le polizze
+    sanitarie: il datore paga, ma non deve mai vedere i dati.
+  \item \textbf{Il datore resta fuori}: finché non ha accesso ai dati, non è titolare di quel trattamento.
+\end{itemize}
+
+\paragraph{Il rischio: il report aggregato come porta nella mente dei lavoratori.}
+\begin{itemize}
+  \item \textbf{Aggregato non vuol dire anonimo}: con team piccoli o pochi utenti attivi, un dato aggregato
+    sullo stress può indicare persone precise; il rischio dipende dalle dimensioni e dall'organico di ogni
+    datore.
+  \item \textbf{Statuto}: lo stato emotivo e psicologico dei lavoratori è un'informazione che il datore non
+    può ottenere, perché irrilevante per l'attitudine professionale (art.~8).
+  \item \textbf{Art.~9 GDPR}: le inferenze sullo stress possono rivelare dati sulla \textbf{salute}; la
+    ``medicina preventiva'' al lavoro è riservata al \textbf{medico competente}.
+  \item \textbf{Inferenze dell'IA}: opache e soggette a errori o distorsioni, soprattutto per le persone
+    vulnerabili; spiegabilità e sorveglianza umana sono essenziali.
+\end{itemize}
+
+\paragraph{Dove entra l'AI Act: un argomento, non un accertamento.} Il Garante \textbf{non} ha accertato una
+violazione dell'art.~5(1)(f) AI Act. Ha usato il divieto di dedurre le emozioni dei lavoratori come
+\textbf{conferma} che il datore non deve ricevere alcuna informazione dedotta dall'IA sullo stato emotivo del
+personale. La base giuridica della decisione restano il GDPR e il diritto del lavoro italiano.
+\begin{itemize}
+  \item \textbf{Lettura incrociata}: il divieto dell'AI Act rafforza la lettura del GDPR e dell'art.~113 del
+    Codice privacy.
+  \item \textbf{Perché la cautela}: il lavoratore usa lo strumento per sé; il problema sono i dati che
+    arrivano al datore.
+  \item \textbf{Il messaggio}: un'autorità di protezione dei dati legge già l'AI Act nelle sue decisioni.
+  \item \textbf{Trasparenza}: il Garante ha richiamato anche l'art.~13 AI Act.
+\end{itemize}
+
+\paragraph{Dalla lezione.}
+\begin{itemize}
+  \item Il Garante è intervenuto dopo le notizie di stampa credendo che il datore ricevesse i report
+    individuali; Myndoor ha chiarito che riceveva solo l'aggregato. Lo stress e la salute psicologica sono
+    affare del \textbf{medico competente}, i cui dati il datore non può vedere: i livelli devono restare
+    separati.
+  \item Il datore non è né titolare né responsabile: non legge i dati, che restano tra lavoratore e
+    Myndoor.
+  \item Il Garante non è l'autorità dell'AI Act, ma ha voluto dire la sua: quasi ogni uso di IA, e al lavoro
+    sempre, comporta un trattamento di dati personali. Principio: con l'IA anche i \textbf{dati inferiti}
+    sono dati personali; nessuno scrive ``sono stressato'', ma l'IA lo deduce dalla massa delle chat.
+  \item Secondo Michele qui una violazione dell'art.~5(1)(f) \textbf{non poteva} esserci: il divieto
+    riguarda il riconoscimento delle emozioni basato su \textbf{dati biometrici}, e Myndoor legge solo testo
+    (Sezione~\ref{sec:aiact-vietate}); inoltre le emozioni non arrivavano al datore. Il richiamo è un
+    avvertimento.
+  \item Solo un avvertimento e non una sanzione perché le garanzie principali c'erano; il provvedimento
+    rileva altre carenze GDPR non riportate nelle slide.
+\end{itemize}
+
+\paragraph{La decisione: un avvertimento e un requisito di progettazione.} \textbf{Avvertimento} ex
+art.~58(2)(a) GDPR: l'avviso formale che un trattamento previsto rischia di violare la legge. Nessuna
+sanzione, ma se ignorato possono seguirne. Disposizioni a rischio: artt.~5, 6, 9, 24, 25, 88 GDPR; artt.~2-ter
+e~113 Codice privacy. Myndoor deve:
+\begin{itemize}
+  \item impedire \textbf{qualsiasi} messa a disposizione dei dati degli utenti ai datori, compresi il report
+    aggregato e gli accessi indiretti;
+  \item valutare il rischio di reidentificazione \textbf{per ogni datore}, date le sue dimensioni e il suo
+    organico;
+  \item applicare la privacy by design (art.~25): le funzioni senza base giuridica possono dover essere
+    disattivate;
+  \item rendere l'accesso del datore \textbf{tecnicamente impossibile}, non solo vietato dal contratto.
+\end{itemize}
+
+\begin{esame}
+Le quattro lezioni di Myndoor:
+\begin{enumerate}
+  \item \textbf{l'architettura è compliance}: il Garante chiede un sistema in cui il datore \emph{non può}
+    vedere i dati;
+  \item \textbf{l'aggregazione non è uno scudo}: soglie come ``almeno 10 utenti'' possono non impedire la
+    reidentificazione nei team piccoli;
+  \item \textbf{le inferenze sono dati}: una stima dello stress fatta dall'IA è un dato personale, forse
+    sanitario, anche se nessuno l'ha scritto;
+  \item \textbf{tre regimi, un prodotto}: GDPR, diritto del lavoro italiano e AI Act valgono per lo stesso
+    plug-in, e le autorità li leggono insieme.
+\end{enumerate}
+\end{esame}
+
+% =====================================================================
+\section{Esercizio: lecito o no?}
+\label{sec:lavoro-esercizio}
+
+\begin{enumerate}
+  \item[C1.] L'IT vuole attivare uno strumento DLP che legge il contenuto di ogni e-mail in uscita e segnala
+    le attività ``sospette''.
+  \item[C2.] Le auto dei commerciali ricevono localizzatori GPS che registrano la posizione 24 ore su 24,
+    anche nel fine settimana.
+  \item[C3.] L'HR compra uno strumento che analizza le videochiamate di Teams per misurare l'umore e il
+    coinvolgimento di ogni team.
+  \item[C4.] Una dipendente se ne va. L'IT tiene attiva la sua casella e inoltra tutta la posta in arrivo al
+    suo responsabile per un anno.
+\end{enumerate}
+
+\begin{soluzione}[le risposte di Michele in aula]
+\begin{description}
+  \item[C1.] \textbf{Non illecito in sé}: è lecito, ma può far scattare la procedura dell'art.~4, perché da
+    quell'attività si può controllare il lavoro dei dipendenti. In quel caso servono l'autorizzazione
+    dell'Ispettorato o l'accordo sindacale.
+  \item[C2.] \textbf{Sempre illecito}: anche con l'autorizzazione o l'accordo vanno rispettati i principi
+    del GDPR, e la registrazione 24 ore su 24 nel fine settimana viola minimizzazione e proporzionalità.
+  \item[C3.] \textbf{Probabilmente illecito} se il riconoscimento passa per i \textbf{dati biometrici}
+    del volto: in quel caso scatta il divieto dell'AI Act.
+  \item[C4.] \textbf{Illecito}: la casella va disattivata quando la persona se ne va; può restare attiva
+    per pochi giorni con una risposta automatica che avvisa i terzi. Il problema riguarda anche i
+    \textbf{terzi}: chi scrive crede di raggiungere quella persona e invece raggiunge un altro, e la sua
+    riservatezza è violata.
+\end{description}
+\end{soluzione}
+
+\begin{integrazione}[traccia di soluzione dei redattori]
+\begin{description}
+  \item[C1.] \textbf{Zona grigia}, lecito solo a condizioni. Proteggere i dati è una finalità legittima
+    (sicurezza, tutela del patrimonio), ma leggere il contenuto di ogni e-mail consente il controllo a
+    distanza: serve la procedura dell'art.~4 (accordo o autorizzazione), un'informativa chiara, la
+    configurazione per gradi (regole tecniche prima, verifica individuale solo sull'allarme), conservazione
+    breve e probabilmente una DPIA. Gli allarmi non possono diventare uno strumento di valutazione delle
+    prestazioni.
+  \item[C2.] \textbf{Illecito così com'è}. Il GPS non è uno strumento di lavoro (circolare INL 2/2016):
+    serve la procedura dell'art.~4. E la registrazione continua, anche nel fine settimana, viola la
+    minimizzazione: va spento fuori dall'orario di lavoro, con dati e conservazione limitati allo scopo.
+  \item[C3.] \textbf{Vietato}. Misurare l'umore di un team significa dedurre le emozioni dei lavoratori sul
+    lavoro: è il caso delle videochiamate ibride nelle linee guida della Commissione (art.~5(1)(f) AI Act).
+    Anche senza l'AI Act sarebbe un'indagine vietata dall'art.~8 dello Statuto e un trattamento di
+    possibili dati sanitari.
+  \item[C4.] \textbf{Illecito}. È lo schema di Selectra: la casella va chiusa alla fine del rapporto, con una
+    risposta automatica che indica un indirizzo alternativo per un periodo breve, poi la disattivazione.
+    Inoltrare tutta la posta per un anno al responsabile espone corrispondenza personale della lavoratrice e
+    dei terzi, senza trasparenza né proporzionalità.
+\end{description}
+\end{integrazione}

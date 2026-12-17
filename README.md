@@ -2,7 +2,8 @@
 
 Manuale in LaTeX, scritto da studenti, del corso **Cybersecurity Laws and Regulations** (Politecnico di Torino,
 A.A. 2026/27, Prof. Giuseppe Vaciago; laboratori con Gianluca Gilardi; AI Act e DORA con Michele Pellerzi). Copre GDPR e data breach, ISO/IEC 27001 e
-risk management, Cyber Resilience Act, Cybersecurity Act, NIS2, DORA e AI Act. Si aggiorna lezione per lezione.
+risk management, Cyber Resilience Act, Cybersecurity Act, NIS2, DORA, AI Act e protezione dei dati sul luogo di lavoro.
+Si aggiorna lezione per lezione.
 
 ## 📄 Scarica il PDF
 
@@ -33,7 +34,7 @@ CSLR_Polito_2026/
     ├── premessa.tex        "Come leggere questo manuale": legenda e fonti
     ├── latexmkrc           configurazione di latexmk (output in build/)
     ├── lezioni/            Parte I  – Diario: una lezione per file, AAAA-MM-GG.tex (+ _template.tex)
-    ├── manuale/            Parte II – Manuale: un capitolo per norma, 01-introduzione … 09-csa
+    ├── manuale/            Parte II – Manuale: un capitolo per norma, 01-introduzione … 10-lavoro
     ├── laboratori/         Parte III – Laboratori: lab-NN-nome.tex
     ├── ripasso/            Parte IV – Schemi di ripasso: scadenze, mappe, schede
     ├── esame/              Parte V – Quiz ed esame: formato, tema precedente, simulazioni, quiz
@@ -66,7 +67,7 @@ CSLR_Polito_2026/
 
 ## Copertura attuale
 
-24 lezioni, dal 21/09 all'11/12/2026, tutte nel diario, inclusi i 7 laboratori.
+25 lezioni, dal 21/09 al 14/12/2026, tutte nel diario, inclusi i 7 laboratori.
 
 | Data | Argomento |
 |---|---|
@@ -92,6 +93,7 @@ CSLR_Polito_2026/
 | 04/12 | Lab 6: AI Act e GDPR (caso Talent Assistant), individuale; correzione dell'esercizio TalentScore |
 | 07/12 | Correzione del Lab 6; DORA: resilienza operativa digitale, governance e rischio ICT, test, terze parti e fornitori critici, incidenti gravi e tre scadenze |
 | 11/12 | Lab 7: DORA e GDPR (caso Banca Aurora, esercitazione a 10 inject), a gruppi; soluzioni il 14/12 |
+| 14/12 | Correzione del Lab 7; protezione dei dati sul luogo di lavoro (Statuto dei lavoratori, casi Selectra e Myndoor) |
 
 Il capitolo NIS2 integra le due lezioni (13/11 e 16/11) e le slide NIS2 ufficiali, compreso il caso del disservizio Microsoft 365 e la tassonomia ACN degli incidenti (IS-1…IS-4); il capitolo CSA è rivisto
 sulle slide ufficiali e include il caso dell'ospedale. Il capitolo AI Act segue le slide delle lezioni 1, 2 e 3 (testo
@@ -99,8 +101,10 @@ modificato dal Reg. 2026/1744) e le lezioni del 23/11, del 27/11 e del 30/11: re
 provider e deployer, FRIA), cybersicurezza (art. 15) e incidenti gravi (art. 73), con l'esercizio TalentScore per il
 laboratorio del 4/12. Il capitolo DORA segue le slide e la lezione del 7/12 (incidente grave, soglie di rilevanza,
 scadenze 4 h/24 h, 72 h, 1 mese; clausole contrattuali; fornitori critici). Il Lab 6 (Talent Assistant) riporta la
-correzione in aula e uno svolgimento dei redattori; il Lab 5 e il Lab 7 (Banca Aurora, DORA e GDPR) hanno uno
-svolgimento dei redattori, in attesa della soluzione ufficiale. Le slide DORA, il testo del Lab 6 e le linee guida
+correzione in aula e uno svolgimento dei redattori; il Lab 7 (Banca Aurora, DORA e GDPR) ha la soluzione
+ufficiale presentata il 14/12, con i commenti in aula; il Lab 5 ha uno svolgimento dei redattori, in attesa della
+soluzione ufficiale. Il nuovo capitolo 10 tratta i dati dei lavoratori (basi giuridiche, art. 4 e 8 dello Statuto dei
+lavoratori, linee guida del Garante sulla posta, casi Selectra e Myndoor, IA al lavoro). Le slide DORA, il testo del Lab 6 e le linee guida
 della Commissione sull'AI Act (definizione, pratiche vietate, bozze sull'alto rischio) sono stati confrontati con
 il manuale il 16/12.
 

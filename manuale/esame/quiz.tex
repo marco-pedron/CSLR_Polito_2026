@@ -685,6 +685,18 @@ right. Which statement is correct?
 \end{opzioni}
 \end{domanda}
 
+\begin{domanda}[Data breach -- \rif{2026-12-14}{14/12}]\label{q:accesso-non-autorizzato}
+Attackers had access for 48 hours to a cloud storage holding customers' ID scans and IBANs. Forensics
+cannot tell yet whether data were exfiltrated. Under the GDPR:
+\begin{opzioni}
+  \item there is no personal data breach until exfiltration is proven;
+  \item the unauthorised access is already a breach of confidentiality: the 72 hours run from the
+    controller's awareness of it;
+  \item the 72 hours run from the end of the forensic analysis;
+  \item the cloud provider, as processor, must notify the supervisory authority instead of the bank.
+\end{opzioni}
+\end{domanda}
+
 % =====================================================================
 \section{AI Act}
 
@@ -945,6 +957,69 @@ and uses it to screen job applicants. \textbf{Select the WRONG statement.}
 \end{domanda}
 
 % =====================================================================
+\section{Protezione dei dati sul lavoro}
+
+\begin{domanda}[Basi giuridiche -- \rif{2026-12-14}{14/12}]\label{q:lavoro-base}
+What is normally the main legal basis for an employer processing its employees' salary data, working
+hours and bank details?
+\begin{opzioni}
+  \item the employee's consent, collected in the onboarding pack;
+  \item the performance of the employment contract;
+  \item the employer's legitimate interest;
+  \item public interest.
+\end{opzioni}
+\end{domanda}
+
+\begin{domanda}[Statuto dei lavoratori -- \rif{2026-12-14}{14/12}]\label{q:lavoro-art4}
+In Italy, a company wants to install GPS trackers on its sales cars for safety reasons. \textbf{Select the
+WRONG statement.}
+\begin{opzioni}
+  \item GPS on company cars is, as a rule, an instrument that can monitor workers remotely.
+  \item Before installing it, the company needs an agreement with the union representatives or, failing
+    that, the authorisation of the National Labour Inspectorate.
+  \item If the procedure is skipped, the processing can also be unlawful under the GDPR and sanctioned by
+    the Garante.
+  \item With the union agreement, recording the position 24/7, weekends included, is lawful.
+\end{opzioni}
+\end{domanda}
+
+\begin{domanda}[Caso Selectra -- \rif{2026-12-14}{14/12}]\label{q:lavoro-selectra}
+After a commercial agent leaves, a company keeps his mailbox active, keeps an automatic backup of it for
+three years and has a forensic firm analyse it to sue him. Its policy says logs are kept ``for at least six
+months''. Which statement reflects the Garante's decision?
+\begin{opzioni}
+  \item No breach: the agent was not an employee, so he is not protected.
+  \item No breach: nobody at the company read the e-mails, a backup is not processing.
+  \item Breach of transparency, minimisation and retention; ``at least six months'' is not a retention
+    period, and the mailbox is not a document archive.
+  \item Breach only of labour law, which the Garante cannot enforce.
+\end{opzioni}
+\end{domanda}
+
+\begin{domanda}[IA al lavoro -- \rif{2026-12-14}{14/12}]\label{q:lavoro-emozioni}
+Which of the following is \textbf{not} prohibited by Art.~5(1)(f) AI Act?
+\begin{opzioni}
+  \item emotion analysis of candidates during job interviews;
+  \item a device measuring employees' stress or boredom for wellbeing purposes;
+  \item fatigue detection for professional drivers;
+  \item a tool reading the emotional tone of a hybrid team's video calls.
+\end{opzioni}
+\end{domanda}
+
+\begin{domanda}[Caso Myndoor -- \rif{2026-12-14}{14/12}]\label{q:lavoro-myndoor}
+A plug-in estimates each worker's stress from their chat messages; workers activate it voluntarily and the
+employer receives only a weekly aggregate report when at least 10 workers are active. Which statement
+reflects the Garante's approach?
+\begin{opzioni}
+  \item The aggregate report is anonymous, so the GDPR does not apply.
+  \item The employer is the controller because it pays for the service.
+  \item AI-inferred stress levels are personal (possibly health) data; the employer must not obtain them,
+    and its access must be technically impossible.
+  \item The Garante fined the provider for breaching Art.~5(1)(f) AI Act.
+\end{opzioni}
+\end{domanda}
+
+% =====================================================================
 \section{Tempistiche trasversali}
 
 \begin{domanda}[Tempistiche -- \rif{2026-11-02}{02/11}]\label{q:72h}
@@ -1081,6 +1156,9 @@ About ``72 hours'' in EU law. \textbf{Select the WRONG statement.}
   \sol{q:dora-contratto}{b} Il DORA si applica dal 17/1/2025 a tutti gli accordi ICT dell'entità, anche
     quelli già in corso; la banca resta responsabile. Il divieto di audit viola anche l'art.~28(3) GDPR
     (Lab~7, inject~8).
+  \sol{q:accesso-non-autorizzato}{b} L'accesso non autorizzato basta per la perdita di riservatezza;
+    l'esfiltrazione conta per la gravità, non per l'esistenza del breach. Notifica il titolare (la banca); il
+    responsabile avvisa il titolare (Lab~7, I4: ``molti sbagliano anche dopo l'università'').
   \sol{q:ai-ruoli}{d} La start-up USA sviluppa e dà il proprio marchio: è provider e, non essendo
     stabilita nell'UE, deve nominare un rappresentante autorizzato (art.~22). Il rivenditore italiano è il
     primo a immettere sul mercato UE un sistema con marchio extra-UE: importatore. Il negozio lo usa sotto
@@ -1146,5 +1224,15 @@ About ``72 hours'' in EU law. \textbf{Select the WRONG statement.}
   \sol{q:ai-lab6}{c} Marchio e nuova finalità ad alto rischio rendono il dettagliante provider (art.~25); per il
     GDPR resta titolare. Il provider originario che ha vietato l'uso ad alto rischio non ha l'obbligo di
     cooperare (caso Convera, Lab~6).
+  \sol{q:lavoro-base}{b} Il contratto di lavoro (art.~6(1)(b)); il consenso del lavoratore quasi mai è
+    libero. Errore frequente negli appelli passati secondo Michele.
+  \sol{q:lavoro-art4}{d} Anche con l'accordo valgono i principi del GDPR: la registrazione 24/7 viola
+    minimizzazione e proporzionalità (esercizio C2, ``sempre illecito'').
+  \sol{q:lavoro-selectra}{c} Agente o dipendente, è un interessato; copiare e conservare sono trattamenti;
+    80.000 euro e divieto di usare i dati. Violati anche l'art.~88 GDPR e l'art.~114 Codice privacy.
+  \sol{q:lavoro-emozioni}{c} La stanchezza è uno stato fisico e la rilevazione serve alla sicurezza; il
+    benessere non è un motivo medico o di sicurezza (linee guida della Commissione).
+  \sol{q:lavoro-myndoor}{c} Aggregato non vuol dire anonimo; il titolare è il fornitore; il Garante ha dato
+    un avvertimento basato su GDPR e Statuto, usando l'AI Act solo come argomento.
   \sol{q:72h}{c} Le 72 ore di DORA decorrono dalla notifica iniziale, non dalla consapevolezza.
 \end{description}
